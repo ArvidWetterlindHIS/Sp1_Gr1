@@ -2,6 +2,19 @@ using UnityEngine;
 
 public class Player : Actor
 {
+        public override void TakeDamage(int damage)
+        {
+                base.TakeDamage(damage);
+                PlayerData.Health -= Health;
+        }
+
+        public override void Heal(int amount)
+        {
+                base.Heal(amount);
+                PlayerData.Health = Health;
+        }
+
+
         // [SerializeField] private string playerName = "Scab";
         // [SerializeField] private Sprite playerSprite;
         // [SerializeField] private SpriteRenderer playerRenderer;
@@ -23,6 +36,6 @@ public class Player : Actor
         //         player.Initialize(playerName, playerSprite, playerPosition);
         //         return player;
         // }
-    
+
 
 }

@@ -1,9 +1,11 @@
+using System;
 using TMPro;
 using UnityEngine;
 
 public class Actor : MonoBehaviour
 {
-    private TMP_Text HealthText;
+    private TMP_Text actorHealthText;
+    
     [SerializeField] private int actorDamage;
     [SerializeField] private int actorMaxHealth;
     [SerializeField] private int actorHealth;
@@ -12,7 +14,9 @@ public class Actor : MonoBehaviour
     [SerializeField] private Sprite actorSprite;
     [SerializeField] private SpriteRenderer actorRenderer;
     
-    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0)
+    public int Health => actorHealth;
+    
+    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TMP_Text actorHealthText, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0)
     {
         actorRenderer = gameObject.AddComponent<SpriteRenderer>();
         
@@ -25,9 +29,10 @@ public class Actor : MonoBehaviour
         transform.position = actorPosition;
         actorRenderer.sprite = actorSprite;
 
-        HealthText = Instantiate(HealthText, transform);
-        HealthText.transform.localPosition = new Vector3(0, 1.5f, 0);
-
+        actorHealthText = Instantiate(actorHealthText, transform);
+        actorHealthText.transform.localPosition = new Vector3(0, 1.5f, 0);
+        
+        UpdateHealthText();
     }
         
     public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TMP_Text actorHealthText, int actorDamage, int actorMaxHealth, int actorHealth) where T: Actor
@@ -35,7 +40,24 @@ public class Actor : MonoBehaviour
         GameObject actorObject =  new GameObject(objectName);
         T actor = actorObject.AddComponent<T>();
         
-        actor.Initialize(actorName, actorSprite, actorPosition, actorDamage, actorMaxHealth, actorHealth);
+        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorDamage, actorMaxHealth, actorHealth);
         return actor;
+    }
+
+    public void UpdateHealthText()
+    {
+        actorHealthText.text = actorName + "\nHP:" + actorHealth + "/" +  actorMaxHealth;
+    }
+    
+    public virtual void TakeDamage(int damage)
+    {
+        actorHealth = Mathf.Max(0, actorHealth - damage);
+        UpdateHealthText();
+    }
+
+    public virtual void Heal(int amount)
+    {
+        actorHealth = Mathf.Min(actorMaxHealth, actorHealth + amount);
+        UpdateHealthText();
     }
 }
