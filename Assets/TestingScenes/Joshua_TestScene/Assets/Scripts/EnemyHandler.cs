@@ -14,7 +14,7 @@ public class EnemyHandler : MonoBehaviour
         int enemyAmount = Random.Range(1, 3);
         for (int i = 0; i < enemyAmount; i++)
         {
-            Vector3 spawnPosition = enemyPosition + new Vector3(i * 20f, 0, 0);
+            Vector3 spawnPosition = enemyPosition + new Vector3(i * 2f, 0, 0);
             Enemy.CreateEnemy(
                 enemyObjectName,
                 enemyName,

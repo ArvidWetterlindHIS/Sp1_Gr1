@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Actor : MonoBehaviour
 {
-    [SerializeField] public static TMPro.TMP_Text HealthText;
+    public static TMPro.TMP_Text HealthText;
     [SerializeField] private int actorDamage;
     [SerializeField] private int actorMaxHealth;
     [SerializeField] private int actorHealth;
@@ -11,7 +11,7 @@ public class Actor : MonoBehaviour
     [SerializeField] private Sprite actorSprite;
     [SerializeField] private SpriteRenderer actorRenderer;
     
-    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, int actorDamage, int actorMaxHealth, int actorHealth)
+    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0)
     {
         actorRenderer = gameObject.AddComponent<SpriteRenderer>();
         
