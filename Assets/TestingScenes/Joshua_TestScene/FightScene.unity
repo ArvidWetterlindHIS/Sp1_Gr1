@@ -401,33 +401,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1901223272}
-  - component: {fileID: 1901223271}
+  - component: {fileID: 1901223273}
   m_Layer: 0
-  m_Name: enemySpawner
+  m_Name: combatHandler
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1901223271
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1901223270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: affdd694ce7c96c429910773d0430188, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHandler
-  EnemySprite: {fileID: 3426496490451163375, guid: 1c9fffe491c435a4d9a16fc1735bfdb3, type: 3}
-  enemyObjectName: Enemy
-  enemyName: Burger
-  enemyPosition: {x: -5.447, y: -1.778, z: 0}
-  enemyDamage: 1
-  enemyMaxHealth: 5
-  enemyHealth: 5
 --- !u!4 &1901223272
 Transform:
   m_ObjectHideFlags: 0
@@ -443,6 +424,34 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1901223273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1901223270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a06c24d700f3274485fb55097d475ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatHandler
+  healthTextPrefab: {fileID: 7358347707416528047, guid: e7030a09690a1584fa43a6858a341f09, type: 3}
+  actorCanvas: {fileID: 211819661}
+  playerObjectName: Player
+  playerName: Scab
+  playerSprite: {fileID: 3426496490451163375, guid: 1c9fffe491c435a4d9a16fc1735bfdb3, type: 3}
+  playerPosition: {x: -5.447, y: -1.778, z: 0}
+  playerDamage: 3
+  playerMaxHealth: 20
+  playerHealth: 20
+  EnemySprite: {fileID: -1213000211640288351, guid: dd3aaf42e3d05c043bc6f1160711f2a9, type: 3}
+  enemyObjectName: Enemy
+  enemyName: Skeleton
+  enemyPosition: {x: 1, y: 0, z: 0}
+  enemyDamage: 1
+  enemyMaxHealth: 5
+  enemyHealth: 5
 --- !u!224 &2001786052 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2381082578933043003, guid: e7030a09690a1584fa43a6858a341f09, type: 3}

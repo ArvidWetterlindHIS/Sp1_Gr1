@@ -3,7 +3,9 @@ using UnityEngine;
 
 public class CombatHandler : MonoBehaviour
 {
-    [SerializeField] private TMP_Text healthTextPrefab;
+    [SerializeField] private TextMeshProUGUI healthTextPrefab;
+    [SerializeField] private Canvas actorCanvas;
+    
     [Header("Player")]
     [SerializeField] private string playerObjectName = "Player";
     [SerializeField] private string playerName = "Scab";
@@ -29,21 +31,23 @@ public class CombatHandler : MonoBehaviour
             playerSprite,
             playerPosition,
             healthTextPrefab,
+            actorCanvas,
             playerDamage,
             playerMaxHealth,
             playerHealth
         );
         
         int enemyAmount = Random.Range(1, 3);
-        for (int i = 0; i < enemyAmount; i++)
+        for (int i = 0; i <= enemyAmount; i++)
         {
-            Vector3 spawnPosition = enemyPosition + new Vector3(i * 2f, 0, 0);
+            Vector3 spawnPosition = enemyPosition + new Vector3(i * 3, 0, 0);
             Enemy.CreateActor<Enemy>(
                 enemyObjectName,
                 enemyName,
                 EnemySprite,
                 spawnPosition,
                 healthTextPrefab,
+                actorCanvas,
                 enemyDamage,
                 enemyMaxHealth, 
                 enemyHealth

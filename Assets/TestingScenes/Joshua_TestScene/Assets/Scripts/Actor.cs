@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class Actor : MonoBehaviour
 {
-    private TMP_Text actorHealthText;
+    private TextMeshProUGUI actorHealthText;
+    private Canvas actorCanvas;
     
     [SerializeField] private int actorDamage;
     [SerializeField] private int actorMaxHealth;
@@ -13,10 +14,13 @@ public class Actor : MonoBehaviour
     [SerializeField] private string actorName;
     [SerializeField] private Sprite actorSprite;
     [SerializeField] private SpriteRenderer actorRenderer;
+
+    
+    
     
     public int Health => actorHealth;
     
-    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TMP_Text actorHealthText, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0)
+    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0)
     {
         actorRenderer = gameObject.AddComponent<SpriteRenderer>();
         
@@ -25,27 +29,32 @@ public class Actor : MonoBehaviour
         this.actorDamage = actorDamage;
         this.actorMaxHealth = actorMaxHealth;
         this.actorHealth = actorHealth;
+        this.actorCanvas = actorCanvas;
         
         transform.position = actorPosition;
         actorRenderer.sprite = actorSprite;
 
-        actorHealthText = Instantiate(actorHealthText, transform);
-        actorHealthText.transform.localPosition = new Vector3(0, 1.5f, 0);
+        this.actorHealthText = Instantiate(actorHealthText, actorCanvas.transform);
+        this.actorHealthText.transform.localPosition = new Vector3(0, 1.5f, 0);
+        
+        this.actorHealthText.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+        this.actorHealthText.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
         
         UpdateHealthText();
     }
         
-    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TMP_Text actorHealthText, int actorDamage, int actorMaxHealth, int actorHealth) where T: Actor
+    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, int actorDamage, int actorMaxHealth, int actorHealth) where T: Actor
     {
         GameObject actorObject =  new GameObject(objectName);
         T actor = actorObject.AddComponent<T>();
         
-        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorDamage, actorMaxHealth, actorHealth);
+        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, actorDamage, actorMaxHealth, actorHealth);
         return actor;
     }
 
     public void UpdateHealthText()
     {
+        
         actorHealthText.text = actorName + "\nHP:" + actorHealth + "/" +  actorMaxHealth;
     }
     
@@ -59,5 +68,25 @@ public class Actor : MonoBehaviour
     {
         actorHealth = Mathf.Min(actorMaxHealth, actorHealth + amount);
         UpdateHealthText();
+    }
+
+    
+    
+    public void LateUpdate() 
+    {
+        if (actorHealthText == null || actorCanvas == null || Camera.main == null)
+        {
+            return;
+        }
+        
+        Vector3 screenPosition = Camera.main.WorldToScreenPoint(transform.position + new Vector3(-2, 4f, 0));
+        
+        Camera canvasCamera = actorCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : actorCanvas.worldCamera;
+        
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(actorCanvas.transform as RectTransform, screenPosition, canvasCamera, out Vector2 localPosition))
+        {
+            actorHealthText.rectTransform.anchoredPosition = localPosition;
+        }
+        
     }
 }
