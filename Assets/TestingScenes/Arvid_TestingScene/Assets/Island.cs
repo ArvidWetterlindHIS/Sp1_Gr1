@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class Island : MonoBehaviour
@@ -9,12 +12,16 @@ public class Island : MonoBehaviour
     [SerializeField] private Sprite islandMapSprite;
     [SerializeField] private SpriteRenderer islandRenderer;
     [SerializeField] private LineRenderer conectionRenderer;
+    [SerializeField] private BoxCollider2D islandCollider2D;
     
-    public List<Island> conections = new List<Island>();
+    public List<IslandData> connections = new List<IslandData>();
     
     public void Initialize(string islandName, Sprite islandMapSprite, Vector3 islandPosition)
     {
         islandRenderer = gameObject.AddComponent<SpriteRenderer>();
+        islandCollider2D = gameObject.AddComponent<BoxCollider2D>();
+
+        islandCollider2D.size = new Vector2(4, 4);
         
         this.islandName = islandName;
         this.islandMapSprite = islandMapSprite;
@@ -30,27 +37,37 @@ public class Island : MonoBehaviour
         island.Initialize(islandName, islandMapSprite, islandPosition);
         return island;
     }
+    
+    public static Island CreateIsland(string objectName, IslandData islandData)
+    {
+        GameObject islandObject = new GameObject(objectName);
+        Island island = islandObject.AddComponent<Island>();
+        
+        island.Initialize(islandData.islandName, islandData.islandMapSprite, islandData.islandPosition);
+        return island;
+    }
 
+    public IslandData GetData()
+    {
+        return new IslandData()
+        {
+            islandObjectName = gameObject.name,
+            islandName = islandName, 
+            islandMapSprite = islandMapSprite, 
+            islandPosition = transform.position,
+            connections = connections
+        };
+    }
+    
     public void DrawConections()
     {
-        conectionRenderer.positionCount = conections.Count;
+        conectionRenderer.positionCount = connections.Count;
     }
     
     public void LoadScene()
     {
-        SceneManager.LoadScene(islandName);
+        if (SceneHelper.CheckSceneExists(islandName))
+            SceneManager.LoadScene(islandName);
     }
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-    
 }
+

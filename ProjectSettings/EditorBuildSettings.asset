@@ -11,6 +11,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/TestingScenes/Joshua_TestScene/OtherScene.unity
     guid: e503218f9faa29a4692b8e647ed08ec7
+  - enabled: 1
+    path: Assets/TestingScenes/Arvid_TestingScene/Arvid_TestScene.unity
+    guid: 3eb54f247565bfc4ca90a9a00bad8ae7
+  - enabled: 1
+    path: Assets/TestingScenes/Arvid_TestingScene/Island Forest.unity
+    guid: 6565aa41771bcd743b8fb520bb098c23
+  - enabled: 1
+    path: Assets/TestingScenes/Arvid_TestingScene/Island Mountains.unity
+    guid: 2ec78a719b353fa4abeb17cab62adc84
+  - enabled: 1
+    path: Assets/TestingScenes/Arvid_TestingScene/Island town.unity
+    guid: 3da1ea8f2e150234f89bd6d41d1c3092
+  - enabled: 1
+    path: Assets/TestingScenes/Arvid_TestingScene/Island volcano.unity
+    guid: 19af9d9a432b03b488f831cd4a208384
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -3,9 +3,9 @@ using System.IO;
 using UnityEditor;
 
 /// <summary>
-/// 
+/// Contains Asset relevant methods.
 /// </summary>
-public static class AssetGetter
+public static class AssetHelper
 {
     /// <summary>
     /// Gets a list of assets with the given filters.
