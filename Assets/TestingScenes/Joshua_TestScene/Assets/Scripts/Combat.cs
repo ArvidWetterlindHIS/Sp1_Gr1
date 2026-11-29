@@ -16,7 +16,7 @@ public class Combat : MonoBehaviour
             //SET STATS FOR THE FIGHT
             //INITIALIZE ENEMIES AND THE PLAYER
             //ISLAND DECIDES WHAT ENEMIES THERE ARE.
-            //Player.CreatePlayer();
+            
         CombatRound(); //INITIATE COMBAT
         
         
@@ -37,13 +37,13 @@ public class Combat : MonoBehaviour
         //GIVE DROPS BASED ON THE KILLED ENEMIES
         //SEND THE PLAYER BACK TO THE MAP SCENE
         //SEND TO END SCENE IF PLAYER HEALTH IS LESS THAN OR EQUAL TO 0
-        HealthTextClear();
+        
 
     }
-
-    public void HealthTextClear()
-    {
-        Player.HealthText.text = "";
-        Enemy.HealthText.text = "";
-    }
+    //
+    // public void HealthTextClear()
+    // {
+    //     Player.HealthText.text = "";
+    //     Enemy.HealthText.text = "";
+    // }
 }

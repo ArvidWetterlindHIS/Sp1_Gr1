@@ -1,8 +1,9 @@
+using TMPro;
 using UnityEngine;
 
 public class Actor : MonoBehaviour
 {
-    public static TMPro.TMP_Text HealthText;
+    private TMP_Text HealthText;
     [SerializeField] private int actorDamage;
     [SerializeField] private int actorMaxHealth;
     [SerializeField] private int actorHealth;
@@ -23,13 +24,17 @@ public class Actor : MonoBehaviour
         
         transform.position = actorPosition;
         actorRenderer.sprite = actorSprite;
-        
+
+        HealthText = Instantiate(HealthText, transform);
+        HealthText.transform.localPosition = new Vector3(0, 1.5f, 0);
+
     }
         
-    public Actor CreateActor(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, int actorDamage, int actorMaxHealth, int actorHealth)
+    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TMP_Text actorHealthText, int actorDamage, int actorMaxHealth, int actorHealth) where T: Actor
     {
         GameObject actorObject =  new GameObject(objectName);
-        Actor actor = actorObject.AddComponent<Actor>();
+        T actor = actorObject.AddComponent<T>();
+        
         actor.Initialize(actorName, actorSprite, actorPosition, actorDamage, actorMaxHealth, actorHealth);
         return actor;
     }
