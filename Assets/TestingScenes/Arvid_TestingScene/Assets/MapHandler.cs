@@ -8,28 +8,32 @@ using Random = UnityEngine.Random;
 
 public class MapHandler : MonoBehaviour
 {
-    private const int height = 10, width = 3; 
-    private const float minPosX = -11f, maxPosX = 11f, posY = 5f, posZ = 1f;
+    public static event Action<float> SetCamera;  
     
-    private List<List<IslandData>> islandsData = new List<List<IslandData>>();
-    private List<List<Island>> islands = new List<List<Island>>();
+    private const int Height = 10, Width = 3; 
+    private const float MinPosX = -11f, MaxPosX = 11f, PosY = 5f, PosZ = 1f;
     
-    private List<string> islandNames;
-    private List<Sprite> islandSprites;
+    private readonly List<List<IslandData>> _islandsData = new List<List<IslandData>>();
+    private List<List<Island>> _islands = new List<List<Island>>();
+    private Dictionary<string, List<int>> ConnetionTypes => CreateConectionTypes();
+    
+    private List<string> _islandNames;
+    private List<Sprite> _islandSprites;
 
-    private const string mapSceneName = "Arvid_TestScene";
+    private const string MapSceneName = "Arvid_TestScene";
 
-    private IslandData currentIsland;
+    private IslandData _currentIsland;
+    
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         DontDestroyOnLoad(gameObject);
         
-        islandNames = AssetHelper.GetAssetsNames("Island t:Sprite");
-        islandSprites = AssetHelper.GetAssets<Sprite>("Island t:Sprite");
+        _islandNames = AssetHelper.GetAssetsNames("Island t:Sprite");
+        _islandSprites = AssetHelper.GetAssets<Sprite>("Island t:Sprite");
         
-        CreateIslandData(height: height, width: width, minPosX: minPosX, maxPosX: maxPosX, posY: posY, posZ: posZ);
+        CreateIslandData(height: Height, width: Width, minPosX: MinPosX, maxPosX: MaxPosX, posY: PosY, posZ: PosZ);
         CreateIslandsFromData();
     }
 
@@ -45,7 +49,7 @@ public class MapHandler : MonoBehaviour
 
             if (!IsAllowedToMoveToIsland(island.GetData()))
             {
-                Debug.Log($"Can't move to {island.name} because there are no valid connections to it from {currentIsland.islandObjectName}");
+                Debug.Log($"Can't move to {island.name} because there are no valid connections to it from {_currentIsland.IslandObjectName}");
                 return;
             }
             
@@ -56,87 +60,85 @@ public class MapHandler : MonoBehaviour
 
     public void LoadbackMap()
     {
-        if (SceneHelper.CheckSceneExists(mapSceneName))
+        if (SceneHelper.CheckSceneExists(MapSceneName))
         {
             StartCoroutine(LoadbackMapCoroutine());
-        }
-   }
+        } 
+    }
 
     private IEnumerator LoadbackMapCoroutine()
     {
-        AsyncOperation loadOperation = SceneManager.LoadSceneAsync(mapSceneName);
+        AsyncOperation loadOperation = SceneManager.LoadSceneAsync(MapSceneName);
         
         yield return new WaitUntil(() => loadOperation.isDone);
         
         CreateIslandsFromData();
+        SetCamera?.Invoke(_currentIsland.IslandPosition.y);
     }
 
-    public void SetCurrentIsland(Island island) { currentIsland = island.GetData(); currentIsland.islandObjectName = island.name; }
+    private void SetCurrentIsland(Island island) { _currentIsland = island.GetData(); _currentIsland.IslandObjectName = island.name; }
+    private void SetCurrentIsland(IslandData island) { _currentIsland = island; }
 
-    public void SetCurrentIsland(IslandData island) { currentIsland = island; }
-    // Todo: Create a LoadBack method to return to the map scene.
-    // Todo: Add all relevant checks for loading a scene to only allow loading if the iland is in the connections list of the currant island.
-    
-    public bool IsAllowedToMoveToIsland(IslandData islandData)
+    private bool IsAllowedToMoveToIsland(IslandData islandData)
     {
-        for (int i = 0; i < currentIsland.connections.Count; i++)
+        for (int i = 0; i < _currentIsland.Connections.Count; i++)
         {
-            if (currentIsland.connections[i] == islandData)
+            if (_currentIsland.Connections[i] == islandData)
                 return true;
         }
         
         return false;
     }
 
-    public void CreateIslandData(int height, int width, float minPosX, float maxPosX, float posY, float posZ)
+    private void CreateIslandData(int height, int width, float minPosX, float maxPosX, float posY, float posZ)
     {
-        int startIndex = Random.Range(0, islandNames.Count);
+        int startIndex = Random.Range(0, _islandNames.Count);
         IslandData startIslandData = new IslandData()
         {
-            islandObjectName = "Island00",
-            islandName = islandNames[startIndex],
-            islandMapSprite = islandSprites[startIndex],
-            islandPosition = new Vector3(0, 0, posZ),
-            connections = new List<IslandData>()
+            IslandObjectName = "Island00",
+            IslandName = _islandNames[startIndex],
+            IslandMapSprite = _islandSprites[startIndex],
+            IslandPosition = new Vector3(0, 0, posZ),
+            Connections = new List<IslandData>()
         };
         
-        islandsData.Add(new List<IslandData>());
-        islandsData[0].Add(startIslandData);
+        _islandsData.Add(new List<IslandData>());
+        _islandsData[0].Add(startIslandData);
         
         SetCurrentIsland(startIslandData);
         
         for (int y = 1; y < height; y++)
         {
-            islandsData.Add(new List<IslandData>());
+            _islandsData.Add(new List<IslandData>());
             int islandCount = Random.Range(2, width + 1);
             for (int x = 0; x < islandCount; x++)
             {
-                int islandIndex = Random.Range(0, islandNames.Count);
-                IslandData IslandData = new IslandData()
+                int islandIndex = Random.Range(0, _islandNames.Count);
+                IslandData islandData = new IslandData()
                 {
-                    islandObjectName = $"Island{y}{x}",
-                    islandName = islandNames[islandIndex],
-                    islandMapSprite = islandSprites[islandIndex],
-                    islandPosition = new Vector3(CreateIslandXPos(x, islandCount, minPosX, maxPosX), y * posY, posZ),
-                    connections = new List<IslandData>()
+                    IslandObjectName = $"Island{y}{x}",
+                    IslandName = _islandNames[islandIndex],
+                    IslandMapSprite = _islandSprites[islandIndex],
+                    IslandPosition = new Vector3(CreateIslandXPos(x, islandCount, minPosX, maxPosX), y * posY, posZ),
+                    Connections = new List<IslandData>()
                 };
                 
-                islandsData[y].Add(IslandData);
+                _islandsData[y].Add(islandData);
             }
         }
         
-        int endIndex = Random.Range(0, islandNames.Count);
+        int endIndex = Random.Range(0, _islandNames.Count);
         IslandData endIslandData = new IslandData()
         {
-            islandObjectName = $"Island{height}0",
-            islandName = islandNames[endIndex],
-            islandMapSprite = islandSprites[endIndex],
-            islandPosition = new Vector3(0, height * posY, posZ),
-            connections = new List<IslandData>()
+            IslandObjectName = $"Island{height}0",
+            IslandName = _islandNames[endIndex],
+            IslandMapSprite = _islandSprites[endIndex],
+            IslandPosition = new Vector3(0, height * posY, posZ),
+            Connections = new List<IslandData>()
         };
         
-        islandsData.Add(new List<IslandData>());
-        islandsData[height].Add(endIslandData);
+        _islandsData.Add(new List<IslandData>());
+        _islandsData[height].Add(endIslandData);
     }
 
     private float CreateIslandXPos(int islandIndex, int islandCount, float minPos, float maxPos)
@@ -150,71 +152,72 @@ public class MapHandler : MonoBehaviour
 
     private void CreateIslandsFromData()
     {
-        islands = new List<List<Island>>();
+        _islands = new List<List<Island>>();
         
-        for (int y = 0; y < islandsData.Count; y++)
+        for (int y = 0; y < _islandsData.Count; y++)
         {
-            islands.Add(new List<Island>());
-            for (int x = 0; x < islandsData[y].Count; x++)
+            _islands.Add(new List<Island>());
+            for (int x = 0; x < _islandsData[y].Count; x++)
             {
-                islands[y].Add(Island.CreateIsland($"Island{y}{x}", islandsData[y][x]));
+                _islands[y].Add(Island.CreateIsland($"Island{y}{x}", _islandsData[y][x]));
             }
         }
         
-        SetConnections(height);
+        SetConnections(Height);
         CreateConnectionsFromData();
     }
     
     private void CreateConnectionsFromData()
     {
-        for (int y = 0; y < islandsData.Count; y++)
+        for (int y = 0; y < _islandsData.Count; y++)
         {
-            for (int x = 0; x < islandsData[y].Count; x++)
+            for (int x = 0; x < _islandsData[y].Count; x++)
             {
                 List<IslandData> datas = new List<IslandData>();
-                for (int i = 0; i < islandsData[y][x].connections.Count; i++)
+                foreach (IslandData islandData in _islandsData[y][x].Connections)
                 {
-                    datas.Add(islandsData[y][x].connections[i]);
+                    datas.Add(islandData);
                 }
                 
-                islands[y][x].connections = datas;
+                _islands[y][x].connections = datas;
+                _islands[y][x].DrawConnections();
             }
         }
     }
     
-    public void SetConnections(int height)
+    private void SetConnections(int height)
     {
-        int startCount = islands[1].Count;
+        int startCount = _islands[1].Count;
         
         switch (startCount)
         {
             case 2:
-                AddConnection(islandsData[0][0], 0, "1 0");
-                AddConnection(islandsData[0][0], 0, "1 1");
+                AddConnection(_islandsData[0][0], 0, "1 0");
+                AddConnection(_islandsData[0][0], 0, "1 1");
                 break;
             case 3:
-                AddConnection(islandsData[0][0], 0, "1 0");
-                AddConnection(islandsData[0][0], 0, "1 1");
-                AddConnection(islandsData[0][0], 0, "1 2");
+                AddConnection(_islandsData[0][0], 0, "1 0");
+                AddConnection(_islandsData[0][0], 0, "1 1");
+                AddConnection(_islandsData[0][0], 0, "1 2");
                 break;
         }
         
-        for (int y = 1; y < islands.Count - 1; y++)
+        for (int y = 1; y < _islands.Count - 1; y++)
         {
-            int bottomCount = islands[y].Count;
-            int topCount = islands[y + 1].Count;
+            int bottomCount = _islands[y].Count;
+            int topCount = _islands[y + 1].Count;
             switch (bottomCount)
             {
                 case 2:
                     switch (topCount)
                     {
                         case 2:
-                            AddConnection(islandsData[y][0], y, "2 0");
-                            AddConnection(islandsData[y][1], y, "2 1");
+                            AddConnection(_islandsData[y][0], y, "2 0");
+                            AddConnection(_islandsData[y][1], y, "2 1");
                             continue;
                         case 3:
-                            AddConnection(islandsData[y][0], y, "3 01");
-                            AddConnection(islandsData[y][1], y, "3 12");
+                            AddConnection(_islandsData[y][0], y, "3 01");
+                            AddConnection(_islandsData[y][1], y, "3 12");
                             continue;
                     }
                 continue;
@@ -222,45 +225,43 @@ public class MapHandler : MonoBehaviour
                     switch (topCount)
                     {
                         case 2:
-                            AddConnection(islandsData[y][0], y, "2 0");
-                            AddConnection(islandsData[y][1], y, "2 01");
-                            AddConnection(islandsData[y][2], y, "2 1");
+                            AddConnection(_islandsData[y][0], y, "2 0");
+                            AddConnection(_islandsData[y][1], y, "2 01");
+                            AddConnection(_islandsData[y][2], y, "2 1");
                             continue;
                         case 3:
-                            AddConnection(islandsData[y][0], y, "3 01");
-                            AddConnection(islandsData[y][1], y, "3 1");
-                            AddConnection(islandsData[y][2], y, "3 12");
+                            AddConnection(_islandsData[y][0], y, "3 01");
+                            AddConnection(_islandsData[y][1], y, "3 1");
+                            AddConnection(_islandsData[y][2], y, "3 12");
                             continue;
                     }
                 continue;
             }
         }
     
-        int count = islands[height - 1].Count;
+        int count = _islands[height - 1].Count;
         int index = height - 1;
         
         switch (count)
         {
             case 2:
-                AddConnection(islandsData[index][0], index, "1 0");
-                AddConnection(islandsData[index][1], index, "1 0");
+                AddConnection(_islandsData[index][0], index, "1 0");
+                AddConnection(_islandsData[index][1], index, "1 0");
                 break;
             case 3:
-                AddConnection(islandsData[index][0], index, "1 0");
-                AddConnection(islandsData[index][1], index, "1 0");
-                AddConnection(islandsData[index][2], index, "1 0");
+                AddConnection(_islandsData[index][0], index, "1 0");
+                AddConnection(_islandsData[index][1], index, "1 0");
+                AddConnection(_islandsData[index][2], index, "1 0");
                 break;
         }
         
     }
-
-    public Dictionary<string, List<int>> connetionTypes => CreateConectionTypes();
     
     private void AddConnection(IslandData islandData, int index, string key)
     {
-        foreach (int connectionTypeIndex in connetionTypes[key])
+        foreach (int connectionTypeIndex in ConnetionTypes[key])
         {
-            islandData.connections.Add(islandsData[index + 1][connectionTypeIndex]);
+            islandData.Connections.Add(_islandsData[index + 1][connectionTypeIndex]);
         }
     }
     
@@ -291,27 +292,27 @@ public class MapHandler : MonoBehaviour
 
 public struct IslandData
 {
-    public string islandObjectName;
-    public string islandName;
-    public Sprite islandMapSprite;
-    public Vector3 islandPosition;
+    public string IslandObjectName;
+    public string IslandName;
+    public Sprite IslandMapSprite;
+    public Vector3 IslandPosition;
 
-    public List<IslandData> connections;
+    public List<IslandData> Connections;
     
     public static bool operator ==(IslandData value1, IslandData value2)
     {
-        return value1.islandName == value2.islandName &&
-               value1.islandObjectName == value2.islandObjectName && 
-               value1.islandMapSprite == value2.islandMapSprite && 
-               value1.islandPosition == value2.islandPosition;
+        return value1.IslandName == value2.IslandName &&
+               value1.IslandObjectName == value2.IslandObjectName && 
+               value1.IslandMapSprite == value2.IslandMapSprite && 
+               value1.IslandPosition == value2.IslandPosition;
     }
 
     public static bool operator !=(IslandData value1, IslandData value2)
     {
-        return value1.islandName != value2.islandName ||
-               value1.islandObjectName != value2.islandObjectName ||
-               value1.islandMapSprite != value2.islandMapSprite ||
-               value1.islandPosition != value2.islandPosition;
+        return value1.IslandName != value2.IslandName ||
+               value1.IslandObjectName != value2.IslandObjectName ||
+               value1.IslandMapSprite != value2.IslandMapSprite ||
+               value1.IslandPosition != value2.IslandPosition;
     }
     
     public override bool Equals(object obj)
@@ -322,10 +323,10 @@ public struct IslandData
     public override int GetHashCode()
     {
         return HashCode.Combine(
-            islandName,
-            islandObjectName,
-            islandMapSprite,
-            islandPosition
+            IslandName,
+            IslandObjectName,
+            IslandMapSprite,
+            IslandPosition
         );
     }
         
