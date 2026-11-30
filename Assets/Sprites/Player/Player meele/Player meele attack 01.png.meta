@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9e85745b1ba25bb4da0a5f7df71bfdaa
+guid: 7330f7ff6606f834689681006769bca0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4712863894117802142
-    second: Player meele attack_0
+      213: 2527294494840710795
+    second: Player meele attack 01_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Player meele attack_0
+      name: Player meele attack 01_0
       rect:
         serializedVersion: 2
-        x: 10
+        x: 17
         y: 0
-        width: 84
-        height: 116
+        width: 85
+        height: 126
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 26f1854124b889eb0800000000000000
-      internalID: -4712863894117802142
+      spriteID: b86e7cfe3f0c21320800000000000000
+      internalID: 2527294494840710795
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Player meele attack_0: -4712863894117802142
+      Player meele attack 01_0: 2527294494840710795
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
