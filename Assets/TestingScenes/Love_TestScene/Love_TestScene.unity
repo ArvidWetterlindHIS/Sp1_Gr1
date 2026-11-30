@@ -620,7 +620,7 @@ GameObject:
   - component: {fileID: 2127644998}
   - component: {fileID: 2127644997}
   m_Layer: 0
-  m_Name: Player shoot 01_0
+  m_Name: Shoot animation preview
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -697,7 +697,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1213000211640288351, guid: dd3aaf42e3d05c043bc6f1160711f2a9, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
