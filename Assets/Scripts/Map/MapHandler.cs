@@ -20,7 +20,7 @@ public class MapHandler : MonoBehaviour
     private List<string> _islandNames;
     private List<Sprite> _islandSprites;
 
-    private const string MapSceneName = "Arvid_TestScene";
+    private const string MapSceneName = "Map";
 
     private IslandData _currentIsland;
     
