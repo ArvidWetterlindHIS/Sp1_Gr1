@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
@@ -35,6 +36,8 @@ public class MapHandler : MonoBehaviour
         
         CreateIslandData(height: Height, width: Width, minPosX: MinPosX, maxPosX: MaxPosX, posY: PosY, posZ: PosZ);
         CreateIslandsFromData();
+        
+        KnowCurrentIsland();
     }
 
     // Update is called once per frame
@@ -58,6 +61,17 @@ public class MapHandler : MonoBehaviour
         }
     }
 
+    private void KnowCurrentIsland()
+    {
+        GameObject xSpot = new GameObject("XMarksTheSpot");
+        xSpot.AddComponent<SpriteRenderer>();
+
+        List<Sprite> sprites = AssetHelper.GetAssets<Sprite>("X_marks_the_spot t:Sprite");
+
+        xSpot.GetComponent<SpriteRenderer>().sprite = sprites.FirstOrDefault();
+        xSpot.transform.position = new Vector3(_currentIsland.IslandPosition.x, _currentIsland.IslandPosition.y, _currentIsland.IslandPosition.z - 1);
+    }
+
     public void LoadbackMap()
     {
         if (SceneHelper.CheckSceneExists(MapSceneName))
@@ -74,6 +88,7 @@ public class MapHandler : MonoBehaviour
         
         CreateIslandsFromData();
         SetCamera?.Invoke(_currentIsland.IslandPosition.y);
+        KnowCurrentIsland();
     }
 
     private void SetCurrentIsland(Island island) { _currentIsland = island.GetData(); _currentIsland.IslandObjectName = island.name; }
