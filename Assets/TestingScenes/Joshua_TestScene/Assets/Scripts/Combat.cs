@@ -18,7 +18,7 @@ public class Combat : MonoBehaviour
             //ISLAND DECIDES WHAT ENEMIES THERE ARE.
             
         CombatRound(); //INITIATE COMBAT
-        
+        EndCombat();
         
     }
     
