@@ -10,7 +10,7 @@ public class Item : MonoBehaviour
     //[SerializeField] private BoxCollider2D pickUpCollider;
     [SerializeField] private SpriteRenderer spriteRenderer;
     
-    public List<ItemSlot> itemSlots = new List<ItemSlot>();
+    public static List<ItemSlot> itemSlots = new List<ItemSlot>();
     public int SlotCount => itemSlots.Count;
 
     public static Item CreateItemFromItemData(ItemData itemData)
@@ -43,26 +43,27 @@ public class Item : MonoBehaviour
         foreach (Vector2 index in itemData.SlotIndexes)
         {
             ItemSlot itemSlot = ItemSlot.Create(gameObject.transform, topLeftOffset, "itemSlot", index);
+            itemSlots.Add(itemSlot);
         }
     }
 
     public bool CanPlace()
     {
-        bool canPlace = false;
-        
-        foreach (ItemSlot slots in itemSlots)
+        foreach (ItemSlot itemSlot in itemSlots)
         {
-            Collider2D inventoryCollider = slots.GetClosetsOverlap(out float distance);
+            Collider2D inventoryCollider = itemSlot.GetClosetsOverlap(out float distance);
+
+            if (inventoryCollider == null)
+                return false;
+
             InventorySlot inventorySlot = inventoryCollider.GetComponent<InventorySlot>();
 
-            if (inventorySlot.HasItem || inventoryCollider == null || distance > ItemSlot.Size)
-            {
-                canPlace = false;
-            }
-        }
+            if (inventorySlot == null)
+                return false;
 
-        if (!canPlace)
-            return false;
+            if (inventorySlot.HasItem || distance > ItemSlot.Size)
+                return false;
+        }
 
         return true;
     }

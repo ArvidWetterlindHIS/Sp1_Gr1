@@ -37,11 +37,12 @@ public class Inventory : MonoBehaviour
             movingItem = item;
         }
 
-        if (Mouse.current.leftButton.wasReleasedThisFrame)
+        if (Mouse.current.leftButton.wasReleasedThisFrame && movingItem != null)
         {
-            bool test = movingItem.CanPlace();
-                //movingItem = null;
-            Debug.Log(test);
+            if (movingItem.CanPlace())
+                movingItem = null;
+            
+            
         }
 
         if (movingItem == null)
