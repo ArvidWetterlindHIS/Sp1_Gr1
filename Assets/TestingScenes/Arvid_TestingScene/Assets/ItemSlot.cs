@@ -43,8 +43,9 @@ public class ItemSlot : MonoBehaviour
         return slot;
     }
 
-    public Collider2D GetClosetsOverlap()
+    public Collider2D GetClosetsOverlap(out float distance)
     {
+        distance = 0;
         Collider2D closetsOverlap = new Collider2D();
         
         List<Collider2D> overlaps = new List<Collider2D>();
@@ -67,6 +68,7 @@ public class ItemSlot : MonoBehaviour
             }
         }
 
+        distance = minDistance;
         return closetsOverlap;
     }
 }
