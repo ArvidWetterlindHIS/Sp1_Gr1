@@ -52,10 +52,10 @@ public class Item : MonoBehaviour
         
         foreach (ItemSlot slots in itemSlots)
         {
-            Collider2D inventoryCollider = slots.GetClosetsOverlap();
+            Collider2D inventoryCollider = slots.GetClosetsOverlap(out float distance);
             InventorySlot inventorySlot = inventoryCollider.GetComponent<InventorySlot>();
 
-            if (inventorySlot.HasItem || inventoryCollider == null)
+            if (inventorySlot.HasItem || inventoryCollider == null || distance > ItemSlot.Size)
             {
                 canPlace = false;
             }
