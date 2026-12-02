@@ -72,7 +72,7 @@ public class Actor : MonoBehaviour
 
     
     
-    public void LateUpdate() 
+    public void LateUpdate() //text follows each actor
     {
         if (actorHealthText == null || actorCanvas == null || Camera.main == null)
         {
