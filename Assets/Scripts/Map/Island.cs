@@ -62,9 +62,6 @@ public class Island : MonoBehaviour
     {
         List<Material> materials = AssetHelper.GetAssets<Material>("DashLine t:Material");
         Material dashMaterial = materials.FirstOrDefault();
-        
-        //conectionRenderer.positionCount = connections.Count * 2;
-        //conectionRenderer.textureMode = LineTextureMode.Tile;
 
         Vector3 start = new Vector3(transform.position.x, transform.position.y - 0.5f, transform.position.z + 1);
         foreach (var connection in connections)
@@ -83,14 +80,6 @@ public class Island : MonoBehaviour
 
             line.SetPosition(1, new Vector3(connection.IslandPosition.x, connection.IslandPosition.y - 0.5f, connection.IslandPosition.z + 1));
         }
-        
-        /*
-        for (int i = 0; i < connections.Count; i++)
-        {
-            conectionRenderer.SetPosition(i * 2, new Vector3(transform.position.x, transform.position.y - 0.5f, transform.position.z + 1));
-            conectionRenderer.SetPosition(i * 2 + 1, new Vector3(connections[i].IslandPosition.x, connections[i].IslandPosition.y -0.5f, connections[i].IslandPosition.z + 1));
-        }
-        */
     }
     
     public void LoadScene()
