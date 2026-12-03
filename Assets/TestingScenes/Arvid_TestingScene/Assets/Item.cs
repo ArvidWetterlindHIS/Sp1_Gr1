@@ -7,32 +7,28 @@ using UnityEngine.InputSystem;
 
 public class Item : MonoBehaviour
 {
-    //[SerializeField] private BoxCollider2D pickUpCollider;
     [SerializeField] private SpriteRenderer spriteRenderer;
+    public ItemData ItemData;
     
-    public static List<ItemSlot> itemSlots = new List<ItemSlot>();
-    public int SlotCount => itemSlots.Count;
+    public List<ItemSlot> itemSlots = new List<ItemSlot>();
 
-    public static Item CreateItemFromItemData(ItemData itemData)
+    public static void CreateItemFromItemData(ItemData itemData)
     {
         GameObject itemObject = new GameObject(itemData.Name);
         Item item = itemObject.AddComponent<Item>();
 
+        item.ItemData = itemData;
+        
         string filterString = itemData.SpriteName + " " + "t:Sprite";
         List<Sprite> sprites = AssetHelper.GetAssets<Sprite>(filterString);
-
-        //item.pickUpCollider = itemObject.AddComponent<BoxCollider2D>();
+        
         item.spriteRenderer = itemObject.AddComponent<SpriteRenderer>();
-        
         item.spriteRenderer.sprite = sprites.FirstOrDefault();
-        //item.pickUpCollider.size = item.spriteRenderer.size;
         
-        CreateItemSlotsFromItemData(itemObject, itemData);
-        
-        return item;
+        CreateItemSlotsFromItemData(itemObject, item, itemData);
     }
 
-    private static void CreateItemSlotsFromItemData(GameObject gameObject, ItemData itemData)
+    private static void CreateItemSlotsFromItemData(GameObject gameObject, Item item, ItemData itemData)
     {
         SpriteRenderer renderer = gameObject.GetComponent<SpriteRenderer>();
 
@@ -43,12 +39,14 @@ public class Item : MonoBehaviour
         foreach (Vector2 index in itemData.SlotIndexes)
         {
             ItemSlot itemSlot = ItemSlot.Create(gameObject.transform, topLeftOffset, "itemSlot", index);
-            itemSlots.Add(itemSlot);
+            item.itemSlots.Add(itemSlot);
         }
     }
 
-    public bool CanPlace()
+    public bool CanPlace(out List<InventorySlot> targetSlot)
     {
+        targetSlot = new List<InventorySlot>();
+        
         foreach (ItemSlot itemSlot in itemSlots)
         {
             Collider2D inventoryCollider = itemSlot.GetClosetsOverlap(out float distance);
@@ -61,27 +59,17 @@ public class Item : MonoBehaviour
             if (inventorySlot == null)
                 return false;
 
-            if (inventorySlot.HasItem || distance > ItemSlot.Size)
+            if (inventorySlot.HasItem || distance > ItemSlot.Size / 2f)
                 return false;
+            
+            targetSlot.Add(inventorySlot);
         }
 
         return true;
     }
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
 
-    }
-    
-    // Update is called once per frame
-    void Update()
+    public static Vector2 GetSpriteSize(Item item)
     {
- 
-    }
-
-    public bool CanPlacedOnIndex()
-    {
-        return true;
+        return item.spriteRenderer.bounds.size;
     }
 }

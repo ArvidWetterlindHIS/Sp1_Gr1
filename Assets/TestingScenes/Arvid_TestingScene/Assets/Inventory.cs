@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,11 +15,9 @@ public class Inventory : MonoBehaviour
     {
         CreateSlots(8, 5, new Vector2(1f, 1f),1);
         Item.CreateItemFromItemData(ItemHelper.GetItemDataByID(0));
+        Item.CreateItemFromItemData(ItemHelper.GetItemDataByID(1));
+        Item.CreateItemFromItemData(ItemHelper.GetItemDataByID(2));
     }
-    // TODO: Items will not have a list of vector2's but a list of a new class called something like ItemSlot. That
-    // TODO: class will check if it is colliding with any inventorySlots. If All ItemSlots of a given item collide with
-    // TODO: an empty InventorySlot the item will be allowed to be placed on those slots and added to the inventory.
-    // TODO: The ItemSlots are children of the original time and there positions are calculated fron the ItemData.SlotIndexes
 
     // Update is called once per frame
     void Update()
@@ -35,20 +34,64 @@ public class Inventory : MonoBehaviour
         {
             Item item = hit.GetComponentInParent<Item>();
             movingItem = item;
+            RemoveItem(movingItem);
         }
 
         if (Mouse.current.leftButton.wasReleasedThisFrame && movingItem != null)
         {
-            if (movingItem.CanPlace())
-                movingItem = null;
-            
-            
+            PlaceItem();
         }
 
         if (movingItem == null)
             return;
         
-        movingItem.transform.position = mousePosition;
+        movingItem.transform.position = new Vector3(mousePosition.x, mousePosition.y, -5);
+    }
+
+    private void PlaceItem()
+    {
+        if (!movingItem.CanPlace(out List<InventorySlot> targetSlot))
+        {
+            movingItem = null;
+            return;
+        }
+            
+        ItemSlot anchor = movingItem.itemSlots[0];
+
+        Collider2D inventoryCollider = anchor.GetClosetsOverlap(out float distance);
+
+        Vector3 inventorySlotPosition = inventoryCollider.transform.position;
+        
+        Vector3 anchorOffset = anchor.transform.position - movingItem.transform.position;
+
+        movingItem.transform.position = inventorySlotPosition - anchorOffset;
+
+        movingItem.transform.position = new Vector3(movingItem.transform.position.x, movingItem.transform.position.y, movingItem.transform.position.z - 1);
+            
+        foreach (InventorySlot slot in targetSlot)
+        {
+            slot.containingItem = movingItem;
+        }
+        
+        items.Add(movingItem.ItemData);
+        movingItem = null;
+    }
+    
+    
+    private void RemoveItem(Item item)
+    {
+        items.RemoveAll(c => c == item.ItemData);
+        
+        foreach (List<InventorySlot> row in slots)
+        {
+            foreach (InventorySlot slot in row)
+            {
+                if (slot.containingItem == item)
+                {
+                    slot.containingItem = null;
+                }
+            }
+        }
     }
 
     private void CreateSlots(int width, int height, Vector2 slotDifference, float zPosition)
