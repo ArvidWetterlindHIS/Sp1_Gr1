@@ -32,7 +32,7 @@ public class Combat : MonoBehaviour
         //WHEN THE COMBAT IS DONE CALL ENDCOMBAT FUNCTION
     }
     
-    public void EndCombat()
+    public static void EndCombat()
     {
         //GIVE DROPS BASED ON THE KILLED ENEMIES
         //SEND THE PLAYER BACK TO THE MAP SCENE

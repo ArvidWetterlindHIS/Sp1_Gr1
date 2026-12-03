@@ -4,11 +4,21 @@ using UnityEngine;
 
 public class Enemy : Actor
 {
-    // public static Enemy CreateEnemy(string objectName, string enemyName, Sprite enemySprite, Vector3 enemyPosition, int enemyDamage, int enemyMaxHealth, int enemyHealth)
-    // {
-    //     GameObject enemyObject = new GameObject(objectName);
-    //     Enemy enemy = enemyObject.AddComponent<Enemy>();
-    //     enemy.Initialize(enemyName, enemySprite, enemyPosition, enemyDamage, enemyMaxHealth, enemyHealth);
-    //     return enemy;
-    // }
+    public override void TakeDamage(int damage, Actor actor)
+    {
+        base.TakeDamage(damage, actor);
+        EnemyAttack(actor);
+    }
+
+    public static void EnemyAttack(Actor player)
+    {
+        for (int i = 0; i <= CombatHandler.enemyAmount; i++)
+        {
+            player.TakeDamage(1, player);
+            // PLAY ENEMY ATTACK ANIMATION HERE TOO
+        }
+    }
+
+
+
 }

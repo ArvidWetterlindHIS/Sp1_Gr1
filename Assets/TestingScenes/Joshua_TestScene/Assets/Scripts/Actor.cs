@@ -1,10 +1,12 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Actor : MonoBehaviour
 {
     private TextMeshProUGUI actorHealthText;
+    private Button actorDamageButton;
     private Canvas actorCanvas;
     
     [SerializeField] private int actorDamage;
@@ -20,7 +22,7 @@ public class Actor : MonoBehaviour
     
     public int Health => actorHealth;
     
-    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0)
+    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, Button actorDamageButton, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0)
     {
         actorRenderer = gameObject.AddComponent<SpriteRenderer>();
         
@@ -40,25 +42,27 @@ public class Actor : MonoBehaviour
         this.actorHealthText.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
         this.actorHealthText.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
         
+        this.actorDamageButton = Instantiate(actorDamageButton, actorCanvas.transform);
+        this.actorDamageButton.transform.localPosition = new Vector3(0, -3f, 0);
+        
         UpdateHealthText();
     }
         
-    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, int actorDamage, int actorMaxHealth, int actorHealth) where T: Actor
+    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, Button actorDamageButton, int actorDamage, int actorMaxHealth, int actorHealth) where T: Actor
     {
         GameObject actorObject =  new GameObject(objectName);
         T actor = actorObject.AddComponent<T>();
         
-        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, actorDamage, actorMaxHealth, actorHealth);
+        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, actorDamageButton, actorDamage, actorMaxHealth, actorHealth);
         return actor;
     }
 
     public void UpdateHealthText()
     {
-        
         actorHealthText.text = actorName + "\nHP:" + actorHealth + "/" +  actorMaxHealth;
     }
     
-    public virtual void TakeDamage(int damage)
+    public virtual void TakeDamage(int damage, Actor actor)
     {
         actorHealth = Mathf.Max(0, actorHealth - damage);
         UpdateHealthText();
@@ -87,6 +91,7 @@ public class Actor : MonoBehaviour
         {
             actorHealthText.rectTransform.anchoredPosition = localPosition;
         }
+        
         
     }
 }
