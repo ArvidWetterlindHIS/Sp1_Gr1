@@ -8,7 +8,7 @@ public class InventorySlot : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private BoxCollider2D slotCollider2D;
 
-    [SerializeField] private Item containingItem;
+    [SerializeField] public Item containingItem;
     public bool HasItem => containingItem != null;
 
     public void Initialize(Vector2 index)

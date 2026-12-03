@@ -68,4 +68,28 @@ public class ItemSlot : MonoBehaviour
 
         return closestOverlap;
     }
+
+    public void AddItemToInventorySlot(Item item)
+    {
+        Collider2D inventorySlotCollider = GetClosetsOverlap(out float distance);
+        
+        if (inventorySlotCollider == null)
+            return;
+        
+        InventorySlot slot = inventorySlotCollider.GetComponentInParent<InventorySlot>();
+
+        slot.containingItem = item;
+    }
+
+    public void RemoveItemFromInvetorySlot()
+    {
+        Collider2D inventorySlotCollider = GetClosetsOverlap(out float distance);
+        
+        if (inventorySlotCollider == null)
+            return;
+            
+        InventorySlot slot = inventorySlotCollider.GetComponentInParent<InventorySlot>();
+
+        slot.containingItem = null;
+    }
 }
