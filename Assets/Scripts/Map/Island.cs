@@ -98,5 +98,15 @@ public class Island : MonoBehaviour
         if (SceneHelper.CheckSceneExists(islandName))
             SceneManager.LoadScene(islandName);
     }
+
+    public void SetColor(Color color)
+    {
+        islandRenderer.color = color;
+    }
+
+    public void ResetColor()
+    {
+        islandRenderer.color = new Color(1, 1, 1);
+    }
 }
 

@@ -38,6 +38,7 @@ public class MapHandler : MonoBehaviour
         CreateIslandsFromData();
         
         KnowCurrentIsland();
+        HideUnreachableIsland();
     }
 
     // Update is called once per frame
@@ -58,6 +59,36 @@ public class MapHandler : MonoBehaviour
             
             SetCurrentIsland(island);
             island.LoadScene();
+        }
+    }
+
+    private void HideUnreachableIsland()
+    {
+        ResetColors();
+
+        foreach (List<Island> islands in _islands)
+        {
+            foreach (Island island in islands)
+            {
+                if (island.GetData() == _currentIsland)
+                    continue;
+
+                if (!_currentIsland.Connections.Contains(island.GetData()))
+                {
+                    island.SetColor(new Color(0.4f, 0.4f, 0.4f));
+                }
+            }
+        }
+    }
+
+    private void ResetColors()
+    {
+        foreach (List<Island> islands in _islands)
+        {
+            foreach (Island island in islands)
+            {
+                island.ResetColor();
+            }
         }
     }
 
@@ -89,6 +120,7 @@ public class MapHandler : MonoBehaviour
         CreateIslandsFromData();
         SetCamera?.Invoke(_currentIsland.IslandPosition.y);
         KnowCurrentIsland();
+        HideUnreachableIsland();
     }
 
     private void SetCurrentIsland(Island island) { _currentIsland = island.GetData(); _currentIsland.IslandObjectName = island.name; }
