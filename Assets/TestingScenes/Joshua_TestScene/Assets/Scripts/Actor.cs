@@ -78,18 +78,25 @@ public class Actor : MonoBehaviour
     
     public void LateUpdate() //text follows each actor
     {
-        if (actorHealthText == null || actorCanvas == null || Camera.main == null)
+        if (actorDamageButton == null || actorHealthText == null || actorCanvas == null || Camera.main == null)
         {
             return;
         }
         
-        Vector3 screenPosition = Camera.main.WorldToScreenPoint(transform.position + new Vector3(-2, 4f, 0));
+        Vector3 screenPosition = Camera.main.WorldToScreenPoint(transform.position + new Vector3(0, 3f, 0));
         
         Camera canvasCamera = actorCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : actorCanvas.worldCamera;
         
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(actorCanvas.transform as RectTransform, screenPosition, canvasCamera, out Vector2 localPosition))
         {
             actorHealthText.rectTransform.anchoredPosition = localPosition;
+        }
+        
+        Vector3 buttonScreenPosition = Camera.main.WorldToScreenPoint(transform.position + new Vector3(0, -3f, 0));
+        
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(actorCanvas.transform as RectTransform, buttonScreenPosition, canvasCamera, out Vector2 buttonLocalPosition))
+        {
+            actorDamageButton.GetComponent<RectTransform>().anchoredPosition = buttonLocalPosition;
         }
         
         

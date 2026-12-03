@@ -6,7 +6,6 @@ public class CombatHandler : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI healthTextPrefab;
     [SerializeField] private Canvas actorCanvas;
-    [SerializeField] private Button actorDamageButton;
 
     [Header("Player")]
     [SerializeField] private string playerObjectName = "Player";
@@ -16,6 +15,7 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private int playerDamage = 3;
     [SerializeField] private int playerMaxHealth = 20;
     [SerializeField] private int playerHealth = 20;
+    [SerializeField] private Button playerItemButton;
     
     [Header("Enemies")] 
     [SerializeField] private string enemyObjectName = "Enemy";
@@ -30,6 +30,9 @@ public class CombatHandler : MonoBehaviour
     public static int enemyAmount;
     private void Start()
     {
+        Debug.Log("Health Text Prefab: " + healthTextPrefab);
+        Debug.Log("Actor Canvas: " + actorCanvas);
+        Debug.Log("Player Item Button: " + playerItemButton);
         Actor.CreateActor<Player>(
             playerObjectName,
             playerName,
@@ -37,14 +40,14 @@ public class CombatHandler : MonoBehaviour
             playerPosition,
             healthTextPrefab,
             actorCanvas,
-            actorDamageButton,
+            playerItemButton,
             playerDamage,
             playerMaxHealth,
             playerHealth
         );
         
         enemyAmount = Random.Range(1, 3);
-        for (int i = 0; i <= enemyAmount; i++)
+        for (int i = 0; i < enemyAmount; i++)
         {
             Vector3 spawnPosition = enemyPosition + new Vector3(i * 3, 0, 0);
             Enemy.CreateActor<Enemy>(
