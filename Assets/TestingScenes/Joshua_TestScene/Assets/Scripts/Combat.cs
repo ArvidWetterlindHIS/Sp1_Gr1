@@ -34,7 +34,7 @@ public class Combat : MonoBehaviour
     
     public static void EndCombat()
     {
-        onCombatEnd.invoke;
+        onCombatEnd?.invoke();
         //GIVE DROPS BASED ON THE KILLED ENEMIES
         //SEND THE PLAYER BACK TO THE MAP SCENE
         //SEND TO END SCENE IF PLAYER HEALTH IS LESS THAN OR EQUAL TO 0
