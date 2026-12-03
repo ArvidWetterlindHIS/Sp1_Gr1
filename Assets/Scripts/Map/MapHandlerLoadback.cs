@@ -5,6 +5,8 @@ public class MapHandlerLoadback : MonoBehaviour
 {
     [SerializeField] private MapHandler _mapHandler;
     [SerializeField] private float time;
+    [SerializeField] private float maxTime;
+    [SerializeField] private bool useTimeThing = true;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -12,6 +14,16 @@ public class MapHandlerLoadback : MonoBehaviour
         _mapHandler = FindFirstObjectByType<MapHandler>();
     }
 
+    void OnEnable()
+    {
+        Combat.onCombatEnd += LoadBack;
+    }
+
+    void OnDisable()
+    {
+        Combat.onCombatEnd -= LoadBack;
+    }
+    
     public void LoadBack()
     {
         _mapHandler.LoadbackMap();
@@ -20,9 +32,12 @@ public class MapHandlerLoadback : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!useTimeThing)
+            return;
+        
         time += Time.deltaTime;
         
-        if (time > 3)
+        if (time > maxTime)
         {
             _mapHandler.LoadbackMap();
         }

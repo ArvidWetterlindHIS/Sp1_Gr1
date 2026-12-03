@@ -24,6 +24,22 @@ public class Inventory : MonoBehaviour
     {
         MoveItem();
     }
+
+    public static void CreateInventoryFromData(string objectName, InventoryData inventoryData)
+    {
+        GameObject inventoryObject = new GameObject(objectName);
+        Inventory inventory = inventoryObject.AddComponent<Inventory>();
+        
+        inventory.CreateSlots(8, 5, new Vector2(1f, 1f),1);
+
+        if (inventoryData.items.Count <= 0)
+            return;
+        
+        foreach (ItemData itemData in inventoryData.items)
+        {
+            Item.CreateItemFromItemData(itemData);
+        }
+    }
     
     public void MoveItem()
     {

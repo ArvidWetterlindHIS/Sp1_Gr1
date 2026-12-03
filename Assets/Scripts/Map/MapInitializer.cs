@@ -7,7 +7,7 @@ public class MapInitializer : MonoBehaviour
     {
         if(FindObjectsByType<MapHandler>(FindObjectsSortMode.None).Length >= 1)
             return;
-
+        
         GameObject mapHandelrObject = new GameObject("MapHandler");
         MapHandler mapHandler = mapHandelrObject.AddComponent<MapHandler>();
     }

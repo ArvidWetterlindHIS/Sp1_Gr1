@@ -225,6 +225,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapHandlerLoadback
   _mapHandler: {fileID: 0}
   time: 0
+  maxTime: 3
+  useTimeThing: 1
 --- !u!1 &866656114
 GameObject:
   m_ObjectHideFlags: 0

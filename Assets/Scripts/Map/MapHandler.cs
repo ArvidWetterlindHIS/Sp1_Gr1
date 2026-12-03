@@ -50,6 +50,9 @@ public class MapHandler : MonoBehaviour
         if (hit != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             Island island = hit.GetComponent<Island>();
+            
+            if (island == null)
+                return;
 
             if (!IsAllowedToMoveToIsland(island.GetData()))
             {
