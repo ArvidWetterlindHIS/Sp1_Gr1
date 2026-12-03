@@ -9,7 +9,7 @@ using TMPro;
 
 public class Combat : MonoBehaviour
 {
-
+    public static event Action onCombatEnd;
     public void InitiateCombat()
     {
         SceneManager.LoadSceneAsync("FightScene", LoadSceneMode.Single); //SWITCH TO FIGHT SCENE
@@ -34,10 +34,11 @@ public class Combat : MonoBehaviour
     
     public static void EndCombat()
     {
+        onCombatEnd.invoke;
         //GIVE DROPS BASED ON THE KILLED ENEMIES
         //SEND THE PLAYER BACK TO THE MAP SCENE
         //SEND TO END SCENE IF PLAYER HEALTH IS LESS THAN OR EQUAL TO 0
-        
+
 
     }
     //

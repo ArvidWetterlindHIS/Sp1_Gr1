@@ -21,6 +21,7 @@ public class Actor : MonoBehaviour
     
     
     public int Health => actorHealth;
+    public int Damage => actorDamage;
     
     public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, Button actorDamageButton, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0)
     {
@@ -44,6 +45,29 @@ public class Actor : MonoBehaviour
         
         this.actorDamageButton = Instantiate(actorDamageButton, actorCanvas.transform);
         this.actorDamageButton.transform.localPosition = new Vector3(0, -3f, 0);
+        if (this is Enemy)
+        {
+            this.actorDamageButton.GetComponentInChildren<TextMeshProUGUI>().text = "Attack";
+            Player player = FindFirstObjectByType<Player>();
+            this.actorDamageButton.onClick.AddListener(() =>
+            {
+                if (player != null)
+                {
+                    TakeDamage(player.Damage, player);
+                }
+            });
+        }
+
+        if (this is Player)
+        {
+            this.actorDamageButton.GetComponentInChildren<TextMeshProUGUI>().text = "Heal";
+            this.actorDamageButton.onClick.AddListener(() =>
+            {
+                Debug.Log("Heal button clicked!");
+                Heal(5, this);
+            });
+                
+        }
         
         UpdateHealthText();
     }
@@ -68,7 +92,7 @@ public class Actor : MonoBehaviour
         UpdateHealthText();
     }
 
-    public virtual void Heal(int amount)
+    public virtual void Heal(int amount, Actor actor)
     {
         actorHealth = Mathf.Min(actorMaxHealth, actorHealth + amount);
         UpdateHealthText();
