@@ -60,7 +60,7 @@ public class Island : MonoBehaviour
     
     public void DrawConnections()
     {
-        List<Material> materials = AssetHelper.GetAssets<Material>("DashLine t:Material");
+        List<Material> materials = AssetHelper.GetAssets<Material>("DashLine");
         Material dashMaterial = materials.FirstOrDefault();
 
         Vector3 start = new Vector3(transform.position.x, transform.position.y - 0.5f, transform.position.z + 1);

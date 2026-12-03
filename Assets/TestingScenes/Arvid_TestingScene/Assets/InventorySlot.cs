@@ -13,7 +13,7 @@ public class InventorySlot : MonoBehaviour
 
     public void Initialize(Vector2 index)
     {
-        List<Sprite> sprites = AssetHelper.GetAssets<Sprite>("InvetorySlotPlaceholder t:Sprite");
+        List<Sprite> sprites = AssetHelper.GetAssets<Sprite>("InvetorySlotPlaceholder");
         
         spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
         slotCollider2D = gameObject.AddComponent<BoxCollider2D>();

@@ -1,9 +1,6 @@
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
-using UnityEditor.UIElements;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Item : MonoBehaviour
 {
@@ -19,8 +16,8 @@ public class Item : MonoBehaviour
 
         item.ItemData = itemData;
         
-        string filterString = itemData.SpriteName + " " + "t:Sprite";
-        List<Sprite> sprites = AssetHelper.GetAssets<Sprite>(filterString);
+        //string filterString = itemData.SpriteName + " " + "t:Sprite";
+        List<Sprite> sprites = AssetHelper.GetAssets<Sprite>(itemData.SpriteName);
         
         item.spriteRenderer = itemObject.AddComponent<SpriteRenderer>();
         item.spriteRenderer.sprite = sprites.FirstOrDefault();

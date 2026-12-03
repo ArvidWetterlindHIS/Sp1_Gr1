@@ -1,11 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
-using System.Collections.Generic;
-using System.Collections;
-using UnityEngine.Events;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
-using TMPro;
 using System;
 
 public class Combat : MonoBehaviour

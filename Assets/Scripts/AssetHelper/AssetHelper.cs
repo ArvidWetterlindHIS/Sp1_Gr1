@@ -1,12 +1,40 @@
 using System.Collections.Generic;
-using System.IO;
-using UnityEditor;
+using System.Linq;
+using UnityEngine;
 
 /// <summary>
 /// Contains Asset relevant methods.
 /// </summary>
 public static class AssetHelper
 {
+    
+    private static AssetRegistry _registry;
+
+    private static AssetRegistry Registry
+    {
+        get
+        {
+            if (_registry == null)
+                _registry = Resources.Load<AssetRegistry>("AssetRegistry");
+
+            return _registry;
+        }
+    }
+
+    public static List<T> GetAssets<T>(string filter)
+        where T : Object
+    {
+        return Registry.assets.OfType<T>().Where(asset => asset.name.Contains(filter)).ToList();
+    }
+
+    public static List<string> GetAssetsNames<T>(string filter)
+        where T : Object
+    {
+        return GetAssets<T>(filter).Select(asset => asset.name).ToList();
+    }
+    
+    /*
+    
     /// <summary>
     /// Gets a list of assets with the given filters.
     /// </summary>
@@ -59,4 +87,6 @@ public static class AssetHelper
         
         return objects;
     }
+    
+    */
 }

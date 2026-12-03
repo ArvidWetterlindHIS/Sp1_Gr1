@@ -31,8 +31,11 @@ public class MapHandler : MonoBehaviour
     {
         DontDestroyOnLoad(gameObject);
         
-        _islandNames = AssetHelper.GetAssetsNames("Island t:Sprite");
-        _islandSprites = AssetHelper.GetAssets<Sprite>("Island t:Sprite");
+        //_islandNames = AssetHelper.GetAssetsNames("Island t:Sprite");
+        //_islandSprites = AssetHelper.GetAssets<Sprite>("Island t:Sprite");
+
+        _islandSprites = AssetHelper.GetAssets<Sprite>("Island");
+        _islandNames = _islandSprites.Select(sprite => sprite.name.EndsWith("_0") ? sprite.name[..^2] : sprite.name).ToList();
         
         CreateIslandData(height: Height, width: Width, minPosX: MinPosX, maxPosX: MaxPosX, posY: PosY, posZ: PosZ);
         CreateIslandsFromData();
@@ -100,7 +103,7 @@ public class MapHandler : MonoBehaviour
         GameObject xSpot = new GameObject("XMarksTheSpot");
         xSpot.AddComponent<SpriteRenderer>();
 
-        List<Sprite> sprites = AssetHelper.GetAssets<Sprite>("X_marks_the_spot t:Sprite");
+        List<Sprite> sprites = AssetHelper.GetAssets<Sprite>("X_marks_the_spot");
 
         xSpot.GetComponent<SpriteRenderer>().sprite = sprites.FirstOrDefault();
         xSpot.transform.position = new Vector3(_currentIsland.IslandPosition.x, _currentIsland.IslandPosition.y, _currentIsland.IslandPosition.z - 1);

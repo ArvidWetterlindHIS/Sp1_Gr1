@@ -8,6 +8,26 @@ using System.IO;
 public static class SceneHelper
 {
     /// <summary>
+    /// Checks if a scene exists in the Scene List.
+    /// </summary>
+    public static bool CheckSceneExists(string sceneName)
+    {
+        for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
+        {
+            string path = SceneUtility.GetScenePathByBuildIndex(i);
+            string name = Path.GetFileNameWithoutExtension(path);
+
+            if (name == sceneName)
+                return true;
+        }
+
+        Debug.LogError($"No scene with the name {sceneName} exists in the Scene List!");
+        return false;
+    }
+    
+    /*
+    
+    /// <summary>
     /// Checks if a scene exists in the Asset folder or in the Scene List.
     /// </summary>
     /// <param name="sceneName">The name of the scene to check.</param>
@@ -44,4 +64,7 @@ public static class SceneHelper
 
         return true;
     }
+    
+    */
+    
 }
