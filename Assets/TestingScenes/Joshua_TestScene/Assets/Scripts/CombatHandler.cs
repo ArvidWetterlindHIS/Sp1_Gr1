@@ -1,11 +1,13 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CombatHandler : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI healthTextPrefab;
     [SerializeField] private Canvas actorCanvas;
-    
+    [SerializeField] private Button actorDamageButton;
+
     [Header("Player")]
     [SerializeField] private string playerObjectName = "Player";
     [SerializeField] private string playerName = "Scab";
@@ -16,13 +18,16 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private int playerHealth = 20;
     
     [Header("Enemies")] 
-    [SerializeField] private Sprite EnemySprite;
     [SerializeField] private string enemyObjectName = "Enemy";
     [SerializeField] private string enemyName = "Skeleton";
+    [SerializeField] private Sprite enemySprite;
     [SerializeField] private Vector3 enemyPosition;
     [SerializeField] private int enemyDamage = 1;
     [SerializeField] private int enemyMaxHealth = 5;
     [SerializeField] private int enemyHealth = 5;
+    [SerializeField] private Button enemyDamageButton;
+
+    public static int enemyAmount;
     private void Start()
     {
         Actor.CreateActor<Player>(
@@ -32,22 +37,24 @@ public class CombatHandler : MonoBehaviour
             playerPosition,
             healthTextPrefab,
             actorCanvas,
+            actorDamageButton,
             playerDamage,
             playerMaxHealth,
             playerHealth
         );
         
-        int enemyAmount = Random.Range(1, 3);
+        enemyAmount = Random.Range(1, 3);
         for (int i = 0; i <= enemyAmount; i++)
         {
             Vector3 spawnPosition = enemyPosition + new Vector3(i * 3, 0, 0);
             Enemy.CreateActor<Enemy>(
                 enemyObjectName,
                 enemyName,
-                EnemySprite,
+                enemySprite,
                 spawnPosition,
                 healthTextPrefab,
                 actorCanvas,
+                enemyDamageButton,
                 enemyDamage,
                 enemyMaxHealth, 
                 enemyHealth
