@@ -450,7 +450,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CombatHandler
   healthTextPrefab: {fileID: 7358347707416528047, guid: e7030a09690a1584fa43a6858a341f09, type: 3}
   actorCanvas: {fileID: 726810989}
-  actorDamageButton: {fileID: 125465622}
   playerObjectName: Player
   playerName: Scab
   playerSprite: {fileID: 21300000, guid: da75860ed46fd1f4893477bd43fb5cb6, type: 3}
@@ -458,9 +457,10 @@ MonoBehaviour:
   playerDamage: 3
   playerMaxHealth: 20
   playerHealth: 20
+  playerItemButton: {fileID: 125465622}
   enemyObjectName: Enemy
   enemyName: Skeleton
-  enemySprite: {fileID: 0}
+  enemySprite: {fileID: 21300000, guid: 4f2159af2789b364597f060a46f1e7a0, type: 3}
   enemyPosition: {x: 1, y: 0, z: 0}
   enemyDamage: 1
   enemyMaxHealth: 5
@@ -626,6 +626,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 726810991}
     m_Modifications:
+    - target: {fileID: 2119923277505389311, guid: 5efec7ce0851fe24a9fb19a26103bae4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2119923277505389311, guid: 5efec7ce0851fe24a9fb19a26103bae4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1419043053}
     - target: {fileID: 5136655836151566768, guid: 5efec7ce0851fe24a9fb19a26103bae4, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
