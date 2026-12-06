@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -57,13 +58,18 @@ public class Island : MonoBehaviour
             Connections = connections
         };
     }
+
+    public Sprite GetSprite()
+    {
+        return islandRenderer.sprite;
+    }
     
-    public void DrawConnections()
+    public void DrawConnections(float zOffset, List<IslandData> visitedIslands, bool isCurrentIsland = false)
     {
         List<Material> materials = AssetHelper.GetAssets<Material>("DashLine");
         Material dashMaterial = materials.FirstOrDefault();
 
-        Vector3 start = new Vector3(transform.position.x, transform.position.y - 0.5f, transform.position.z + 1);
+        Vector3 start = new Vector3(transform.position.x, transform.position.y - 0.5f, transform.position.z + zOffset);
         foreach (var connection in connections)
         {
             GameObject lineObject = new GameObject("ConnectionLine");
@@ -75,10 +81,20 @@ public class Island : MonoBehaviour
             line.material = dashMaterial;
             line.positionCount = 2;
             line.textureMode = LineTextureMode.Tile;
+            line.material.color = Color.black;
+
+            if (visitedIslands.Contains(this.GetData()))
+            {
+                if (connection == visitedIslands[Math.Clamp(visitedIslands.IndexOf(this.GetData()) + 1, 0, visitedIslands.Count - 1)])
+                    line.material.color = Color.gray;
+            }
+
+            if (isCurrentIsland)
+                line.material.color = Color.white;
 
             line.SetPosition(0, start);
 
-            line.SetPosition(1, new Vector3(connection.IslandPosition.x, connection.IslandPosition.y - 0.5f, connection.IslandPosition.z + 1));
+            line.SetPosition(1, new Vector3(connection.IslandPosition.x, connection.IslandPosition.y - 0.5f, connection.IslandPosition.z + zOffset));
         }
     }
     

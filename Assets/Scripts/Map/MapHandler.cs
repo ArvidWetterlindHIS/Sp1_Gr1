@@ -12,11 +12,14 @@ public class MapHandler : MonoBehaviour
     public static event Action<float> SetCamera;  
     
     private const int Height = 10, Width = 3; 
-    private const float MinPosX = -11f, MaxPosX = 11f, PosY = 5f, PosZ = 1f;
+    private const float MinPosX = -11f, MaxPosX = 11f, PosY = 5f, PosZ = 0f;
+
+    private bool _createdHighlight = false;
     
+    private Dictionary<string, List<int>> ConnetionTypes => CreateConectionTypes();
     private readonly List<List<IslandData>> _islandsData = new List<List<IslandData>>();
     private List<List<Island>> _islands = new List<List<Island>>();
-    private Dictionary<string, List<int>> ConnetionTypes => CreateConectionTypes();
+    private readonly List<IslandData> _visitedIslands = new List<IslandData>();
     
     private List<string> _islandNames;
     private List<Sprite> _islandSprites;
@@ -30,9 +33,6 @@ public class MapHandler : MonoBehaviour
     void Start()
     {
         DontDestroyOnLoad(gameObject);
-        
-        //_islandNames = AssetHelper.GetAssetsNames("Island t:Sprite");
-        //_islandSprites = AssetHelper.GetAssets<Sprite>("Island t:Sprite");
 
         _islandSprites = AssetHelper.GetAssets<Sprite>("Island");
         _islandNames = _islandSprites.Select(sprite => sprite.name.EndsWith("_0") ? sprite.name[..^2] : sprite.name).ToList();
@@ -40,7 +40,9 @@ public class MapHandler : MonoBehaviour
         CreateIslandData(height: Height, width: Width, minPosX: MinPosX, maxPosX: MaxPosX, posY: PosY, posZ: PosZ);
         CreateIslandsFromData();
         
-        KnowCurrentIsland();
+        _visitedIslands.Add(_islands[0][0].GetData());
+        ShowPath();
+        
         HideUnreachableIsland();
     }
 
@@ -50,11 +52,17 @@ public class MapHandler : MonoBehaviour
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         Collider2D hit = Physics2D.OverlapPoint(mousePosition);
 
-        if (hit != null && Mouse.current.leftButton.wasPressedThisFrame)
+        if (hit != null)
         {
             Island island = hit.GetComponent<Island>();
             
             if (island == null)
+                return;
+            
+            if (_currentIsland.Connections.Contains(island.GetData()))
+                HighlightIsland(island);
+            
+            if (!Mouse.current.leftButton.wasPressedThisFrame)
                 return;
 
             if (!IsAllowedToMoveToIsland(island.GetData()))
@@ -62,10 +70,15 @@ public class MapHandler : MonoBehaviour
                 Debug.Log($"Can't move to {island.name} because there are no valid connections to it from {_currentIsland.IslandObjectName}");
                 return;
             }
-            
+
+            _createdHighlight = false;
             SetCurrentIsland(island);
+            _visitedIslands.Add(island.GetData());
             island.LoadScene();
         }
+
+        _createdHighlight = false;
+        Destroy(GameObject.Find("IslandHighlight"));
     }
 
     private void HideUnreachableIsland()
@@ -76,15 +89,38 @@ public class MapHandler : MonoBehaviour
         {
             foreach (Island island in islands)
             {
-                if (island.GetData() == _currentIsland)
+                IslandData islandData = island.GetData();
+                if (islandData == _currentIsland)
                     continue;
-
+                
+                if (_visitedIslands.Contains(islandData))
+                    continue;
+                
                 if (!_currentIsland.Connections.Contains(island.GetData()))
                 {
                     island.SetColor(new Color(0.4f, 0.4f, 0.4f));
                 }
             }
         }
+    }
+
+    private void HighlightIsland(Island island)
+    {
+        if (_createdHighlight)
+            return;
+        
+        GameObject islandHighlightObject = new GameObject("IslandHighlight");
+        var renderer = islandHighlightObject.AddComponent<SpriteRenderer>();
+
+        List<Material> materials = AssetHelper.GetAssets<Material>("WhiteShaderMaterial");
+            
+        renderer.sprite = island.GetSprite();
+        renderer.material = materials.FirstOrDefault();
+            
+        islandHighlightObject.transform.position = island.transform.position + Vector3.forward;
+        islandHighlightObject.transform.localScale *= 1.1f;
+
+        _createdHighlight = true;
     }
 
     private void ResetColors()
@@ -98,15 +134,19 @@ public class MapHandler : MonoBehaviour
         }
     }
 
-    private void KnowCurrentIsland()
+    private void ShowPath()
     {
-        GameObject xSpot = new GameObject("XMarksTheSpot");
-        xSpot.AddComponent<SpriteRenderer>();
+        foreach (IslandData islandData in _visitedIslands)
+        {
+            GameObject xSpot = new GameObject("XMarksTheSpot");
+            xSpot.AddComponent<SpriteRenderer>();
 
-        List<Sprite> sprites = AssetHelper.GetAssets<Sprite>("X_marks_the_spot");
+            List<Sprite> sprites = AssetHelper.GetAssets<Sprite>("X_marks_the_spot");
 
-        xSpot.GetComponent<SpriteRenderer>().sprite = sprites.FirstOrDefault();
-        xSpot.transform.position = new Vector3(_currentIsland.IslandPosition.x, _currentIsland.IslandPosition.y, _currentIsland.IslandPosition.z - 1);
+            xSpot.GetComponent<SpriteRenderer>().sprite = sprites.FirstOrDefault();
+            Vector3 islandPosition = islandData.IslandPosition;
+            xSpot.transform.position = new Vector3(islandPosition.x, islandPosition.y, islandPosition.z - 1);
+        }
     }
 
     public void LoadbackMap()
@@ -124,8 +164,18 @@ public class MapHandler : MonoBehaviour
         yield return new WaitUntil(() => loadOperation.isDone);
         
         CreateIslandsFromData();
-        SetCamera?.Invoke(_currentIsland.IslandPosition.y);
-        KnowCurrentIsland();
+
+        List<IslandData> nextMapYLevel = new List<IslandData>();
+        for (int i = 0; i < _islandsData.Count; i++)
+        {
+            if (_islandsData[i].Contains(_currentIsland))
+                nextMapYLevel = _islandsData[Math.Clamp(i + 1, 0, _islandsData.Count - 1)];
+        }
+        
+        SetCamera?.Invoke(nextMapYLevel.FirstOrDefault().IslandPosition.y);
+        
+        ShowPath();
+        
         HideUnreachableIsland();
     }
 
@@ -215,8 +265,12 @@ public class MapHandler : MonoBehaviour
                 _islands[y].Add(Island.CreateIsland($"Island{y}{x}", _islandsData[y][x]));
             }
         }
+
+        bool hasConections = _islandsData.Any(c => c.Any(d => d.Connections.Count > 0));
         
-        SetConnections(Height);
+        if (!hasConections) 
+            SetConnections(Height);
+        
         CreateConnectionsFromData();
     }
     
@@ -233,7 +287,11 @@ public class MapHandler : MonoBehaviour
                 }
                 
                 _islands[y][x].connections = datas;
-                _islands[y][x].DrawConnections();
+                
+                if (_islands[y][x].GetData() == _currentIsland)
+                    _islands[y][x].DrawConnections(2, _visitedIslands, true);
+                else
+                    _islands[y][x].DrawConnections(2, _visitedIslands);
             }
         }
     }
@@ -265,12 +323,10 @@ public class MapHandler : MonoBehaviour
                     switch (topCount)
                     {
                         case 2:
-                            AddConnection(_islandsData[y][0], y, "2 0");
-                            AddConnection(_islandsData[y][1], y, "2 1");
+                            SetConecntions2x2(y);
                             continue;
                         case 3:
-                            AddConnection(_islandsData[y][0], y, "3 01");
-                            AddConnection(_islandsData[y][1], y, "3 12");
+                            SetConecntions2x3(y);
                             continue;
                     }
                 continue;
@@ -278,14 +334,10 @@ public class MapHandler : MonoBehaviour
                     switch (topCount)
                     {
                         case 2:
-                            AddConnection(_islandsData[y][0], y, "2 0");
-                            AddConnection(_islandsData[y][1], y, "2 01");
-                            AddConnection(_islandsData[y][2], y, "2 1");
+                            SetConecntions3x2(y);
                             continue;
                         case 3:
-                            AddConnection(_islandsData[y][0], y, "3 01");
-                            AddConnection(_islandsData[y][1], y, "3 1");
-                            AddConnection(_islandsData[y][2], y, "3 12");
+                            SetConecntions3x3(y);
                             continue;
                     }
                 continue;
@@ -338,8 +390,98 @@ public class MapHandler : MonoBehaviour
         connetionTypes.Add("3 2", new List<int> {2});
         connetionTypes.Add("3 01", new List<int> {0, 1});
         connetionTypes.Add("3 12", new List<int> {1, 2});
+        connetionTypes.Add("3 123", new List<int> {0, 1, 2});
 
         return connetionTypes;
+    }
+    
+    private void SetConecntions2x2(int y)
+    {
+        switch (Random.Range(1, 4))
+        {
+            case 1:
+                AddConnection(_islandsData[y][0], y, "2 0");
+                AddConnection(_islandsData[y][1], y, "2 1");
+                break;
+            case 2:
+                AddConnection(_islandsData[y][0], y, "2 0");
+                AddConnection(_islandsData[y][0], y, "2 1");
+                AddConnection(_islandsData[y][1], y, "2 1");
+                break;
+            case 3:
+                AddConnection(_islandsData[y][0], y, "2 0");
+                AddConnection(_islandsData[y][1], y, "2 0");
+                AddConnection(_islandsData[y][1], y, "2 1");
+                break;
+        }
+    }
+    
+    private void SetConecntions2x3(int y)
+    {
+        switch (Random.Range(1, 4))
+        {
+            case 1:
+                AddConnection(_islandsData[y][0], y, "3 01");
+                AddConnection(_islandsData[y][1], y, "3 12");
+                break;
+            case 2:
+                AddConnection(_islandsData[y][0], y, "3 0");
+                AddConnection(_islandsData[y][1], y, "3 12");
+                break;
+            case 3:
+                AddConnection(_islandsData[y][0], y, "3 01");
+                AddConnection(_islandsData[y][1], y, "3 2");
+                break;
+        }
+    }
+    
+    private void SetConecntions3x2(int y)
+    {
+        switch (Random.Range(1, 4))
+        {
+            case 1:
+                AddConnection(_islandsData[y][0], y, "2 0");
+                AddConnection(_islandsData[y][1], y, "2 01");
+                AddConnection(_islandsData[y][2], y, "2 1");
+                break;
+            case 2:
+                AddConnection(_islandsData[y][0], y, "2 01");
+                AddConnection(_islandsData[y][1], y, "2 1");
+                AddConnection(_islandsData[y][2], y, "2 1");
+                break;
+            case 3:
+                AddConnection(_islandsData[y][0], y, "2 0");
+                AddConnection(_islandsData[y][1], y, "2 0");
+                AddConnection(_islandsData[y][2], y, "2 01");
+                break;
+        }
+    }
+    
+    private void SetConecntions3x3(int y)
+    {
+        switch (Random.Range(1, 5))
+        {
+            case 1:
+                AddConnection(_islandsData[y][0], y, "3 01");
+                AddConnection(_islandsData[y][1], y, "3 1");
+                AddConnection(_islandsData[y][2], y, "3 12");
+                break;
+            case 2:
+                AddConnection(_islandsData[y][0], y, "3 0");
+                AddConnection(_islandsData[y][1], y, "3 01");
+                AddConnection(_islandsData[y][2], y, "3 12");
+                break;
+            case 3:
+                AddConnection(_islandsData[y][0], y, "3 01");
+                AddConnection(_islandsData[y][1], y, "3 12");
+                AddConnection(_islandsData[y][2], y, "3 2");
+                break;
+            case 4:
+                AddConnection(_islandsData[y][0], y, "3 0");
+                AddConnection(_islandsData[y][1], y, "3 123");
+                AddConnection(_islandsData[y][2], y, "3 2");
+                break;
+        }
     }
 }
 
