@@ -7,10 +7,15 @@ public class Enemy : Actor
 {
     public void EnemyDamaged(int damage, Actor actor)
     {
-      
+        TakeDamage(damage);
         Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
         foreach (Player player in players)
         {
+            if (player.Health == 0)
+            {
+                SceneChanger.QuitGame();
+                return;
+            }
             Animator playerAnimator = player.GetComponent<Animator>();
             if (playerAnimator != null)
             {
@@ -23,14 +28,14 @@ public class Enemy : Actor
                 enemyAnimator.SetTrigger("Hit");
             } 
         }
-		TakeDamage(damage);
-
+		
+        EnemyAttack(actor);
 		if (AllEnemiesDead())
         {
             Combat.EndCombat();
             return;
         }
-        EnemyAttack(actor);
+        
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         foreach (Enemy enemy in enemies)
         {
@@ -41,19 +46,10 @@ public class Enemy : Actor
 
             }
         }
+        
     }
 
-    public void Update()
-    {
-        Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
-        foreach (Player player in players)
-        {
-            if (player.Health == 0)
-            {
-                SceneChanger.QuitGame();
-            }
-        }
-    }
+    
 
     public static void EnemyAttack(Actor player)
     {
