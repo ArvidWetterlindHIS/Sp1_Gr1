@@ -75,6 +75,7 @@ public class Enemy : Actor
             if (enemy.Health < 0)
             {
                 enemyAnimator.SetBool("Dead", true);
+                
             } 
             if (enemy.Health > 0)
             {

@@ -18,13 +18,14 @@ public class Actor : MonoBehaviour
     [SerializeField] private string actorName;
     [SerializeField] private Sprite actorSprite;
     [SerializeField] public SpriteRenderer actorRenderer;
+
     public Dictionary<string, Sprite> sprites => GetSprites();
 
 
     private Dictionary<string, Sprite> GetSprites()
     {
         List<Sprite> t = AssetHelper.GetAssets<Sprite>("Skeleton");
-        
+
         Dictionary<string, Sprite> s = new Dictionary<string, Sprite>();
         foreach (Sprite sprite in t)
         {
