@@ -10,7 +10,17 @@ public class Enemy : Actor
         Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
         foreach (Player player in players)
         {
-            Animator 
+            Animator playerAnimator = player.GetComponent<Animator>();
+            if (playerAnimator != null)
+            {
+                playerAnimator.SetTrigger("Attack");
+            }
+
+            Animator enemyAnimator = actor.GetComponent<Animator>();
+            if (enemyAnimator != null)
+            {
+                enemyAnimator.SetTrigger("Hit");
+            } 
         }
         base.TakeDamage(damage, actor);
         if (AllEnemiesDead())
