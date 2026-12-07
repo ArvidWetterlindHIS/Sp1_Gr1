@@ -199,7 +199,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: aa2d34a7ab677bc4b94b3a36fc9f4470, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -220,7 +220,7 @@ Transform:
   m_GameObject: {fileID: 203052113}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0236, y: 0.0647, z: -9}
+  m_LocalPosition: {x: 0.0236, y: 0.0647, z: 0}
   m_LocalScale: {x: 0.89426666, y: 0.89847565, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -549,6 +549,7 @@ MonoBehaviour:
   playerMaxHealth: 20
   playerHealth: 20
   playerItemButton: {fileID: 125465622}
+  playerAnimationController: {fileID: 9100000, guid: 1e0e5c3cad6cbf7418ef193fbf349656, type: 2}
   enemyObjectName: Enemy
   enemyName: Skeleton
   enemySprite: {fileID: 21300000, guid: 4f2159af2789b364597f060a46f1e7a0, type: 3}
@@ -557,6 +558,7 @@ MonoBehaviour:
   enemyMaxHealth: 5
   enemyHealth: 5
   enemyDamageButton: {fileID: 125465622}
+  enemyAnimationController: {fileID: 9100000, guid: 1b5629addf5d8114a98fda89bed591f2, type: 2}
 --- !u!4 &1419043055
 Transform:
   m_ObjectHideFlags: 0

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 4f2159af2789b364597f060a46f1e7a0
+guid: 57d6ceb992cdf0546b26afab108f888f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8336422694629651840
-    second: Skeleton idle 01_0
+      213: -7289108224901334469
+    second: Skeleton attack 02_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Skeleton idle 01_0
+      name: Skeleton attack 02_0
       rect:
         serializedVersion: 2
-        x: 43
+        x: 35
         y: 1
-        width: 42
-        height: 98
+        width: 50
+        height: 95
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 085b7e2c54ce0b370800000000000000
-      internalID: 8336422694629651840
+      spriteID: b3ab06550b2e7da90800000000000000
+      internalID: -7289108224901334469
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Skeleton idle 01_0: 8336422694629651840
+      Skeleton attack 02_0: -7289108224901334469
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
