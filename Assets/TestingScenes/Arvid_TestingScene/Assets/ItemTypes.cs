@@ -3,6 +3,7 @@ using UnityEngine;
 public enum ItemTypes
 {
     StatItem,
-    ActionItem,
+    ActionItemLate,
+    ActionItemEarly,
     RiderItem
 }

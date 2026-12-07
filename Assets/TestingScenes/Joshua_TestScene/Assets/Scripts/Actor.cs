@@ -17,13 +17,13 @@ public class Actor : MonoBehaviour
     [SerializeField] private string actorName;
     [SerializeField] private Sprite actorSprite;
     [SerializeField] public SpriteRenderer actorRenderer;
-
-    List<Sprite> t = AssetHelper.GetAssets<Sprite>("");
     public Dictionary<string, Sprite> sprites => GetSprites();
 
 
     private Dictionary<string, Sprite> GetSprites()
     {
+        List<Sprite> t = AssetHelper.GetAssets<Sprite>("Skeleton");
+        
         Dictionary<string, Sprite> s = new Dictionary<string, Sprite>();
         foreach (Sprite sprite in t)
         {
@@ -68,7 +68,8 @@ public class Actor : MonoBehaviour
             {
                 if (player != null)
                 {
-                    TakeDamage(player.Damage, player);
+                    Enemy enemy = (Enemy)this;
+                    enemy.EnemyDamaged(player.Damage, player);
                 }
             });
         }
@@ -101,7 +102,7 @@ public class Actor : MonoBehaviour
         actorHealthText.text = actorName + "\nHP:" + actorHealth + "/" +  actorMaxHealth;
     }
     
-    public virtual void TakeDamage(int damage, Actor actor)
+    public void TakeDamage(int damage)
     {
         actorHealth = Mathf.Max(0, actorHealth - damage);
         UpdateHealthText();

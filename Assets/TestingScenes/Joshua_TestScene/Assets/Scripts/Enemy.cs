@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class Enemy : Actor
 {
-    public override void TakeDamage(int damage, Actor actor)
+    public void EnemyDamaged(int damage, Actor actor)
     {
-        base.TakeDamage(damage, actor);
+        TakeDamage(damage);
         if (AllEnemiesDead())
         {
             Combat.EndCombat();
@@ -21,8 +21,10 @@ public class Enemy : Actor
         foreach (Enemy enemy in enemies)
         {
             if (enemy.Health <= 0) continue;
+
+            Player playerPlayer = (Player)player;
+            playerPlayer.PlayerDamaged(1);
             
-            player.TakeDamage(1, player);
             // PLAY ENEMY ATTACK ANIMATION HERE TOO
         }
     }
