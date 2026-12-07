@@ -17,8 +17,7 @@ public class Actor : MonoBehaviour
     [SerializeField] private Sprite actorSprite;
     [SerializeField] private SpriteRenderer actorRenderer;
 
-    
-    
+    public Stats Stats;
     
     public int Health => actorHealth;
     public int Damage => actorDamage;
