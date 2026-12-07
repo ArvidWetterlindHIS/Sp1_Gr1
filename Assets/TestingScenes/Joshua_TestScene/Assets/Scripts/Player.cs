@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class Player : Actor
 {
-        public override void TakeDamage(int damage, Actor source)
+        public void PlayerDamaged(int damage)
         {
-                base.TakeDamage(damage, source);
+                TakeDamage(damage);
                 PlayerData.Health = Health;
                 if (PlayerData.Health <= 0)
                 {

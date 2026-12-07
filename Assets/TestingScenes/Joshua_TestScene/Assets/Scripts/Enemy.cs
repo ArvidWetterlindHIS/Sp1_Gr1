@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class Enemy : Actor
 {
-    public override void TakeDamage(int damage, Actor actor)
+    public void EnemyDamaged(int damage, Actor actor)
     {
-        
+      
         Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
         foreach (Player player in players)
         {
@@ -22,8 +22,9 @@ public class Enemy : Actor
                 enemyAnimator.SetTrigger("Hit");
             } 
         }
-        base.TakeDamage(damage, actor);
-        if (AllEnemiesDead())
+		TakeDamage(damage);
+
+		if (AllEnemiesDead())
         {
             Combat.EndCombat();
             return;
@@ -37,6 +38,11 @@ public class Enemy : Actor
         foreach (Enemy enemy in enemies)
         {
             if (enemy.Health <= 0) continue;
+
+            Player playerPlayer = (Player)player;
+            playerPlayer.PlayerDamaged(1);
+            
+            // PLAY ENEMY ATTACK ANIMATION HERE TOO
             Animator enemyAnimator = enemy.GetComponent<Animator>();
             if (enemyAnimator != null)
             {
@@ -48,13 +54,14 @@ public class Enemy : Actor
             {
                 playerAnimator.SetTrigger("Hit");
             }
+
+            Player player1 = (Player)player;
+            player1.PlayerDamaged(1);
             
-            player.TakeDamage(1, player);
             if (player.Health == 0)
             {
                 SceneChanger.QuitGame();            
             }
-            
         }
     }
     private static bool AllEnemiesDead()

@@ -18,7 +18,7 @@ public class Actor : MonoBehaviour
     [SerializeField] private string actorName;
     [SerializeField] private Sprite actorSprite;
     [SerializeField] public SpriteRenderer actorRenderer;
-    
+
     public Dictionary<string, Sprite> sprites => GetSprites();
 
 
@@ -70,7 +70,8 @@ public class Actor : MonoBehaviour
             {
                 if (player != null)
                 {
-                    TakeDamage(player.Damage, player);
+                    Enemy enemy = (Enemy)this;
+                    enemy.EnemyDamaged(player.Damage, player);
                 }
             });
         }
@@ -103,7 +104,7 @@ public class Actor : MonoBehaviour
         actorHealthText.text = actorName + "\nHP:" + actorHealth + "/" +  actorMaxHealth;
     }
     
-    public virtual void TakeDamage(int damage, Actor actor)
+    public void TakeDamage(int damage)
     {
         actorHealth = Mathf.Max(0, actorHealth - damage);
         UpdateHealthText();
