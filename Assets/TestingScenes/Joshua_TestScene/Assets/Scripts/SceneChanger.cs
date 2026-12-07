@@ -13,7 +13,7 @@ public class SceneChanger : MonoBehaviour
         
     }
 
-    public void QuitGame()
+    public static void QuitGame()
     {
         Application.Quit();
     }

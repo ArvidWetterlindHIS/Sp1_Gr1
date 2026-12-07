@@ -549,6 +549,7 @@ MonoBehaviour:
   playerMaxHealth: 20
   playerHealth: 20
   playerItemButton: {fileID: 125465622}
+  playerAnimationController: {fileID: 9100000, guid: 1e0e5c3cad6cbf7418ef193fbf349656, type: 2}
   enemyObjectName: Enemy
   enemyName: Skeleton
   enemySprite: {fileID: 21300000, guid: 4f2159af2789b364597f060a46f1e7a0, type: 3}
@@ -557,6 +558,7 @@ MonoBehaviour:
   enemyMaxHealth: 5
   enemyHealth: 5
   enemyDamageButton: {fileID: 125465622}
+  enemyAnimationController: {fileID: 9100000, guid: 1b5629addf5d8114a98fda89bed591f2, type: 2}
 --- !u!4 &1419043055
 Transform:
   m_ObjectHideFlags: 0
