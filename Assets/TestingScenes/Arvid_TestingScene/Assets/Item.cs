@@ -6,21 +6,26 @@ using UnityEngine;
 public class Item : MonoBehaviour
 {
     [SerializeField] private new SpriteRenderer renderer;
-    
-    private ItemTypes _itemType;
-    private Stats _stats;
-    private Action<Actor> _itemAction;
 
-    public ItemTypes GetItemType() { return _itemType; }
+    private ItemType _itemType;
+    private TargetType _targetType;
+    
+    private Stats _stats;
+    private Action<Actor, Actor> _itemAction;
+
+    public ItemType GetItemType() { return _itemType; }
+    public TargetType GetTargetType() { return _targetType; }
+
+    public Stats GetStats() { return _stats; }
     
     public void ApplyStat(Actor target)
     {
         target.Stats.ApplyStats(_stats);
     }
 
-    public void ItemAction(Actor target)
+    public void ItemAction(Actor user ,Actor target)
     {
-        _itemAction?.Invoke(target);
+        _itemAction?.Invoke(user, target);
     }
 
     public void CreateItemFromItemData(ItemData itemData)
@@ -29,6 +34,8 @@ public class Item : MonoBehaviour
         renderer.sprite = sprites.FirstOrDefault();
         
         _itemType = itemData.ItemType;
+        _targetType = itemData.TargetType;
+        
         _stats = itemData.Stats;
         _itemAction = itemData.ItemAction;
     }

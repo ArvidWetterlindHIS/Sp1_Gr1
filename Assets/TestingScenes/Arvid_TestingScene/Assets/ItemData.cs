@@ -5,15 +5,19 @@ public class ItemData
 {
     public string Name;
     
-    public ItemTypes ItemType;
+    public ItemType ItemType;
+    public TargetType TargetType;
+    
     public Stats Stats;
-    public Action<Actor> ItemAction;
+    public Action<Actor, Actor> ItemAction;
     
 
-    public ItemData(string name, ItemTypes itemType, Stats stats = null, Action<Actor> action = null)
+    public ItemData(string name, ItemType itemType, TargetType targetType, Stats stats = null, Action<Actor, Actor> action = null)
     {
         Name = name;
+        
         ItemType = itemType;
+        TargetType = targetType;
         
         if (stats != null)
             Stats = stats;
