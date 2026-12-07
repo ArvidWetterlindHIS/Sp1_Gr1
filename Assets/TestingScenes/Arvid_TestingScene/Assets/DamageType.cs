@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum DamageTypes
+public enum DamageType
 {
     Slash,
     Gun

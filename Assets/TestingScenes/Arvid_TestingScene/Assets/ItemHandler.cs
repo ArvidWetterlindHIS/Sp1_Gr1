@@ -19,8 +19,8 @@ public class ItemHandler : MonoBehaviour
 
     public void CreateItem()
     {
-        Items.Add(0 ,new ItemData("TestItemStats", ItemTypes.StatItem, stats: new Stats(attack: 10)));
-        Items.Add(1, new ItemData("TestItemAction", ItemTypes.ActionItemEarly));
+        Items.Add(0 ,new ItemData("TestItemStats", ItemType.StatItem, TargetType.Player, stats: new Stats(attack: 10)));
+        Items.Add(1, new ItemData("TestItemAction", ItemType.EarlyActionItem, TargetType.Pick, action: DoSomething));
     }
 
     #region ItemActions
