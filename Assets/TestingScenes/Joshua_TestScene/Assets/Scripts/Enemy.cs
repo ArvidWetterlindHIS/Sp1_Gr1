@@ -54,8 +54,10 @@ public class Enemy : Actor
             {
                 playerAnimator.SetTrigger("Hit");
             }
+
+            Player player1 = (Player)player;
+            player1.PlayerDamaged(1);
             
-            player.TakeDamage(1, player);
             if (player.Health == 0)
             {
                 SceneChanger.QuitGame();            
