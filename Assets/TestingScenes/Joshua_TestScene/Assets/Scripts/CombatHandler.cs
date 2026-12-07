@@ -51,7 +51,7 @@ public class CombatHandler : MonoBehaviour
         Animator playerAnimator = player.gameObject.AddComponent<Animator>();
         playerAnimator.runtimeAnimatorController = playerAnimationController;
         
-        enemyAmount = Random.Range(1, 3);
+        enemyAmount = Random.Range(1, 4);
         for (int i = 0; i < enemyAmount; i++)
         {
             Vector3 spawnPosition = enemyPosition + new Vector3(i * 3, 0, 0);

@@ -81,7 +81,6 @@ public class Actor : MonoBehaviour
             this.actorDamageButton.GetComponentInChildren<TextMeshProUGUI>().text = "Heal";
             this.actorDamageButton.onClick.AddListener(() =>
             {
-                Debug.Log("Heal button clicked!");
                 Heal(5, this);
             });
                 

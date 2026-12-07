@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 
@@ -15,7 +16,7 @@ public class Enemy : Actor
             {
                 playerAnimator.SetTrigger("Attack");
             }
-
+            
             Animator enemyAnimator = actor.GetComponent<Animator>();
             if (enemyAnimator != null)
             {
@@ -30,6 +31,28 @@ public class Enemy : Actor
             return;
         }
         EnemyAttack(actor);
+        Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+        foreach (Enemy enemy in enemies)
+        {
+            Animator enemyAnimator = enemy.GetComponent<Animator>();
+            if (enemy.Health <= 0)
+            {
+                enemyAnimator.SetBool("Dead", true);
+
+            }
+        }
+    }
+
+    public void Update()
+    {
+        Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
+        foreach (Player player in players)
+        {
+            if (player.Health == 0)
+            {
+                SceneChanger.QuitGame();
+            }
+        }
     }
 
     public static void EnemyAttack(Actor player)
@@ -54,14 +77,7 @@ public class Enemy : Actor
             {
                 playerAnimator.SetTrigger("Hit");
             }
-
-            Player player1 = (Player)player;
-            player1.PlayerDamaged(1);
             
-            if (player.Health == 0)
-            {
-                SceneChanger.QuitGame();            
-            }
         }
     }
     private static bool AllEnemiesDead()
@@ -71,12 +87,7 @@ public class Enemy : Actor
 
         foreach (Enemy enemy in enemies)
         {
-            Animator enemyAnimator = enemy.GetComponent<Animator>();
-            if (enemy.Health < 0)
-            {
-                enemyAnimator.SetBool("Dead", true);
-                
-            } 
+            
             if (enemy.Health > 0)
             {
                 return false;
