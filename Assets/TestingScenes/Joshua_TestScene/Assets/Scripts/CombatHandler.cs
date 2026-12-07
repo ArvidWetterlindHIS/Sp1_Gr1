@@ -36,9 +36,6 @@ public class CombatHandler : MonoBehaviour
     
     private void Start()
     {
-        Debug.Log("Health Text Prefab: " + healthTextPrefab);
-        Debug.Log("Actor Canvas: " + actorCanvas);
-        Debug.Log("Player Item Button: " + playerItemButton);
         Player player = Actor.CreateActor<Player>(
             playerObjectName,
             playerName,
