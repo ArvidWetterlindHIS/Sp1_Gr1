@@ -6,6 +6,12 @@ public class Enemy : Actor
 {
     public override void TakeDamage(int damage, Actor actor)
     {
+        
+        Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
+        foreach (Player player in players)
+        {
+            Animator 
+        }
         base.TakeDamage(damage, actor);
         if (AllEnemiesDead())
         {
