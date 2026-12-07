@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,7 +21,7 @@ public class CombatHandler : MonoBehaviour
     [Header("Enemies")] 
     [SerializeField] private string enemyObjectName = "Enemy";
     [SerializeField] private string enemyName = "Skeleton";
-    [SerializeField] private Sprite enemySprite;
+    [SerializeField] public Sprite enemySprite;
     [SerializeField] private Vector3 enemyPosition;
     [SerializeField] private int enemyDamage = 1;
     [SerializeField] private int enemyMaxHealth = 5;
@@ -28,6 +29,9 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private Button enemyDamageButton;
 
     public static int enemyAmount;
+
+    
+    
     private void Start()
     {
         Debug.Log("Health Text Prefab: " + healthTextPrefab);

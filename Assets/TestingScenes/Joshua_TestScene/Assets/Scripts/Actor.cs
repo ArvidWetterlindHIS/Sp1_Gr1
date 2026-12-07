@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,10 +16,24 @@ public class Actor : MonoBehaviour
 
     [SerializeField] private string actorName;
     [SerializeField] private Sprite actorSprite;
-    [SerializeField] private SpriteRenderer actorRenderer;
+    [SerializeField] public SpriteRenderer actorRenderer;
 
-    
-    
+    List<Sprite> t = AssetHelper.GetAssets<Sprite>("");
+    public Dictionary<string, Sprite> sprites => GetSprites();
+
+
+    private Dictionary<string, Sprite> GetSprites()
+    {
+        Dictionary<string, Sprite> s = new Dictionary<string, Sprite>();
+        foreach (Sprite sprite in t)
+        {
+            s.Add(sprite.name, sprite);
+        }
+
+        return s;
+    }
+
+    public Stats Stats;
     
     public int Health => actorHealth;
     public int Damage => actorDamage;
