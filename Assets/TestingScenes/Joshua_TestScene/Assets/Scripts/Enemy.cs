@@ -21,22 +21,47 @@ public class Enemy : Actor
         foreach (Enemy enemy in enemies)
         {
             if (enemy.Health <= 0) continue;
+            Animator enemyAnimator = enemy.GetComponent<Animator>();
+            if (enemyAnimator != null)
+            {
+                enemyAnimator.SetTrigger("Attack");
+            }
+
+            Animator playerAnimator = player.GetComponent<Animator>();
+            if (playerAnimator != null)
+            {
+                playerAnimator.SetTrigger("Hit");
+            }
             
             player.TakeDamage(1, player);
-            // PLAY ENEMY ATTACK ANIMATION HERE TOO
+            if (player.Health == 0)
+            {
+                SceneChanger.QuitGame();            
+            }
+            
         }
     }
     private static bool AllEnemiesDead()
     {
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+        
 
         foreach (Enemy enemy in enemies)
         {
+            Animator enemyAnimator = enemy.GetComponent<Animator>();
+            if (enemy.Health < 0)
+            {
+                enemyAnimator.SetBool("Dead", true);
+            } 
             if (enemy.Health > 0)
+            {
                 return false;
+            }
         }
 
         return true;
+        
+        
     }
 
 
