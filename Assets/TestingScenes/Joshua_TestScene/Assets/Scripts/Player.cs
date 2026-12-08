@@ -13,7 +13,7 @@ public class Player : Actor
                 TakeDamage(damage);
                 PlayerData.Health = Health;
                 if (PlayerData.Health <= 0)
-                { 
+                {
                         Combat.EndCombat();
                 }
         }

@@ -5,32 +5,32 @@ using UnityEngine;
 
 public class Enemy : Actor
 {
-    private bool animationFinished = true;
+    private bool _animationFinished = true;
 
     public void AnimationFinished()
     {
-        animationFinished = true;
+        _animationFinished = true;
     }
 
     private IEnumerator PlayDeathAnimation()
     {
-        animationFinished = false;
+        _animationFinished = false;
 
         Animator animator = GetComponent<Animator>();
         animator.SetBool("Dead", true);
 
-        yield return new WaitUntil(() => animationFinished);
+        yield return new WaitUntil(() => _animationFinished);
         if (AllEnemiesDead())
         {
             Combat.EndCombat();
         }
     }
 
-    private IEnumerator WaitForAnimation()
+    public IEnumerator WaitForAnimation()
     {
-        animationFinished = false;
+        _animationFinished = false;
 
-        yield return new WaitUntil(() => animationFinished);
+        yield return new WaitUntil(() => _animationFinished);
     }
     
     public void EnemyDamaged(int damage, Actor actor)
@@ -60,11 +60,7 @@ public class Enemy : Actor
         }
         
         //EnemyAttack(actor);
-		if (AllEnemiesDead())
-        {
-            Combat.EndCombat();
-            return;
-        }
+		
         
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         foreach (Enemy enemy in enemies)
@@ -77,7 +73,7 @@ public class Enemy : Actor
             }
         }
         
-        EnemyAttack(actor);
+        //EnemyAttack(actor);
         
     }
 

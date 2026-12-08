@@ -139,12 +139,12 @@ public class Actor : MonoBehaviour
             actorHealthText.rectTransform.anchoredPosition = localPosition;
         }
         
-        Vector3 buttonScreenPosition = Camera.main.WorldToScreenPoint(transform.position + new Vector3(0, -3f, 0));
-        
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(actorCanvas.transform as RectTransform, buttonScreenPosition, canvasCamera, out Vector2 buttonLocalPosition))
-        {
-            actorDamageButton.GetComponent<RectTransform>().anchoredPosition = buttonLocalPosition;
-        }
+        // Vector3 buttonScreenPosition = Camera.main.WorldToScreenPoint(transform.position + new Vector3(0, -3f, 0));
+        //
+        // if (RectTransformUtility.ScreenPointToLocalPointInRectangle(actorCanvas.transform as RectTransform, buttonScreenPosition, canvasCamera, out Vector2 buttonLocalPosition))
+        // {
+        //     actorDamageButton.GetComponent<RectTransform>().anchoredPosition = buttonLocalPosition;
+        // }
         
         
     }
