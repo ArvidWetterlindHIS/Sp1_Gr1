@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -30,31 +31,24 @@ public class Player : Actor
         {
                 while (true)
                 {
+                        Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+                        Collider2D hit = Physics2D.OverlapPoint(mousePosition);
+                        
                         if (Mouse.current.leftButton.wasPressedThisFrame)
                         {
-                                Debug.Log("Click");
-                                
-                                Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-                                Collider2D hit = Physics2D.OverlapPoint(mousePosition);
-
                                 if (hit != null)
                                 {
-                                        Debug.Log("Hit");
                                         Actor target = hit.GetComponent<Actor>();
-
-                                        if (target != null)
+                                        
+                                        if (target != null && target is Enemy)
                                         {
-                                                Debug.Log("Success");
-                                                
                                                 onTargetSelected?.Invoke(target);
                                                 yield break;
                                         }
                                 }
                         }
-
+                        
                         yield return null;
                 }
         }
-
-
 }

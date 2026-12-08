@@ -9,10 +9,10 @@ public class ItemData
     public TargetType TargetType;
     
     public Stats Stats;
-    public Action<Actor, Actor> ItemAction;
+    public Action<ItemData, Actor, Actor> ItemAction;
     
 
-    public ItemData(string name, ItemType itemType, TargetType targetType, Stats stats = null, Action<Actor, Actor> action = null)
+    public ItemData(string name, ItemType itemType, TargetType targetType, Stats stats = null, Action<ItemData, Actor, Actor> action = null)
     {
         Name = name;
         

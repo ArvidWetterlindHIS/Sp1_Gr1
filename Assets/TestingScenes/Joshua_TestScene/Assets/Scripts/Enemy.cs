@@ -88,9 +88,7 @@ public class Enemy : Actor
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         foreach (Enemy enemy in enemies)
         {
-            if (enemy.Health <= 0) continue;
-            Player playerPlayer = (Player)player;
-            playerPlayer.PlayerDamaged(1);
+            if (enemy.Health <= 0) continue;    
             
             // PLAY ENEMY ATTACK ANIMATION HERE TOO
             Animator enemyAnimator = enemy.GetComponent<Animator>();
@@ -119,5 +117,6 @@ public class Enemy : Actor
         }
         return true;
     }
+    
     
 }

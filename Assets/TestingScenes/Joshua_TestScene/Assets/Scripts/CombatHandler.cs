@@ -23,6 +23,8 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private int playerHealth = 20;
     [SerializeField] private Button playerItemButton;
     [SerializeField] private RuntimeAnimatorController playerAnimationController;
+    [SerializeField] private Vector2 playerOffset = new Vector2(-1.9f, -1.5f);
+    [SerializeField] private Vector2 playerSize = new Vector2(6f, 7f);
     
     [Header("Enemies")] 
     [SerializeField] private string enemyObjectName = "Enemy";
@@ -34,11 +36,17 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private int enemyHealth = 5;
     [SerializeField] private Button enemyDamageButton;
     [SerializeField] private RuntimeAnimatorController enemyAnimationController;
+    [SerializeField] private Vector2 enemyOffset = new Vector2(0, -0.75f);
+    [SerializeField] private Vector2 enemySize = new Vector2(1.75f, 6);
 
     private List<Enemy> _enemies = new List<Enemy>();
     private Player _player;
 
     public static int enemyAmount;
+    
+    private int _turn = 0;
+    
+    private bool _isTrunRunning = false;
     
     private void Start()
     {
@@ -56,6 +64,9 @@ public class CombatHandler : MonoBehaviour
         );
         Animator playerAnimator = _player.gameObject.AddComponent<Animator>();
         playerAnimator.runtimeAnimatorController = playerAnimationController;
+
+        _player.boxCollider2D.size = playerSize;
+        _player.boxCollider2D.offset = playerOffset;
         
         enemyAmount = Random.Range(1, 4);
         for (int i = 0; i < enemyAmount; i++)
@@ -73,31 +84,47 @@ public class CombatHandler : MonoBehaviour
                 enemyMaxHealth, 
                 enemyHealth
             );
+
+            enemy.boxCollider2D.size = enemySize;
+            enemy.boxCollider2D.offset = enemyOffset;
             
             _enemies.Add(enemy);
             
             Animator animator = enemy.gameObject.AddComponent<Animator>();
             animator.runtimeAnimatorController = enemyAnimationController;
         }
+        
+        _player.inventory.Add(Item.CreateItemFromItemData(ItemHandler.Items[1]));
+    }
+
+    private void StartTurnRoutine()
+    {
+        if (_isTrunRunning)
+            return;
+        
+        StartCoroutine(TurnRoutine());
     }
 
     private void Update()
     {
-         StartCoroutine(TurnRoutine());
+        StartTurnRoutine();
     }
-
-    private int turn = 0;
 
     private IEnumerator TurnRoutine()
     {
-        //yield return StartCoroutine(EarlyItemActions());
+        _isTrunRunning = true;
+        
+        yield return StartCoroutine(EarlyItemActions());
 
         yield return StartCoroutine(PlayerAction());
 
         EnemyActions();
 
-        //yield return StartCoroutine(LateItemActions());
-        Debug.Log($"Turn: {turn++}");
+        yield return StartCoroutine(LateItemActions());
+        
+        Debug.Log($"Turn: {_turn++}");
+
+        _isTrunRunning = false;
     }
 
     private IEnumerator EarlyItemActions()
@@ -110,7 +137,7 @@ public class CombatHandler : MonoBehaviour
 
             if (targetType == TargetType.Random)
             {
-                item.ItemAction(_player, Item.RandomTarget(_enemies.Cast<Actor>().ToList()));
+                item.ItemAction(item.Data , _player, Item.RandomTarget(_enemies.Cast<Actor>().ToList()));
             }
             else if (targetType == TargetType.Pick)
             {
@@ -118,11 +145,11 @@ public class CombatHandler : MonoBehaviour
 
                 yield return StartCoroutine(_player.Target(target => selectedTarget = target));
 
-                item.ItemAction(_player, selectedTarget);
+                item.ItemAction(item.Data, _player, selectedTarget);
             }
             else if (targetType == TargetType.Player)
             {
-                item.ItemAction(_player, _player);
+                item.ItemAction(item.Data, _player, _player);
             }
         }
     }
@@ -136,7 +163,7 @@ public class CombatHandler : MonoBehaviour
             
             if (targetType == TargetType.Random)
             {
-                item.ItemAction(_player, Item.RandomTarget(_enemies.Cast<Actor>().ToList()));
+                item.ItemAction(item.Data, _player, Item.RandomTarget(_enemies.Cast<Actor>().ToList()));
             }
             else if (targetType == TargetType.Pick)
             {
@@ -144,28 +171,30 @@ public class CombatHandler : MonoBehaviour
 
                 yield return StartCoroutine(_player.Target(target => selectedTarget = target));
 
-                item.ItemAction(_player, selectedTarget);
+                item.ItemAction(item.Data, _player, selectedTarget);
             }
             else if (targetType == TargetType.Player)
             {
-                item.ItemAction(_player, _player);
+                item.ItemAction(item.Data, _player, _player);
             }
         }
     }
 
-    private IEnumerator  PlayerAction()
+    private IEnumerator PlayerAction()
     {
         Actor selectedTarget = null;
 
         yield return StartCoroutine(_player.Target(target => selectedTarget = target));
-
+        
         Enemy enemy = (Enemy)selectedTarget;
-        enemy.EnemyDamaged(_player.Damage, selectedTarget);
+        enemy.EnemyDamaged(_player.Damage, _player);
     }
 
     private void EnemyActions()
     {
-        foreach (Enemy enemy in _enemies)
+        List<Enemy> aliveEnemies = _enemies.Where(c => c.Health > 0).ToList();
+        
+        foreach (Enemy enemy in aliveEnemies)
         {
             _player.PlayerDamaged(enemy.Damage);
         }

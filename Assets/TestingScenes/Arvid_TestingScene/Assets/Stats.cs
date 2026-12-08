@@ -4,11 +4,15 @@ using UnityEngine;
 
 public class Stats
 {
-    private float hp;
-    private float attack;
+    private int hp;
+    private int attack;
     private float accuracy;
 
-    public Stats(float hp = 0, float attack = 0, float accuracy = 0)
+    public int Hp => hp;
+    public int Attack => attack;
+    public float Accuracy => accuracy;
+    
+    public Stats(int hp = 0, int attack = 0, float accuracy = 0)
     {
         this.hp = hp;
         this.attack = attack;

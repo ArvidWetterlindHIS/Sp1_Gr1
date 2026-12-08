@@ -10,9 +10,12 @@ public class Item : MonoBehaviour
 
     private ItemType _itemType;
     private TargetType _targetType;
+
+    private ItemData _data;
+    public ItemData Data => _data;
     
     private Stats _stats;
-    private Action<Actor, Actor> _itemAction;
+    private Action<ItemData, Actor, Actor> _itemAction;
 
     public ItemType GetItemType() { return _itemType; }
     public TargetType GetTargetType() { return _targetType; }
@@ -23,21 +26,30 @@ public class Item : MonoBehaviour
         target.Stats.ApplyStats(_stats);
     }
 
-    public void ItemAction(Actor user ,Actor target)
+    public void ItemAction(ItemData itemData, Actor user ,Actor target)
     {
-        _itemAction?.Invoke(user, target);
+        _itemAction?.Invoke(itemData, user, target);
     }
 
-    public void CreateItemFromItemData(ItemData itemData)
+    public static Item CreateItemFromItemData(ItemData itemData)
     {
+        GameObject itemObject = new GameObject(itemData.Name);
+        Item item = itemObject.AddComponent<Item>();
+
+        item.renderer = itemObject.AddComponent<SpriteRenderer>();
+        
         List<Sprite> sprites = AssetHelper.GetAssets<Sprite>(itemData.Name);
-        renderer.sprite = sprites.FirstOrDefault();
+        item.renderer.sprite = sprites.FirstOrDefault();
+
+        item._data = itemData;
         
-        _itemType = itemData.ItemType;
-        _targetType = itemData.TargetType;
+        item._itemType = itemData.ItemType;
+        item._targetType = itemData.TargetType;
         
-        _stats = itemData.Stats;
-        _itemAction = itemData.ItemAction;
+        item._stats = itemData.Stats;
+        item._itemAction = itemData.ItemAction;
+
+        return item;
     }
 
     public static Actor RandomTarget(List<Actor> actors)

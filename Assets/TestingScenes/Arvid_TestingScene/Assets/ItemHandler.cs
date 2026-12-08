@@ -1,33 +1,25 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ItemHandler : MonoBehaviour
+public static class ItemHandler
 {
-    public Dictionary<int, ItemData> Items = new Dictionary<int, ItemData>();
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public static Dictionary<int, ItemData> Items = CreateItem();
 
-    // Update is called once per frame
-    void Update()
+    public static Dictionary<int, ItemData> CreateItem()
     {
+        Dictionary<int, ItemData> items = new Dictionary<int, ItemData>();
         
-    }
+        items.Add(0 ,new ItemData("TestItemStats", ItemType.StatItem, TargetType.Player, stats: new Stats(attack: 10)));
+        items.Add(1, new ItemData("TestItemAction", ItemType.EarlyActionItem, TargetType.Pick, stats: new Stats(attack: 1) , action: DoSomething));
 
-    public void CreateItem()
-    {
-        Items.Add(0 ,new ItemData("TestItemStats", ItemType.StatItem, TargetType.Player, stats: new Stats(attack: 10)));
-        Items.Add(1, new ItemData("TestItemAction", ItemType.EarlyActionItem, TargetType.Pick, action: DoSomething));
+        return items;
     }
 
     #region ItemActions
 
-    private void DoSomething(Actor user, Actor target)
+    private static void DoSomething(ItemData itemData ,Actor user, Actor target)
     {
-        target.TakeDamage(user.Damage);
+        target.TakeDamage(itemData.Stats.Attack);
     }
 
     #endregion
