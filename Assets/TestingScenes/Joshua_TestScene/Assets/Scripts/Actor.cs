@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
+using Button = UnityEngine.UI.Button;
 
 public class Actor : MonoBehaviour
 {
@@ -19,7 +20,7 @@ public class Actor : MonoBehaviour
     [SerializeField] private Sprite actorSprite;
     [SerializeField] public SpriteRenderer actorRenderer;
 
-    [SerializeField] private BoxCollider2D BoxCollider2D;
+    [SerializeField] private BoxCollider2D boxCollider2D;
 
     public Dictionary<string, Sprite> sprites => GetSprites();
 
@@ -45,6 +46,7 @@ public class Actor : MonoBehaviour
     public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, Button actorDamageButton, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0)
     {
         actorRenderer = gameObject.AddComponent<SpriteRenderer>();
+        boxCollider2D = gameObject.AddComponent<BoxCollider2D>();
         
         this.actorName = actorName;
         this.actorSprite = actorSprite;
@@ -64,6 +66,7 @@ public class Actor : MonoBehaviour
         
         this.actorDamageButton = Instantiate(actorDamageButton, actorCanvas.transform);
         this.actorDamageButton.transform.localPosition = new Vector3(0, -3f, 0);
+        boxCollider2D.size = actorRenderer.size;
         
         if (this is Enemy)
         {
