@@ -1,10 +1,15 @@
-using System;
+using System.Collections;
 using UnityEngine;
 
 
 
 public class Enemy : Actor
 {
+    private IEnumerator EndCombatAfterDeathAnimation()
+    {
+        yield return new WaitForSeconds(1f);
+        Combat.EndCombat();
+    }
     public void EnemyDamaged(int damage, Actor actor)
     {
         TakeDamage(damage);
@@ -57,7 +62,6 @@ public class Enemy : Actor
         foreach (Enemy enemy in enemies)
         {
             if (enemy.Health <= 0) continue;
-
             Player playerPlayer = (Player)player;
             playerPlayer.PlayerDamaged(1);
             
@@ -73,28 +77,20 @@ public class Enemy : Actor
             {
                 playerAnimator.SetTrigger("Hit");
             }
-            
         }
     }
+    
     private static bool AllEnemiesDead()
     {
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
-        
-
         foreach (Enemy enemy in enemies)
-        {
-            
+        { 
             if (enemy.Health > 0)
             {
                 return false;
             }
         }
-
         return true;
-        
-        
     }
-
-
-
+    
 }
