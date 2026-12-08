@@ -58,8 +58,7 @@ public class Enemy : Actor
                 enemyAnimator.SetTrigger("Hit");
             } 
         }
-		
-<<<<<<< Updated upstream
+        
         //EnemyAttack(actor);
 		if (AllEnemiesDead())
         {
@@ -67,8 +66,6 @@ public class Enemy : Actor
             return;
         }
         
-=======
->>>>>>> Stashed changes
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         foreach (Enemy enemy in enemies)
         {
