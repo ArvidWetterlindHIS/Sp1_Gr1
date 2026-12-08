@@ -1,10 +1,38 @@
-using System;
+using System.Collections;
 using UnityEngine;
 
 
 
 public class Enemy : Actor
 {
+    private bool animationFinished = true;
+
+    public void AnimationFinished()
+    {
+        animationFinished = true;
+    }
+
+    private IEnumerator PlayDeathAnimation()
+    {
+        animationFinished = false;
+
+        Animator animator = GetComponent<Animator>();
+        animator.SetBool("Dead", true);
+
+        yield return new WaitUntil(() => animationFinished);
+        if (AllEnemiesDead())
+        {
+            Combat.EndCombat();
+        }
+    }
+
+    private IEnumerator WaitForAnimation()
+    {
+        animationFinished = false;
+
+        yield return new WaitUntil(() => animationFinished);
+    }
+    
     public void EnemyDamaged(int damage, Actor actor)
     {
         TakeDamage(damage);
@@ -13,7 +41,7 @@ public class Enemy : Actor
         {
             if (player.Health == 0)
             {
-                SceneChanger.QuitGame();
+                StartCoroutine(PlayDeathAnimation());
                 return;
             }
             Animator playerAnimator = player.GetComponent<Animator>();
@@ -21,14 +49,17 @@ public class Enemy : Actor
             {
                 playerAnimator.SetTrigger("Attack");
             }
+
             
             Animator enemyAnimator = actor.GetComponent<Animator>();
             if (enemyAnimator != null)
             {
+                StartCoroutine(WaitForAnimation());
                 enemyAnimator.SetTrigger("Hit");
             } 
         }
 		
+<<<<<<< Updated upstream
         //EnemyAttack(actor);
 		if (AllEnemiesDead())
         {
@@ -36,16 +67,20 @@ public class Enemy : Actor
             return;
         }
         
+=======
+>>>>>>> Stashed changes
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         foreach (Enemy enemy in enemies)
         {
             Animator enemyAnimator = enemy.GetComponent<Animator>();
             if (enemy.Health <= 0)
             {
-                enemyAnimator.SetBool("Dead", true);
+                PlayDeathAnimation();
 
             }
         }
+        
+        EnemyAttack(actor);
         
     }
 
@@ -57,7 +92,6 @@ public class Enemy : Actor
         foreach (Enemy enemy in enemies)
         {
             if (enemy.Health <= 0) continue;
-
             Player playerPlayer = (Player)player;
             playerPlayer.PlayerDamaged(1);
             
@@ -67,34 +101,26 @@ public class Enemy : Actor
             {
                 enemyAnimator.SetTrigger("Attack");
             }
-
+            
             Animator playerAnimator = player.GetComponent<Animator>();
             if (playerAnimator != null)
             {
                 playerAnimator.SetTrigger("Hit");
             }
-            
         }
     }
+    
     private static bool AllEnemiesDead()
     {
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
-        
-
         foreach (Enemy enemy in enemies)
-        {
-            
+        { 
             if (enemy.Health > 0)
             {
                 return false;
             }
         }
-
         return true;
-        
-        
     }
-
-
-
+    
 }
