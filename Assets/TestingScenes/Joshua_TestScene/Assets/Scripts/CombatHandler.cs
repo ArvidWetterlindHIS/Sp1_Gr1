@@ -1,7 +1,12 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class CombatHandler : MonoBehaviour
 {
@@ -30,13 +35,14 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private Button enemyDamageButton;
     [SerializeField] private RuntimeAnimatorController enemyAnimationController;
 
-    public static int enemyAmount;
+    private List<Enemy> _enemies = new List<Enemy>();
+    private Player _player;
 
-    
+    public static int enemyAmount;
     
     private void Start()
     {
-        Player player = Actor.CreateActor<Player>(
+         _player = Actor.CreateActor<Player>(
             playerObjectName,
             playerName,
             playerSprite,
@@ -48,7 +54,7 @@ public class CombatHandler : MonoBehaviour
             playerMaxHealth,
             playerHealth
         );
-        Animator playerAnimator = player.gameObject.AddComponent<Animator>();
+        Animator playerAnimator = _player.gameObject.AddComponent<Animator>();
         playerAnimator.runtimeAnimatorController = playerAnimationController;
         
         enemyAmount = Random.Range(1, 4);
@@ -67,9 +73,101 @@ public class CombatHandler : MonoBehaviour
                 enemyMaxHealth, 
                 enemyHealth
             );
+            
+            _enemies.Add(enemy);
+            
             Animator animator = enemy.gameObject.AddComponent<Animator>();
             animator.runtimeAnimatorController = enemyAnimationController;
         }
     }
-    
+
+    private void Update()
+    {
+         StartCoroutine(TurnRoutine());
+    }
+
+    private int turn = 0;
+
+    private IEnumerator TurnRoutine()
+    {
+        //yield return StartCoroutine(EarlyItemActions());
+
+        yield return StartCoroutine(PlayerAction());
+
+        EnemyActions();
+
+        //yield return StartCoroutine(LateItemActions());
+        Debug.Log($"Turn: {turn++}");
+    }
+
+    private IEnumerator EarlyItemActions()
+    {
+        List<Item> items = _player.inventory.Where(c => c.GetItemType() == ItemType.EarlyActionItem).ToList();
+
+        foreach (Item item in items)
+        {
+            TargetType targetType = item.GetTargetType();
+
+            if (targetType == TargetType.Random)
+            {
+                item.ItemAction(_player, Item.RandomTarget(_enemies.Cast<Actor>().ToList()));
+            }
+            else if (targetType == TargetType.Pick)
+            {
+                Actor selectedTarget = null;
+
+                yield return StartCoroutine(_player.Target(target => selectedTarget = target));
+
+                item.ItemAction(_player, selectedTarget);
+            }
+            else if (targetType == TargetType.Player)
+            {
+                item.ItemAction(_player, _player);
+            }
+        }
+    }
+
+    private IEnumerator LateItemActions()
+    {
+        List<Item> lateItemActionsItems = _player.inventory.Where(c => c.GetItemType() == ItemType.LateActionItem).ToList();
+        foreach (Item item in lateItemActionsItems)
+        {
+            TargetType targetType = item.GetTargetType();
+            
+            if (targetType == TargetType.Random)
+            {
+                item.ItemAction(_player, Item.RandomTarget(_enemies.Cast<Actor>().ToList()));
+            }
+            else if (targetType == TargetType.Pick)
+            {
+                Actor selectedTarget = null;
+
+                yield return StartCoroutine(_player.Target(target => selectedTarget = target));
+
+                item.ItemAction(_player, selectedTarget);
+            }
+            else if (targetType == TargetType.Player)
+            {
+                item.ItemAction(_player, _player);
+            }
+        }
+    }
+
+    private IEnumerator  PlayerAction()
+    {
+        Actor selectedTarget = null;
+
+        yield return StartCoroutine(_player.Target(target => selectedTarget = target));
+
+        Enemy enemy = (Enemy)selectedTarget;
+        enemy.EnemyDamaged(_player.Damage, selectedTarget);
+    }
+
+    private void EnemyActions()
+    {
+        foreach (Enemy enemy in _enemies)
+        {
+            _player.PlayerDamaged(enemy.Damage);
+        }
+    }
 }

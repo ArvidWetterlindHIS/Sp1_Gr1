@@ -34,7 +34,7 @@ public class Enemy : Actor
             } 
         }
 		
-        EnemyAttack(actor);
+        //EnemyAttack(actor);
 		if (AllEnemiesDead())
         {
             Combat.EndCombat();

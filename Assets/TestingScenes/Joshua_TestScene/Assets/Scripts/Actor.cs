@@ -19,6 +19,8 @@ public class Actor : MonoBehaviour
     [SerializeField] private Sprite actorSprite;
     [SerializeField] public SpriteRenderer actorRenderer;
 
+    [SerializeField] private BoxCollider2D BoxCollider2D;
+
     public Dictionary<string, Sprite> sprites => GetSprites();
 
 
@@ -62,6 +64,7 @@ public class Actor : MonoBehaviour
         
         this.actorDamageButton = Instantiate(actorDamageButton, actorCanvas.transform);
         this.actorDamageButton.transform.localPosition = new Vector3(0, -3f, 0);
+        
         if (this is Enemy)
         {
             this.actorDamageButton.GetComponentInChildren<TextMeshProUGUI>().text = "Attack";

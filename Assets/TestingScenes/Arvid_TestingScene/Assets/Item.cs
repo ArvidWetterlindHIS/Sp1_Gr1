@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Item : MonoBehaviour
 {
@@ -15,7 +16,6 @@ public class Item : MonoBehaviour
 
     public ItemType GetItemType() { return _itemType; }
     public TargetType GetTargetType() { return _targetType; }
-
     public Stats GetStats() { return _stats; }
     
     public void ApplyStat(Actor target)
@@ -38,5 +38,11 @@ public class Item : MonoBehaviour
         
         _stats = itemData.Stats;
         _itemAction = itemData.ItemAction;
+    }
+
+    public static Actor RandomTarget(List<Actor> actors)
+    {
+        int randomIndex = Random.Range(0, actors.Count);
+        return actors[randomIndex];
     }
 }
