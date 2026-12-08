@@ -25,26 +25,6 @@ public class Player : Actor
                 PlayerData.Health = Health;
                 Enemy.EnemyAttack(this);
         }
-
-
-        public static Actor Target()
-        {
-                Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-                Collider2D hit = Physics2D.OverlapPoint(mousePosition);
-
-                if (hit == null)
-                        return null;
-                
-                Enemy enemy = hit.GetComponent<Enemy>();
-                if (enemy != null)
-                        return enemy;
-
-                Player player = hit.GetComponent<Player>();
-                if (player != null)
-                        return player;
-
-                return null;
-        }
         
         public IEnumerator Target(Action<Actor> onTargetSelected)
         {

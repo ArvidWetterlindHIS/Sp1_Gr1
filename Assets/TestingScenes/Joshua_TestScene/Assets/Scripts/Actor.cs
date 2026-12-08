@@ -19,6 +19,8 @@ public class Actor : MonoBehaviour
     [SerializeField] private Sprite actorSprite;
     [SerializeField] public SpriteRenderer actorRenderer;
 
+    [SerializeField] private BoxCollider2D BoxCollider2D;
+
     public Dictionary<string, Sprite> sprites => GetSprites();
 
 

@@ -86,15 +86,18 @@ public class CombatHandler : MonoBehaviour
          StartCoroutine(TurnRoutine());
     }
 
+    private int turn = 0;
+
     private IEnumerator TurnRoutine()
     {
-        yield return StartCoroutine(EarlyItemActions());
+        //yield return StartCoroutine(EarlyItemActions());
 
         yield return StartCoroutine(PlayerAction());
 
         EnemyActions();
 
-        yield return StartCoroutine(LateItemActions());
+        //yield return StartCoroutine(LateItemActions());
+        Debug.Log($"Turn: {turn++}");
     }
 
     private IEnumerator EarlyItemActions()
@@ -155,6 +158,9 @@ public class CombatHandler : MonoBehaviour
         Actor selectedTarget = null;
 
         yield return StartCoroutine(_player.Target(target => selectedTarget = target));
+
+        Enemy enemy = (Enemy)selectedTarget;
+        enemy.EnemyDamaged(_player.Damage, selectedTarget);
     }
 
     private void EnemyActions()
