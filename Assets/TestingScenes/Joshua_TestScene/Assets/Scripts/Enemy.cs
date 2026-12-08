@@ -92,7 +92,7 @@ public class Enemy : Actor
             Player playerPlayer = (Player)player;
             playerPlayer.PlayerDamaged(1);
             
-            // PLAY ENEMY ATTACK ANIMATION HERE TOO
+            
             Animator enemyAnimator = enemy.GetComponent<Animator>();
             if (enemyAnimator != null)
             {
