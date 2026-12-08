@@ -110,12 +110,14 @@ public class CombatHandler : MonoBehaviour
         StartTurnRoutine();
     }
 
+    private bool isActionDone = false;
+    
     private IEnumerator TurnRoutine()
     {
         _isTrunRunning = true;
-        
-        yield return StartCoroutine(EarlyItemActions());
 
+        yield return StartCoroutine(EarlyItemActions());
+    
         yield return StartCoroutine(PlayerAction());
 
         EnemyActions();
@@ -137,14 +139,14 @@ public class CombatHandler : MonoBehaviour
 
             if (targetType == TargetType.Random)
             {
-                item.ItemAction(item.Data , _player, Item.RandomTarget(_enemies.Cast<Actor>().ToList()));
+                item.ItemAction(item.Data, _player, Item.RandomTarget(_enemies.Cast<Actor>().ToList()));
             }
             else if (targetType == TargetType.Pick)
             {
                 Actor selectedTarget = null;
 
                 yield return StartCoroutine(_player.Target(target => selectedTarget = target));
-
+                
                 item.ItemAction(item.Data, _player, selectedTarget);
             }
             else if (targetType == TargetType.Player)

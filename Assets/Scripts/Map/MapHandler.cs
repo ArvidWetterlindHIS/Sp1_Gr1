@@ -343,7 +343,6 @@ public class MapHandler : MonoBehaviour
                 continue;
             }
         }
-    
         int count = _islands[height - 1].Count;
         int index = height - 1;
         

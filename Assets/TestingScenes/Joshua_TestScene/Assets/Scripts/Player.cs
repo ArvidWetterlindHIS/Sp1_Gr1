@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -43,6 +44,11 @@ public class Player : Actor
                                         if (target != null && target is Enemy)
                                         {
                                                 onTargetSelected?.Invoke(target);
+                                                
+                                                // Waits until the next frame to move forward. This is to stop the next coroutine from
+                                                // reading the same input that this coroutine got and thous skipping the input check.
+                                                yield return new WaitForNextFrameUnit();
+                                                
                                                 yield break;
                                         }
                                 }
