@@ -185,7 +185,7 @@ public class CombatHandler : MonoBehaviour
         yield return StartCoroutine(_player.Target(_player.Name, target => selectedTarget = target));
         
         Enemy enemy = (Enemy)selectedTarget;
-        enemy.EnemyDamaged(_player.Stats.Attack, _player);
+        enemy.EnemyDamaged(_player.Stats.Attack);
     }
 
     private IEnumerator EnemyActions()

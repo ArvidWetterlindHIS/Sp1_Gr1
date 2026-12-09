@@ -180,7 +180,7 @@ public class Actor : MonoBehaviour
 
         yield return new WaitUntil(() => _animationFinished);
     }
-    public void EnemyDamaged(int damage, Actor actor)
+    public void EnemyDamaged(int damage)
     {
         TakeDamage(damage);
         Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
@@ -212,7 +212,7 @@ public class Actor : MonoBehaviour
             Animator enemyAnimator = enemy.GetComponent<Animator>();
             if (enemy.Health <= 0)
             {
-                PlayDeathAnimation();
+                StartCoroutine(PlayDeathAnimation());
 
             }
         }
