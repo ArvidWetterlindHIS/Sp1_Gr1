@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
@@ -9,7 +10,6 @@ using Button = UnityEngine.UI.Button;
 public class Actor : MonoBehaviour
 {
     private TextMeshProUGUI actorHealthText;
-    private Button actorDamageButton;
     private Canvas actorCanvas;
     
     //[SerializeField] private int actorDamage;
@@ -45,7 +45,7 @@ public class Actor : MonoBehaviour
     public int Health => Stats.Hp;
     public int Attack => Stats.Attack;
     
-    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, Button actorDamageButton, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0, int actorAccuracy = 100)
+    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0, int actorAccuracy = 100)
     {
         actorRenderer = gameObject.AddComponent<SpriteRenderer>();
         boxCollider2D = gameObject.AddComponent<BoxCollider2D>();
@@ -68,8 +68,8 @@ public class Actor : MonoBehaviour
         this.actorHealthText.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
         this.actorHealthText.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
         
-        this.actorDamageButton = Instantiate(actorDamageButton, actorCanvas.transform);
-        this.actorDamageButton.transform.localPosition = new Vector3(0, -3f, 0);
+        //this.actorDamageButton = Instantiate(actorDamageButton, actorCanvas.transform);
+        //this.actorDamageButton.transform.localPosition = new Vector3(0, -3f, 0);
         boxCollider2D.size = actorRenderer.size;
         
         /*
@@ -100,12 +100,12 @@ public class Actor : MonoBehaviour
         UpdateHealthText();
     }
         
-    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, Button actorDamageButton, int actorDamage, int actorMaxHealth, int actorHealth) where T: Actor
+    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, int actorDamage, int actorMaxHealth, int actorHealth) where T: Actor
     {
         GameObject actorObject =  new GameObject(objectName);
         T actor = actorObject.AddComponent<T>();
         
-        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, actorDamageButton, actorDamage, actorMaxHealth, actorHealth);
+        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, actorDamage, actorMaxHealth, actorHealth);
         return actor;
     }
 
@@ -130,7 +130,7 @@ public class Actor : MonoBehaviour
     
     public void LateUpdate() //text follows each actor
     {
-        if (actorDamageButton == null || actorHealthText == null || actorCanvas == null || Camera.main == null)
+        if (actorHealthText == null || actorCanvas == null || Camera.main == null)
         {
             return;
         }
@@ -152,5 +152,101 @@ public class Actor : MonoBehaviour
         // }
         
         
+    }
+    
+    public bool _animationFinished = true;
+
+    public void AnimationFinished()
+    {
+        _animationFinished = true;
+    }
+    public IEnumerator PlayDeathAnimation()
+    {
+        _animationFinished = false;
+
+        Animator animator = GetComponent<Animator>();
+        animator.SetBool("Dead", true);
+
+        yield return new WaitUntil(() => _animationFinished);
+        if (Enemy.AllEnemiesDead())
+        {
+            Combat.EndCombat();
+        }
+    }
+
+    public IEnumerator WaitForAnimation()
+    {
+        _animationFinished = false;
+
+        yield return new WaitUntil(() => _animationFinished);
+    }
+    public void EnemyDamaged(int damage, Actor actor)
+    {
+        TakeDamage(damage);
+        Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
+        foreach (Player player in players)
+        {
+            if (Health <= 0)
+            {
+                StartCoroutine(PlayDeathAnimation());
+                return;
+            }
+            Animator playerAnimator = player.GetComponent<Animator>();
+            if (playerAnimator != null)
+            {
+                playerAnimator.SetTrigger("Attack");
+            }
+
+            
+            Animator enemyAnimator = GetComponent<Animator>();
+            if (enemyAnimator != null)
+            {
+                StartCoroutine(WaitForAnimation());
+                enemyAnimator.SetTrigger("Hit");
+            } 
+        }
+        
+        Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+        foreach (Enemy enemy in enemies)
+        {
+            Animator enemyAnimator = enemy.GetComponent<Animator>();
+            if (enemy.Health <= 0)
+            {
+                PlayDeathAnimation();
+
+            }
+        }
+        
+    }
+
+    protected static IEnumerator EnemyAttackSequence(Actor player)
+    {
+        Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+        foreach (Enemy enemy in enemies)
+        {
+            if (enemy.Health <= 0 || enemy == null) continue;     
+            
+            Animator enemyAnimator = enemy.GetComponent<Animator>();
+
+
+            if (enemyAnimator == null) continue;
+
+            enemy._animationFinished = false;
+            enemyAnimator.SetTrigger("Attack");
+
+            yield return new WaitUntil(() => enemy == null || enemy._animationFinished);
+
+            if (enemy == null || player == null || player.Health <= 0)
+            {
+                yield break;
+            }
+
+            Animator playerAnimator = player.GetComponent<Animator>();
+            if (playerAnimator != null)
+            {
+                playerAnimator.SetTrigger("Hit");
+            }
+            ((Player)player).PlayerDamaged(enemy.Stats.Attack);
+        }   
     }
 }

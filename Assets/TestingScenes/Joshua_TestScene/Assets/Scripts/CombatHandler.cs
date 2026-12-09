@@ -21,7 +21,6 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private int playerDamage = 3;
     [SerializeField] private int playerMaxHealth = 20;
     [SerializeField] private int playerHealth = 20;
-    [SerializeField] private Button playerItemButton;
     [SerializeField] private RuntimeAnimatorController playerAnimationController;
     [SerializeField] private Vector2 playerOffset = new Vector2(-1.9f, -1.5f);
     [SerializeField] private Vector2 playerSize = new Vector2(6f, 7f);
@@ -34,7 +33,6 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private int enemyDamage = 1;
     [SerializeField] private int enemyMaxHealth = 5;
     [SerializeField] private int enemyHealth = 5;
-    [SerializeField] private Button enemyDamageButton;
     [SerializeField] private RuntimeAnimatorController enemyAnimationController;
     [SerializeField] private Vector2 enemyOffset = new Vector2(0, -0.75f);
     [SerializeField] private Vector2 enemySize = new Vector2(1.75f, 6);
@@ -57,7 +55,6 @@ public class CombatHandler : MonoBehaviour
             playerPosition,
             healthTextPrefab,
             actorCanvas,
-            playerItemButton,
             playerDamage,
             playerMaxHealth,
             playerHealth
@@ -79,7 +76,6 @@ public class CombatHandler : MonoBehaviour
                 spawnPosition,
                 healthTextPrefab,
                 actorCanvas,
-                enemyDamageButton,
                 enemyDamage,
                 enemyMaxHealth, 
                 enemyHealth
@@ -120,7 +116,7 @@ public class CombatHandler : MonoBehaviour
     
         yield return StartCoroutine(PlayerAction());
 
-        EnemyActions();
+        yield return StartCoroutine(EnemyActions());
 
         yield return StartCoroutine(LateItemActions());
         
@@ -192,13 +188,14 @@ public class CombatHandler : MonoBehaviour
         enemy.EnemyDamaged(_player.Stats.Attack, _player);
     }
 
-    private void EnemyActions()
+    private IEnumerator EnemyActions()
     {
-        List<Enemy> aliveEnemies = _enemies.Where(c => c.Health > 0).ToList();
-        
-        foreach (Enemy enemy in aliveEnemies)
-        {
-            _player.PlayerDamaged(enemy.Stats.Attack);
-        }
+        // List<Enemy> aliveEnemies = _enemies.Where(c => c.Health > 0).ToList();
+        //
+        // //foreach (Enemy enemy in aliveEnemies)
+        // {
+        //     _player.PlayerDamaged(enemy.Stats.Attack);
+        // }
+        yield return StartCoroutine(Enemy.EnemyAttack(_player));
     }
 }
