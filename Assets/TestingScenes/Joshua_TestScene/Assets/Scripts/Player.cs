@@ -19,14 +19,6 @@ public class Player : Actor
                         Combat.EndCombat();
                 }
         }
-
-        
-        public override void Heal(int amount, Actor source)
-        {
-                base.Heal(amount, source);
-                PlayerData.Health = Health;
-                Enemy.EnemyAttack(this);
-        }
         
         public IEnumerator Target(Action<Actor> onTargetSelected)
         {

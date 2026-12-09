@@ -46,7 +46,7 @@ public class CombatHandler : MonoBehaviour
     
     private int _turn = 0;
     
-    private bool _isTrunRunning = false;
+    private bool _isTurnRunning = false;
     
     private void Start()
     {
@@ -95,11 +95,13 @@ public class CombatHandler : MonoBehaviour
         }
         
         _player.inventory.Add(Item.CreateItemFromItemData(ItemHandler.Items[1]));
+        _player.inventory.Add(Item.CreateItemFromItemData(ItemHandler.Items[2]));
+        _player.inventory.Add(Item.CreateItemFromItemData(ItemHandler.Items[3]));
     }
 
     private void StartTurnRoutine()
     {
-        if (_isTrunRunning)
+        if (_isTurnRunning)
             return;
         
         StartCoroutine(TurnRoutine());
@@ -109,12 +111,10 @@ public class CombatHandler : MonoBehaviour
     {
         StartTurnRoutine();
     }
-
-    private bool isActionDone = false;
     
     private IEnumerator TurnRoutine()
     {
-        _isTrunRunning = true;
+        _isTurnRunning = true;
 
         yield return StartCoroutine(EarlyItemActions());
     
@@ -126,7 +126,7 @@ public class CombatHandler : MonoBehaviour
         
         Debug.Log($"Turn: {_turn++}");
 
-        _isTrunRunning = false;
+        _isTurnRunning = false;
     }
 
     private IEnumerator EarlyItemActions()
@@ -189,7 +189,7 @@ public class CombatHandler : MonoBehaviour
         yield return StartCoroutine(_player.Target(target => selectedTarget = target));
         
         Enemy enemy = (Enemy)selectedTarget;
-        enemy.EnemyDamaged(_player.Damage, _player);
+        enemy.EnemyDamaged(_player.Stats.Attack, _player);
     }
 
     private void EnemyActions()
@@ -198,7 +198,7 @@ public class CombatHandler : MonoBehaviour
         
         foreach (Enemy enemy in aliveEnemies)
         {
-            _player.PlayerDamaged(enemy.Damage);
+            _player.PlayerDamaged(enemy.Stats.Attack);
         }
     }
 }

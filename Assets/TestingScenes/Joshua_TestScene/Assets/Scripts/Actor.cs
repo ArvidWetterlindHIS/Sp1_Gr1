@@ -12,9 +12,9 @@ public class Actor : MonoBehaviour
     private Button actorDamageButton;
     private Canvas actorCanvas;
     
-    [SerializeField] private int actorDamage;
-    [SerializeField] private int actorMaxHealth;
-    [SerializeField] private int actorHealth;
+    //[SerializeField] private int actorDamage;
+    //[SerializeField] private int actorMaxHealth;
+    //[SerializeField] private int actorHealth;
 
     [SerializeField] private string actorName;
     [SerializeField] private Sprite actorSprite;
@@ -41,19 +41,21 @@ public class Actor : MonoBehaviour
 
     public Stats Stats;
     
-    public int Health => actorHealth;
-    public int Damage => actorDamage;
+    public int Health => Stats.Hp;
+    public int Attack => Stats.Attack;
     
-    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, Button actorDamageButton, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0)
+    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, Button actorDamageButton, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0, int actorAccuracy = 100)
     {
         actorRenderer = gameObject.AddComponent<SpriteRenderer>();
         boxCollider2D = gameObject.AddComponent<BoxCollider2D>();
         
         this.actorName = actorName;
         this.actorSprite = actorSprite;
-        this.actorDamage = actorDamage;
-        this.actorMaxHealth = actorMaxHealth;
-        this.actorHealth = actorHealth;
+
+        Stats = new Stats(actorMaxHealth, actorHealth, actorDamage, actorAccuracy); 
+        //this.actorDamage = actorDamage;
+        //this.actorMaxHealth = actorMaxHealth;
+        //this.actorHealth = actorHealth;
         this.actorCanvas = actorCanvas;
         
         transform.position = actorPosition;
@@ -69,6 +71,7 @@ public class Actor : MonoBehaviour
         this.actorDamageButton.transform.localPosition = new Vector3(0, -3f, 0);
         boxCollider2D.size = actorRenderer.size;
         
+        /*
         if (this is Enemy)
         {
             this.actorDamageButton.GetComponentInChildren<TextMeshProUGUI>().text = "Attack";
@@ -78,7 +81,7 @@ public class Actor : MonoBehaviour
                 if (player != null)
                 {
                     Enemy enemy = (Enemy)this;
-                    enemy.EnemyDamaged(player.Damage, player);
+                    enemy.EnemyDamaged(player.Attack, player);
                 }
             });
         }
@@ -91,7 +94,7 @@ public class Actor : MonoBehaviour
                 Heal(5, this);
             });
                 
-        }
+        */
         
         UpdateHealthText();
     }
@@ -107,18 +110,18 @@ public class Actor : MonoBehaviour
 
     public void UpdateHealthText()
     {
-        actorHealthText.text = actorName + "\nHP:" + actorHealth + "/" +  actorMaxHealth;
+        actorHealthText.text = actorName + "\nHP:" + Stats.Hp + "/" +  Stats.MaxHp;
     }
     
     public void TakeDamage(int damage)
     {
-        actorHealth = Mathf.Max(0, actorHealth - damage);
+        Stats.SetHp(Mathf.Max(0, Stats.Hp - damage));
         UpdateHealthText();
     }
 
-    public virtual void Heal(int amount, Actor actor)
+    public virtual void Heal(int amount)
     {
-        actorHealth = Mathf.Min(actorMaxHealth, actorHealth + amount);
+        Stats.SetHp(Mathf.Min(Stats.MaxHp, Stats.Hp + amount));
         UpdateHealthText();
     }
 
