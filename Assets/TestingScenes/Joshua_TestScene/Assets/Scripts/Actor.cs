@@ -40,7 +40,8 @@ public class Actor : MonoBehaviour
     }
 
     public Stats Stats;
-    
+
+    public string Name => actorName;
     public int Health => Stats.Hp;
     public int Attack => Stats.Attack;
     
@@ -119,7 +120,7 @@ public class Actor : MonoBehaviour
         UpdateHealthText();
     }
 
-    public virtual void Heal(int amount)
+    public void Heal(int amount)
     {
         Stats.SetHp(Mathf.Min(Stats.MaxHp, Stats.Hp + amount));
         UpdateHealthText();
