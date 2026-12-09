@@ -1857,7 +1857,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3723619621014758371, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
       propertyPath: m_Intensity
-      value: 5.9
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 3723619621014758371, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
       propertyPath: m_PointLightInnerRadius
@@ -1871,17 +1871,21 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5769331419404556584, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7544304084247411824, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
       propertyPath: m_Color.b
-      value: 0.43894625
+      value: 0.27058825
       objectReference: {fileID: 0}
     - target: {fileID: 7544304084247411824, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
       propertyPath: m_Color.g
-      value: 0.43894625
+      value: 0.27058825
       objectReference: {fileID: 0}
     - target: {fileID: 7544304084247411824, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
       propertyPath: m_Color.r
-      value: 0.6792453
+      value: 0.40392157
       objectReference: {fileID: 0}
     - target: {fileID: 7783897795433341440, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
       propertyPath: m_Name
