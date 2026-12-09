@@ -190,12 +190,6 @@ public class CombatHandler : MonoBehaviour
 
     private IEnumerator EnemyActions()
     {
-        // List<Enemy> aliveEnemies = _enemies.Where(c => c.Health > 0).ToList();
-        //
-        // //foreach (Enemy enemy in aliveEnemies)
-        // {
-        //     _player.PlayerDamaged(enemy.Stats.Attack);
-        // }
         yield return StartCoroutine(Enemy.EnemyAttack(_player));
     }
 }

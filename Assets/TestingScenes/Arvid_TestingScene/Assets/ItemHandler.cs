@@ -21,7 +21,15 @@ public static class ItemHandler
 
     private static void DoSomething(ItemData itemData ,Actor user, Actor target)
     {
-        target.TakeDamage(itemData.Stats.Attack);
+        if (target is Enemy)
+        {
+            Enemy enemy = (Enemy)target;
+            enemy.EnemyDamaged(itemData.Stats.Attack);
+        }
+        else
+        {
+            Debug.LogError("Target is not an Enemy!");
+        }
     }
 
     #endregion
