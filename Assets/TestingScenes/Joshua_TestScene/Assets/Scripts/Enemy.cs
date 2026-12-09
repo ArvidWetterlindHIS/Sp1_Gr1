@@ -5,22 +5,16 @@ using UnityEngine;
 
 public class Enemy : Actor
 {
-    private bool _animationFinished = true;
-
-    public void AnimationFinished()
+    
+    public IEnumerator PlayDeathAnimation()
     {
-        _animationFinished = true;
-    }
-
-    private IEnumerator PlayDeathAnimation()
-    {
-        _animationFinished = false;
+        AnimationHandler._animationFinished = false;
 
         Animator animator = GetComponent<Animator>();
         animator.SetBool("Dead", true);
 
-        yield return new WaitUntil(() => _animationFinished);
-        if (AllEnemiesDead())
+        yield return new WaitUntil(() => AnimationHandler._animationFinished);
+        if (Enemy.AllEnemiesDead())
         {
             Combat.EndCombat();
         }
@@ -28,11 +22,10 @@ public class Enemy : Actor
 
     public IEnumerator WaitForAnimation()
     {
-        _animationFinished = false;
+        AnimationHandler._animationFinished = false;
 
-        yield return new WaitUntil(() => _animationFinished);
+        yield return new WaitUntil(() => AnimationHandler._animationFinished);
     }
-    
     public void EnemyDamaged(int damage, Actor actor)
     {
         TakeDamage(damage);
@@ -59,7 +52,7 @@ public class Enemy : Actor
             } 
         }
         
-        //EnemyAttack(actor);
+        
 		
         
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
@@ -73,18 +66,16 @@ public class Enemy : Actor
             }
         }
         
-        //EnemyAttack(actor);
+        
         
     }
 
-    
-
-    public static void EnemyAttack(Actor player)
+    private static IEnumerator EnemyAttackSequence(Actor player)
     {
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         foreach (Enemy enemy in enemies)
         {
-            if (enemy.Health <= 0) continue;    
+            if (enemy.Health <= 0 || enemy == null) continue;     
             
             
             Animator enemyAnimator = enemy.GetComponent<Animator>();
@@ -100,8 +91,14 @@ public class Enemy : Actor
             }
         }
     }
+
+    public static void EnemyAttack(Actor player)
+    {
+        EnemyAttackSequence(player);
+
+    }
     
-    private static bool AllEnemiesDead()
+    public static bool AllEnemiesDead()
     {
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         foreach (Enemy enemy in enemies)
