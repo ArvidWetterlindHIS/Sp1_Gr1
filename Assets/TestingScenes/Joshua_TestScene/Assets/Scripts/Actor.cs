@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
@@ -150,5 +151,101 @@ public class Actor : MonoBehaviour
         // }
         
         
+    }
+    
+    public bool _animationFinished = true;
+
+    public void AnimationFinished()
+    {
+        _animationFinished = true;
+    }
+    public IEnumerator PlayDeathAnimation()
+    {
+        _animationFinished = false;
+
+        Animator animator = GetComponent<Animator>();
+        animator.SetBool("Dead", true);
+
+        yield return new WaitUntil(() => _animationFinished);
+        if (Enemy.AllEnemiesDead())
+        {
+            Combat.EndCombat();
+        }
+    }
+
+    public IEnumerator WaitForAnimation()
+    {
+        _animationFinished = false;
+
+        yield return new WaitUntil(() => _animationFinished);
+    }
+    public void EnemyDamaged(int damage, Actor actor)
+    {
+        TakeDamage(damage);
+        Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
+        foreach (Player player in players)
+        {
+            if (player.Health == 0)
+            {
+                StartCoroutine(PlayDeathAnimation());
+                return;
+            }
+            Animator playerAnimator = player.GetComponent<Animator>();
+            if (playerAnimator != null)
+            {
+                playerAnimator.SetTrigger("Attack");
+            }
+
+            
+            Animator enemyAnimator = actor.GetComponent<Animator>();
+            if (enemyAnimator != null)
+            {
+                StartCoroutine(WaitForAnimation());
+                enemyAnimator.SetTrigger("Hit");
+            } 
+        }
+        
+        Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+        foreach (Enemy enemy in enemies)
+        {
+            Animator enemyAnimator = enemy.GetComponent<Animator>();
+            if (enemy.Health <= 0)
+            {
+                PlayDeathAnimation();
+
+            }
+        }
+        
+    }
+
+    protected static IEnumerator EnemyAttackSequence(Actor player)
+    {
+        Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+        foreach (Enemy enemy in enemies)
+        {
+            if (enemy.Health <= 0 || enemy == null) continue;     
+            
+            Animator enemyAnimator = enemy.GetComponent<Animator>();
+
+
+            if (enemyAnimator == null) continue;
+
+            enemy._animationFinished = false;
+            enemyAnimator.SetTrigger("Attack");
+
+            yield return new WaitUntil(() => enemy == null || enemy._animationFinished);
+
+            if (enemy == null || player == null || player.Health <= 0)
+            {
+                yield break;
+            }
+
+            Animator playerAnimator = player.GetComponent<Animator>();
+            if (playerAnimator != null)
+            {
+                playerAnimator.SetTrigger("Hit");
+            }
+            ((Player)player).PlayerDamaged(enemy.Stats.Attack);
+        }   
     }
 }
