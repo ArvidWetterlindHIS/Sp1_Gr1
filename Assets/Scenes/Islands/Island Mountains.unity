@@ -124,17 +124,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5136655836151566768, guid: 5efec7ce0851fe24a9fb19a26103bae4, type: 3}
   m_PrefabInstance: {fileID: 1530878377572514052}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &125465622 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2119923277505389311, guid: 5efec7ce0851fe24a9fb19a26103bae4, type: 3}
-  m_PrefabInstance: {fileID: 1530878377572514052}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &203052113
 GameObject:
   m_ObjectHideFlags: 0
@@ -544,13 +533,12 @@ MonoBehaviour:
   playerObjectName: Player
   playerName: Scab
   playerSprite: {fileID: 21300000, guid: da75860ed46fd1f4893477bd43fb5cb6, type: 3}
-  playerPosition: {x: -5.447, y: -1.778, z: 0}
+  playerPosition: {x: -5.447, y: -0.4, z: 0}
   playerDamage: 3
   playerMaxHealth: 20
   playerHealth: 20
-  playerItemButton: {fileID: 125465622}
   playerAnimationController: {fileID: 9100000, guid: 1e0e5c3cad6cbf7418ef193fbf349656, type: 2}
-  playerOffset: {x: -1.9, y: -1.5}
+  playerOffset: {x: -1.9, y: -1}
   playerSize: {x: 6, y: 7}
   enemyObjectName: Enemy
   enemyName: Skeleton
@@ -559,7 +547,6 @@ MonoBehaviour:
   enemyDamage: 1
   enemyMaxHealth: 5
   enemyHealth: 5
-  enemyDamageButton: {fileID: 125465622}
   enemyAnimationController: {fileID: 9100000, guid: 1b5629addf5d8114a98fda89bed591f2, type: 2}
   enemyOffset: {x: 0, y: -0.75}
   enemySize: {x: 1.75, y: 6}
