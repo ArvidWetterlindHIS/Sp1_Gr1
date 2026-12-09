@@ -116,7 +116,7 @@ public class CombatHandler : MonoBehaviour
     
         yield return StartCoroutine(PlayerAction());
 
-        EnemyActions();
+        yield return StartCoroutine(EnemyActions());
 
         yield return StartCoroutine(LateItemActions());
         
@@ -188,7 +188,7 @@ public class CombatHandler : MonoBehaviour
         enemy.EnemyDamaged(_player.Stats.Attack, _player);
     }
 
-    private void EnemyActions()
+    private IEnumerator EnemyActions()
     {
         // List<Enemy> aliveEnemies = _enemies.Where(c => c.Health > 0).ToList();
         //
@@ -196,6 +196,6 @@ public class CombatHandler : MonoBehaviour
         // {
         //     _player.PlayerDamaged(enemy.Stats.Attack);
         // }
-        Enemy.EnemyAttack(_player);
+        yield return StartCoroutine(Enemy.EnemyAttack(_player));
     }
 }

@@ -119,7 +119,7 @@ public class Actor : MonoBehaviour
         UpdateHealthText();
     }
 
-    public virtual void Heal(int amount)
+    public void Heal(int amount)
     {
         Stats.SetHp(Mathf.Min(Stats.MaxHp, Stats.Hp + amount));
         UpdateHealthText();
@@ -185,7 +185,7 @@ public class Actor : MonoBehaviour
         Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
         foreach (Player player in players)
         {
-            if (player.Health == 0)
+            if (Health <= 0)
             {
                 StartCoroutine(PlayDeathAnimation());
                 return;
@@ -197,7 +197,7 @@ public class Actor : MonoBehaviour
             }
 
             
-            Animator enemyAnimator = actor.GetComponent<Animator>();
+            Animator enemyAnimator = GetComponent<Animator>();
             if (enemyAnimator != null)
             {
                 StartCoroutine(WaitForAnimation());

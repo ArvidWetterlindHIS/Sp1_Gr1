@@ -6,9 +6,9 @@ using UnityEngine;
 public class Enemy : Actor
 {
 
-    public static void EnemyAttack(Actor player)
+    public static IEnumerator EnemyAttack(Actor player)
     {
-        player.StartCoroutine(EnemyAttackSequence(player));
+        yield return player.StartCoroutine(EnemyAttackSequence(player));
 
     }
     
