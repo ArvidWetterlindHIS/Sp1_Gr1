@@ -26,6 +26,7 @@ public class PlayerHandler : MonoBehaviour
 
     public static PlayerData GetData() { return _playerData;}
 
+    public static void SetPlayerData(PlayerData playerData) { _playerData = playerData; }
     public static void SetPlayerData(Player player) { _playerData = PlayerData.PlayerDataFromPlayer(player); }
 
     public static Player CreatePlayerFromData(PlayerData playerData)

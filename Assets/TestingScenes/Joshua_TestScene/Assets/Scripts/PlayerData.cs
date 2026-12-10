@@ -13,7 +13,7 @@ public class PlayerData
         PlayerData playerData = new PlayerData();
 
         playerData.Name = player.Name;
-        playerData.Stats = player.Stats;
+        playerData.Stats = new Stats(player.Stats);
 
         foreach (Item item in  player.inventory)
         {

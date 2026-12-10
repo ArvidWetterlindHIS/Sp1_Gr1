@@ -14,12 +14,20 @@ public class Stats
     public int Attack => _attack;
     public float Accuracy => _accuracy;
     
-    public Stats(int maxHp = 0, int hp = 0, int attack = 0, float accuracy = 0)
+    public Stats(int maxHp = 0, int hp = 0, int attack = 0, float accuracy = 100)
     {
         _maxHp = maxHp;
         _hp = hp;
         _attack = attack;
         _accuracy = accuracy;
+    }
+    
+    public Stats(Stats stats)
+    {
+        _maxHp = stats.MaxHp;
+        _hp = stats.Hp;
+        _attack = stats.Attack;
+        _accuracy = stats.Accuracy;
     }
 
     public void SetMaxHp(int newMaxHp) { _maxHp = newMaxHp; }

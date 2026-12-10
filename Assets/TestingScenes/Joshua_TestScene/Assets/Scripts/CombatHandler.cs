@@ -10,6 +10,8 @@ using Random = UnityEngine.Random;
 
 public class CombatHandler : MonoBehaviour
 {
+    private PlayerData _playerDataWithoutItems;
+    
     public static event Action LoadBack;
     
     [SerializeField] private TextMeshProUGUI healthTextPrefab;
@@ -61,10 +63,15 @@ public class CombatHandler : MonoBehaviour
         }
 
         _player = PlayerHandler.CreatePlayerFromData(playerData);
-
+        _playerDataWithoutItems = PlayerData.PlayerDataFromPlayer(_player);
+        
         // Temp Item.
-        if (!_player.inventory.Contains(Item.CreateItemFromItemData(ItemHandler.Items[0])))
-            _player.inventory.Add(Item.CreateItemFromItemData(ItemHandler.Items[0]));
+        ItemData testItemData = ItemHandler.Items[0];
+
+        if (!_player.inventory.Any(item => item.Data == testItemData))
+        {
+            _player.inventory.Add(Item.CreateItemFromItemData(testItemData));
+        }
         
         foreach (Item item in _player.inventory.Where(c => c.GetItemType() == ItemType.StatItem))
         {
@@ -113,7 +120,9 @@ public class CombatHandler : MonoBehaviour
         List<Enemy> aliveEnemies = _enemies.Where(c => c.Health > 0).ToList();
         if (aliveEnemies.Count <= 0)
         {
-            PlayerHandler.SetPlayerData(_player);
+            _playerDataWithoutItems.Stats.SetHp(_player.Stats.Hp);
+            PlayerHandler.SetPlayerData(_playerDataWithoutItems);
+            
             LoadBack?.Invoke();
         }
     }
