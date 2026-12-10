@@ -183,40 +183,30 @@ public class Actor : MonoBehaviour
     public void EnemyDamaged(int damage)
     {
         TakeDamage(damage);
+        
+        if (Health <= 0)
+        {
+            StartCoroutine(PlayDeathAnimation());
+            return;
+        }
+        
         Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
         foreach (Player player in players)
         {
-            if (Health <= 0)
-            {
-                StartCoroutine(PlayDeathAnimation());
-                return;
-            }
             Animator playerAnimator = player.GetComponent<Animator>();
+
             if (playerAnimator != null)
             {
                 playerAnimator.SetTrigger("Attack");
             }
-
-            
-            Animator enemyAnimator = GetComponent<Animator>();
-            if (enemyAnimator != null)
-            {
-                StartCoroutine(WaitForAnimation());
-                enemyAnimator.SetTrigger("Hit");
-            } 
         }
         
-        Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
-        foreach (Enemy enemy in enemies)
+        Animator enemyAnimator = GetComponent<Animator>();
+        if (enemyAnimator != null)
         {
-            Animator enemyAnimator = enemy.GetComponent<Animator>();
-            if (enemy.Health <= 0)
-            {
-                StartCoroutine(PlayDeathAnimation());
-
-            }
+            StartCoroutine(WaitForAnimation());
+            enemyAnimator.SetTrigger("Hit");
         }
-        
     }
 
     protected static IEnumerator EnemyAttackSequence(Actor player)

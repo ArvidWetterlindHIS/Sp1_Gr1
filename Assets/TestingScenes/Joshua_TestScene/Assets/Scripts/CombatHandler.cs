@@ -10,13 +10,14 @@ using Random = UnityEngine.Random;
 
 public class CombatHandler : MonoBehaviour
 {
+    public static event Action LoadBack;
+    
     [SerializeField] private TextMeshProUGUI healthTextPrefab;
     [SerializeField] private Canvas actorCanvas;
 
-    [Header("Player")]
-    [SerializeField] private string playerObjectName = "Player";
-    [SerializeField] private string playerName = "Scab";
-    [SerializeField] private Sprite playerSprite;
+    // [SerializeField] private string playerObjectName = "Player";
+    //[SerializeField] private string playerName = "Scab";
+    [Header("Player")] [SerializeField] private Sprite playerSprite;
     [SerializeField] private Vector3 playerPosition;
     [SerializeField] private int playerDamage = 3;
     [SerializeField] private int playerMaxHealth = 20;
@@ -24,9 +25,8 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private RuntimeAnimatorController playerAnimationController;
     [SerializeField] private Vector2 playerOffset = new Vector2(-1.9f, -1.5f);
     [SerializeField] private Vector2 playerSize = new Vector2(6f, 7f);
-    
-    [Header("Enemies")] 
-    [SerializeField] private string enemyObjectName = "Enemy";
+
+    [Header("Enemies")] [SerializeField] private string enemyObjectName = "Enemy";
     [SerializeField] private string enemyName = "Skeleton";
     [SerializeField] public Sprite enemySprite;
     [SerializeField] private Vector3 enemyPosition;
@@ -41,30 +41,37 @@ public class CombatHandler : MonoBehaviour
     private Player _player;
 
     public static int enemyAmount;
-    
+
     private int _turn = 0;
-    
+
     private bool _isTurnRunning = false;
-    
+
     private void Start()
     {
-         _player = Actor.CreateActor<Player>(
-            playerObjectName,
-            playerName,
-            playerSprite,
-            playerPosition,
-            healthTextPrefab,
-            actorCanvas,
-            playerDamage,
-            playerMaxHealth,
-            playerHealth
-        );
-        Animator playerAnimator = _player.gameObject.AddComponent<Animator>();
-        playerAnimator.runtimeAnimatorController = playerAnimationController;
+        PlayerData playerData = PlayerHandler.GetData();
+        if (playerData == null)
+        {
+            Debug.Log("Create New PlayerData");
+            playerData = new PlayerData()
+            {
+                Stats = new Stats(playerMaxHealth, playerHealth, playerDamage, 100),
+                Inventory = new List<ItemData>(),
+                Name = "Scab"
+            };
+        }
 
-        _player.boxCollider2D.size = playerSize;
-        _player.boxCollider2D.offset = playerOffset;
+        _player = PlayerHandler.CreatePlayerFromData(playerData);
+
+        // Temp Item.
+        if (!_player.inventory.Contains(Item.CreateItemFromItemData(ItemHandler.Items[0])))
+            _player.inventory.Add(Item.CreateItemFromItemData(ItemHandler.Items[0]));
         
+        foreach (Item item in _player.inventory.Where(c => c.GetItemType() == ItemType.StatItem))
+        {
+            Debug.Log($"Add the stats from: {item.name}");
+            item.AddStats(_player);
+        }
+
         enemyAmount = Random.Range(1, 4);
         for (int i = 0; i < enemyAmount; i++)
         {
@@ -77,49 +84,52 @@ public class CombatHandler : MonoBehaviour
                 healthTextPrefab,
                 actorCanvas,
                 enemyDamage,
-                enemyMaxHealth, 
+                enemyMaxHealth,
                 enemyHealth
             );
 
             enemy.boxCollider2D.size = enemySize;
             enemy.boxCollider2D.offset = enemyOffset;
-            
+
             _enemies.Add(enemy);
-            
+
             Animator animator = enemy.gameObject.AddComponent<Animator>();
             animator.runtimeAnimatorController = enemyAnimationController;
         }
-        
-        _player.inventory.Add(Item.CreateItemFromItemData(ItemHandler.Items[1]));
-        _player.inventory.Add(Item.CreateItemFromItemData(ItemHandler.Items[2]));
-        _player.inventory.Add(Item.CreateItemFromItemData(ItemHandler.Items[3]));
     }
 
     private void StartTurnRoutine()
     {
         if (_isTurnRunning)
             return;
-        
+
         StartCoroutine(TurnRoutine());
     }
 
     private void Update()
     {
         StartTurnRoutine();
+
+        List<Enemy> aliveEnemies = _enemies.Where(c => c.Health > 0).ToList();
+        if (aliveEnemies.Count <= 0)
+        {
+            PlayerHandler.SetPlayerData(_player);
+            LoadBack?.Invoke();
+        }
     }
-    
+
     private IEnumerator TurnRoutine()
     {
         _isTurnRunning = true;
 
         yield return StartCoroutine(EarlyItemActions());
-    
+
         yield return StartCoroutine(PlayerAction());
 
         yield return StartCoroutine(EnemyActions());
 
         yield return StartCoroutine(LateItemActions());
-        
+
         Debug.Log($"Turn: {_turn++}");
 
         _isTurnRunning = false;
@@ -142,7 +152,7 @@ public class CombatHandler : MonoBehaviour
                 Actor selectedTarget = null;
 
                 yield return StartCoroutine(_player.Target(item.name, target => selectedTarget = target));
-                
+
                 item.ItemAction(item.Data, _player, selectedTarget);
             }
             else if (targetType == TargetType.Player)
@@ -154,11 +164,12 @@ public class CombatHandler : MonoBehaviour
 
     private IEnumerator LateItemActions()
     {
-        List<Item> lateItemActionsItems = _player.inventory.Where(c => c.GetItemType() == ItemType.LateActionItem).ToList();
+        List<Item> lateItemActionsItems =
+            _player.inventory.Where(c => c.GetItemType() == ItemType.LateActionItem).ToList();
         foreach (Item item in lateItemActionsItems)
         {
             TargetType targetType = item.GetTargetType();
-            
+
             if (targetType == TargetType.Random)
             {
                 item.ItemAction(item.Data, _player, Item.RandomTarget(_enemies.Cast<Actor>().ToList()));
@@ -183,7 +194,7 @@ public class CombatHandler : MonoBehaviour
         Actor selectedTarget = null;
 
         yield return StartCoroutine(_player.Target(_player.Name, target => selectedTarget = target));
-        
+
         Enemy enemy = (Enemy)selectedTarget;
         enemy.EnemyDamaged(_player.Stats.Attack);
     }

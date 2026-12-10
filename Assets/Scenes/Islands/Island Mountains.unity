@@ -534,7 +534,7 @@ MonoBehaviour:
   playerName: Scab
   playerSprite: {fileID: 21300000, guid: da75860ed46fd1f4893477bd43fb5cb6, type: 3}
   playerPosition: {x: -5.447, y: -0.4, z: 0}
-  playerDamage: 3
+  playerDamage: 4
   playerMaxHealth: 20
   playerHealth: 20
   playerAnimationController: {fileID: 9100000, guid: 1e0e5c3cad6cbf7418ef193fbf349656, type: 2}

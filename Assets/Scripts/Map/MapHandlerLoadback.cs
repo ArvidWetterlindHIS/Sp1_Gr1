@@ -16,14 +16,16 @@ public class MapHandlerLoadback : MonoBehaviour
     void OnEnable()
     {
         Combat.onCombatEnd += LoadBack;
+        CombatHandler.LoadBack += LoadBack;
     }
 
     void OnDisable()
     {
         Combat.onCombatEnd -= LoadBack;
+        CombatHandler.LoadBack -= LoadBack;
     }
     
-    public void LoadBack()
+    private void LoadBack()
     {
         _mapHandler.LoadbackMap();
     }

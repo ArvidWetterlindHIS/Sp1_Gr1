@@ -21,7 +21,7 @@ public class Item : MonoBehaviour
     public TargetType GetTargetType() { return _targetType; }
     public Stats GetStats() { return _stats; }
     
-    public void AddStat(Actor target)
+    public void AddStats(Actor target)
     {
         target.Stats.AddStats(_stats);
     }
