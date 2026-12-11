@@ -1,0 +1,60 @@
+using System;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+
+public class PlayerHandler : MonoBehaviour
+{
+    private static PlayerData _playerData;
+    
+    private static TextMeshProUGUI HealthTextPrefab => AssetHelper.GetAssets<TextMeshProUGUI>("TextPrefab").FirstOrDefault();
+    private static Canvas ActorCanvas => FindAnyObjectByType<Canvas>();
+    
+    private static RuntimeAnimatorController PlayerAnimationController => AssetHelper.GetAssets<RuntimeAnimatorController>("Player animations").FirstOrDefault();
+    
+    private static Sprite PlayerSprite => AssetHelper.GetAssets<Sprite>("Player Idle").FirstOrDefault();
+    private static readonly Vector3 PlayerPosition = new Vector3(-5.447f, -0.4f, 0f);
+
+    private static readonly Vector2 PlayerOffset = new Vector2(-1.9f, -1.5f);
+    private static readonly Vector2 PlayerSize = new Vector2(6f, 7f);
+    
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        DontDestroyOnLoad(gameObject);
+    }
+
+    public static PlayerData GetData() { return _playerData;}
+
+    public static void SetPlayerData(PlayerData playerData) { _playerData = playerData; }
+    public static void SetPlayerData(Player player) { _playerData = PlayerData.PlayerDataFromPlayer(player); }
+
+    public static Player CreatePlayerFromData(PlayerData playerData)
+    {
+        Player player;
+        
+        player = Actor.CreateActor<Player>(
+            "Player",
+            playerData.Name,
+            PlayerSprite,
+            PlayerPosition,
+            HealthTextPrefab,
+            ActorCanvas,
+            playerData.Stats.Attack,
+            playerData.Stats.MaxHp,
+            playerData.Stats.Hp
+        );
+        Animator playerAnimator = player.gameObject.AddComponent<Animator>();
+        playerAnimator.runtimeAnimatorController = PlayerAnimationController;
+
+        player.boxCollider2D.size = PlayerSize;
+        player.boxCollider2D.offset = PlayerOffset;
+
+        foreach (ItemData itemData in playerData.Inventory)
+        {
+            player.inventory.Add(Item.CreateItemFromItemData(itemData));
+        }
+        
+        return player;
+    }
+}

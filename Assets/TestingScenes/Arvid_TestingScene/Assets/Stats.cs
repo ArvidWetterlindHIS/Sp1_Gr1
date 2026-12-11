@@ -4,21 +4,51 @@ using UnityEngine;
 
 public class Stats
 {
-    private float hp;
-    private float attack;
-    private float accuracy;
+    private int _maxHp;
+    private int _hp;
+    private int _attack;
+    private float _accuracy;
 
-    public Stats(float hp = 0, float attack = 0, float accuracy = 0)
+    public int MaxHp => _maxHp;
+    public int Hp => _hp;
+    public int Attack => _attack;
+    public float Accuracy => _accuracy;
+    
+    public Stats(int maxHp = 0, int hp = 0, int attack = 0, float accuracy = 100)
     {
-        this.hp = hp;
-        this.attack = attack;
-        this.accuracy = accuracy;
+        _maxHp = maxHp;
+        _hp = hp;
+        _attack = attack;
+        _accuracy = accuracy;
     }
     
-    public void ApplyStats(Stats incomingStats)
+    public Stats(Stats stats)
     {
-        hp += incomingStats.hp;
-        attack += incomingStats.attack;
-        accuracy += incomingStats.accuracy;
+        _maxHp = stats.MaxHp;
+        _hp = stats.Hp;
+        _attack = stats.Attack;
+        _accuracy = stats.Accuracy;
+    }
+
+    public void SetMaxHp(int newMaxHp) { _maxHp = newMaxHp; }
+    public void SetHp(int newHp) { _hp = newHp;}
+    public void SetAttack(int newAttack) { _attack = newAttack;}
+    public void SetAccuracy(int newAccuracy) { _accuracy = newAccuracy;}
+    
+    
+    public void AddStats(Stats incomingStats)
+    {
+        _maxHp += incomingStats._maxHp;
+        _hp += incomingStats._hp;
+        _attack += incomingStats._attack;
+        _accuracy += incomingStats._accuracy;
+    }
+
+    public void SetStats(Stats incomingStats)
+    {
+        _maxHp = incomingStats._maxHp;
+        _hp = incomingStats._hp;
+        _attack = incomingStats._attack;
+        _accuracy = incomingStats._accuracy;
     }
 }
