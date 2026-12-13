@@ -7,14 +7,14 @@ public class Stats
     private int _maxHp;
     private int _hp;
     private int _attack;
-    private float _accuracy;
+    private int _accuracy;
 
     public int MaxHp => _maxHp;
     public int Hp => _hp;
     public int Attack => _attack;
-    public float Accuracy => _accuracy;
+    public int Accuracy => _accuracy;
     
-    public Stats(int maxHp = 0, int hp = 0, int attack = 0, float accuracy = 100)
+    public Stats(int maxHp = 0, int hp = 0, int attack = 0, int accuracy = 100)
     {
         _maxHp = maxHp;
         _hp = hp;
@@ -33,7 +33,9 @@ public class Stats
     public void SetMaxHp(int newMaxHp) { _maxHp = newMaxHp; }
     public void SetHp(int newHp) { _hp = newHp;}
     public void SetAttack(int newAttack) { _attack = newAttack;}
+    
     public void SetAccuracy(int newAccuracy) { _accuracy = newAccuracy;}
+    public void AddAccuracy(int newAccuracy) { _accuracy += newAccuracy; }
     
     
     public void AddStats(Stats incomingStats)
@@ -41,7 +43,7 @@ public class Stats
         _maxHp += incomingStats._maxHp;
         _hp += incomingStats._hp;
         _attack += incomingStats._attack;
-        _accuracy += incomingStats._accuracy;
+        //_accuracy += incomingStats._accuracy;
     }
 
     public void SetStats(Stats incomingStats)
@@ -49,6 +51,6 @@ public class Stats
         _maxHp = incomingStats._maxHp;
         _hp = incomingStats._hp;
         _attack = incomingStats._attack;
-        _accuracy = incomingStats._accuracy;
+        //_accuracy = incomingStats._accuracy;
     }
 }

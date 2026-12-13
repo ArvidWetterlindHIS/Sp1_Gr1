@@ -21,12 +21,13 @@ public class CombatHandler : MonoBehaviour
     //[SerializeField] private string playerName = "Scab";
     [Header("Player")] [SerializeField] private Sprite playerSprite;
     [SerializeField] private Vector3 playerPosition;
-    [SerializeField] private int playerDamage = 3;
-    [SerializeField] private int playerMaxHealth = 20;
-    [SerializeField] private int playerHealth = 20;
+    [SerializeField] private int playerAttack = 3;
+    [SerializeField] private int playerMaxHp = 20;
+    [SerializeField] private int playerHp = 20;
+    [SerializeField] private int playerAccuracy = 100;
     [SerializeField] private RuntimeAnimatorController playerAnimationController;
-    [SerializeField] private Vector2 playerOffset = new Vector2(-1.9f, -1.5f);
-    [SerializeField] private Vector2 playerSize = new Vector2(6f, 7f);
+    [SerializeField] private Vector2 playerColliderOffset = new Vector2(-1.9f, -1.5f);
+    [SerializeField] private Vector2 playerColliderSize = new Vector2(6f, 7f);
 
     [Header("Enemies")] [SerializeField] private string enemyObjectName = "Enemy";
     [SerializeField] private string enemyName = "Skeleton";
@@ -35,6 +36,7 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private int enemyDamage = 1;
     [SerializeField] private int enemyMaxHealth = 5;
     [SerializeField] private int enemyHealth = 5;
+    [SerializeField] private int enemyAccuracy = 70;
     [SerializeField] private RuntimeAnimatorController enemyAnimationController;
     [SerializeField] private Vector2 enemyOffset = new Vector2(0, -0.75f);
     [SerializeField] private Vector2 enemySize = new Vector2(1.75f, 6);
@@ -42,7 +44,7 @@ public class CombatHandler : MonoBehaviour
     private List<Enemy> _enemies = new List<Enemy>();
     private Player _player;
 
-    public static int enemyAmount;
+    private static int _enemyAmount;
 
     private int _turn = 0;
 
@@ -56,7 +58,7 @@ public class CombatHandler : MonoBehaviour
             Debug.Log("Create New PlayerData");
             playerData = new PlayerData()
             {
-                Stats = new Stats(playerMaxHealth, playerHealth, playerDamage, 100),
+                Stats = new Stats(playerMaxHp, playerHp, playerAttack, playerAccuracy),
                 Inventory = new List<ItemData>(),
                 Name = "Scab"
             };
@@ -79,8 +81,8 @@ public class CombatHandler : MonoBehaviour
             item.AddStats(_player);
         }
 
-        enemyAmount = Random.Range(1, 4);
-        for (int i = 0; i < enemyAmount; i++)
+        _enemyAmount = Random.Range(1, 4);
+        for (int i = 0; i < _enemyAmount; i++)
         {
             Vector3 spawnPosition = enemyPosition + new Vector3(i * 3, 0, 0);
             Enemy enemy = Enemy.CreateActor<Enemy>(
@@ -92,7 +94,8 @@ public class CombatHandler : MonoBehaviour
                 actorCanvas,
                 enemyDamage,
                 enemyMaxHealth,
-                enemyHealth
+                enemyHealth,
+                enemyAccuracy
             );
 
             enemy.boxCollider2D.size = enemySize;
@@ -160,9 +163,10 @@ public class CombatHandler : MonoBehaviour
             {
                 Actor selectedTarget = null;
 
-                yield return StartCoroutine(_player.Target(item.name, target => selectedTarget = target));
+                yield return StartCoroutine(_player.Target(item.name, item.GetStats(), target => selectedTarget = target));
 
-                item.ItemAction(item.Data, _player, selectedTarget);
+                if (selectedTarget != null)
+                    item.ItemAction(item.Data, _player, selectedTarget);
             }
             else if (targetType == TargetType.Player)
             {
@@ -187,9 +191,10 @@ public class CombatHandler : MonoBehaviour
             {
                 Actor selectedTarget = null;
 
-                yield return StartCoroutine(_player.Target(item.name, target => selectedTarget = target));
-
-                item.ItemAction(item.Data, _player, selectedTarget);
+                yield return StartCoroutine(_player.Target(item.name, item.GetStats(), target => selectedTarget = target));
+                
+                if (selectedTarget != null)
+                    item.ItemAction(item.Data, _player, selectedTarget);
             }
             else if (targetType == TargetType.Player)
             {
@@ -202,10 +207,14 @@ public class CombatHandler : MonoBehaviour
     {
         Actor selectedTarget = null;
 
-        yield return StartCoroutine(_player.Target(_player.Name, target => selectedTarget = target));
+        yield return StartCoroutine(_player.Target(_player.Name, _player.Stats, target => selectedTarget = target));
 
-        Enemy enemy = (Enemy)selectedTarget;
-        enemy.EnemyDamaged(_player.Stats.Attack);
+        if (selectedTarget != null)
+        {
+            Enemy enemy = (Enemy)selectedTarget;
+            
+            enemy.EnemyDamaged(_player.Stats.Attack);
+        }
     }
 
     private IEnumerator EnemyActions()

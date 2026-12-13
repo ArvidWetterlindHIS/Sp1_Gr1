@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UIElements;
 using Button = UnityEngine.UI.Button;
 
@@ -100,12 +101,12 @@ public class Actor : MonoBehaviour
         UpdateHealthText();
     }
         
-    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, int actorDamage, int actorMaxHealth, int actorHealth) where T: Actor
+    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, int actorDamage, int actorMaxHealth, int actorHealth, int actorAccuracy) where T: Actor
     {
         GameObject actorObject =  new GameObject(objectName);
         T actor = actorObject.AddComponent<T>();
         
-        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, actorDamage, actorMaxHealth, actorHealth);
+        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, actorDamage, actorMaxHealth, actorHealth, actorAccuracy);
         return actor;
     }
 
@@ -226,6 +227,15 @@ public class Actor : MonoBehaviour
 
             yield return new WaitUntil(() => enemy == null || enemy._animationFinished);
 
+            if (!Player.AccuracyCheck(enemy.Stats))
+            {
+                Debug.Log($"{enemy.name} missed!");
+                
+                // Play Miss sound
+                
+                continue;
+            }
+            
             if (enemy == null || player == null || player.Health <= 0)
             {
                 yield break;

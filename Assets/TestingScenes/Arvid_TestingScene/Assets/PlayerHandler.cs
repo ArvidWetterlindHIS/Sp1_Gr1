@@ -15,8 +15,8 @@ public class PlayerHandler : MonoBehaviour
     private static Sprite PlayerSprite => AssetHelper.GetAssets<Sprite>("Player Idle").FirstOrDefault();
     private static readonly Vector3 PlayerPosition = new Vector3(-5.447f, -0.4f, 0f);
 
-    private static readonly Vector2 PlayerOffset = new Vector2(-1.9f, -1.5f);
-    private static readonly Vector2 PlayerSize = new Vector2(6f, 7f);
+    private static readonly Vector2 PlayerColliderOffset = new Vector2(-1.9f, -1.5f);
+    private static readonly Vector2 PlayerColliderSize = new Vector2(6f, 7f);
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,13 +42,14 @@ public class PlayerHandler : MonoBehaviour
             ActorCanvas,
             playerData.Stats.Attack,
             playerData.Stats.MaxHp,
-            playerData.Stats.Hp
+            playerData.Stats.Hp,
+            playerData.Stats.Accuracy
         );
         Animator playerAnimator = player.gameObject.AddComponent<Animator>();
         playerAnimator.runtimeAnimatorController = PlayerAnimationController;
 
-        player.boxCollider2D.size = PlayerSize;
-        player.boxCollider2D.offset = PlayerOffset;
+        player.boxCollider2D.size = PlayerColliderSize;
+        player.boxCollider2D.offset = PlayerColliderOffset;
 
         foreach (ItemData itemData in playerData.Inventory)
         {
