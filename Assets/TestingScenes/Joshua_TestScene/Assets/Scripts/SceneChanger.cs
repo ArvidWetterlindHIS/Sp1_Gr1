@@ -7,8 +7,7 @@ public class SceneChanger : MonoBehaviour
     public void SceneChange(string sceneName)
     { //this will load other scenes
 
-        if (GameObject.Find("MapHandler"))
-            mapExists = true;
+        mapExists = GameObject.Find("MapHandler");
         
         if (mapExists && sceneName == "Map") {
             foreach (GameObject obj in Resources.FindObjectsOfTypeAll<GameObject>())
