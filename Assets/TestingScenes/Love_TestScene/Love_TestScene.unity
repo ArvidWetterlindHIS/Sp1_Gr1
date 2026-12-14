@@ -1730,6 +1730,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 479025984}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1319637880679309649
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 515447142417991021, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515447142417991021, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515447142417991021, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515447142417991021, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 515447142417991021, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515447142417991021, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515447142417991021, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515447142417991021, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515447142417991021, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515447142417991021, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7560472740897628220, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
+      propertyPath: m_Name
+      value: Town background water
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
 --- !u!1001 &1753245442901275438
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1835,61 +1892,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2073093882871955175, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 5.72
-      objectReference: {fileID: 0}
-    - target: {fileID: 2073093882871955175, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.13
-      objectReference: {fileID: 0}
-    - target: {fileID: 3723619621014758371, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_Color.b
-      value: 0.0768957
-      objectReference: {fileID: 0}
-    - target: {fileID: 3723619621014758371, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_Color.g
-      value: 0.20732063
-      objectReference: {fileID: 0}
-    - target: {fileID: 3723619621014758371, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_Color.r
-      value: 0.6037736
-      objectReference: {fileID: 0}
-    - target: {fileID: 3723619621014758371, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_Intensity
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3723619621014758371, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_PointLightInnerRadius
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3723619621014758371, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_PointLightOuterRadius
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 4883629332194357449, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5769331419404556584, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 7544304084247411824, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_Color.b
-      value: 0.27058825
-      objectReference: {fileID: 0}
-    - target: {fileID: 7544304084247411824, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_Color.g
-      value: 0.27058825
-      objectReference: {fileID: 0}
-    - target: {fileID: 7544304084247411824, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
-      propertyPath: m_Color.r
-      value: 0.40392157
-      objectReference: {fileID: 0}
     - target: {fileID: 7783897795433341440, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
       propertyPath: m_Name
       value: forest background no cloud
+      objectReference: {fileID: 0}
+    - target: {fileID: 7783897795433341440, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1903,3 +1912,4 @@ SceneRoots:
   - {fileID: 215916190}
   - {fileID: 46962517}
   - {fileID: 4693599552485482718}
+  - {fileID: 1319637880679309649}
