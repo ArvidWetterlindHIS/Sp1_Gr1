@@ -2,11 +2,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 public class SceneChanger : MonoBehaviour
 {
-    private bool mapExists;
+    public bool mapExists;
     
     public void SceneChange(string sceneName)
     { //this will load other scenes
-        if (mapExists) {
+        if (mapExists && sceneName == "Map") {
             foreach (GameObject obj in Resources.FindObjectsOfTypeAll<GameObject>())
             {
                 if (obj.scene.name == "DontDestroyOnLoad" && obj.name == "MapHandler")
@@ -16,9 +16,13 @@ public class SceneChanger : MonoBehaviour
                 }
             }
         }
-        else
+        else if (!mapExists && sceneName == "Map")
         {
             mapExists = true;
+            SceneManager.LoadSceneAsync($"{sceneName}", LoadSceneMode.Single);
+        }
+        else
+        {
             SceneManager.LoadSceneAsync($"{sceneName}", LoadSceneMode.Single);
         }
     }
