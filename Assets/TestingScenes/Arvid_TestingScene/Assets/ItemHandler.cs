@@ -21,10 +21,12 @@ public static class ItemHandler
 
     private static void DoSomething(ItemData itemData ,Actor user, Actor target)
     {
-        if (target is Enemy)
+        if (target is Enemy && user is Player)
         {
             Enemy enemy = (Enemy)target;
-            enemy.EnemyDamaged(itemData.Stats.Attack);
+            Player player = (Player)user;
+            
+            player.AttackEnemy(itemData.Stats.Attack, enemy);
         }
         else
         {
