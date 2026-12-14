@@ -1116,7 +1116,7 @@ GameObject:
   - component: {fileID: 980786100}
   - component: {fileID: 980786099}
   - component: {fileID: 980786098}
-  - component: {fileID: 980786097}
+  - component: {fileID: 980786102}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -1144,18 +1144,6 @@ RectTransform:
   m_AnchoredPosition: {x: 65.979675, y: -119.41406}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &980786097
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 980786095}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f08dea247f9b674b85e7a22dd0e0598, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
 --- !u!114 &980786098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1200,7 +1188,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 980786097}
+      - m_Target: {fileID: 980786102}
         m_TargetAssemblyTypeName: SceneChanger, Assembly-CSharp
         m_MethodName: SceneChange
         m_Mode: 5
@@ -1250,6 +1238,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 980786095}
   m_CullTransparentMesh: 1
+--- !u!114 &980786102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 980786095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f08dea247f9b674b85e7a22dd0e0598, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
 --- !u!1 &1094642109
 GameObject:
   m_ObjectHideFlags: 0
