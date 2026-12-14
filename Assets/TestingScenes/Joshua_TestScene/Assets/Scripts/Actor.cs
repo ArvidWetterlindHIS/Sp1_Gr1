@@ -126,8 +126,6 @@ public class Actor : MonoBehaviour
         Stats.SetHp(Mathf.Min(Stats.MaxHp, Stats.Hp + amount));
         UpdateHealthText();
     }
-
-    
     
     public void LateUpdate() //text follows each actor
     {
@@ -144,15 +142,6 @@ public class Actor : MonoBehaviour
         {
             actorHealthText.rectTransform.anchoredPosition = localPosition;
         }
-        
-        // Vector3 buttonScreenPosition = Camera.main.WorldToScreenPoint(transform.position + new Vector3(0, -3f, 0));
-        //
-        // if (RectTransformUtility.ScreenPointToLocalPointInRectangle(actorCanvas.transform as RectTransform, buttonScreenPosition, canvasCamera, out Vector2 buttonLocalPosition))
-        // {
-        //     actorDamageButton.GetComponent<RectTransform>().anchoredPosition = buttonLocalPosition;
-        // }
-        
-        
     }
     
     public bool _animationFinished = true;
@@ -161,6 +150,7 @@ public class Actor : MonoBehaviour
     {
         _animationFinished = true;
     }
+    
     public IEnumerator PlayDeathAnimation()
     {
         _animationFinished = false;
@@ -169,6 +159,7 @@ public class Actor : MonoBehaviour
         animator.SetBool("Dead", true);
 
         yield return new WaitUntil(() => _animationFinished);
+        
         if (Enemy.AllEnemiesDead())
         {
             Combat.EndCombat();
@@ -180,73 +171,5 @@ public class Actor : MonoBehaviour
         _animationFinished = false;
 
         yield return new WaitUntil(() => _animationFinished);
-    }
-    public void EnemyDamaged(int damage)
-    {
-        TakeDamage(damage);
-        
-        if (Health <= 0)
-        {
-            StartCoroutine(PlayDeathAnimation());
-            return;
-        }
-        
-        Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
-        foreach (Player player in players)
-        {
-            Animator playerAnimator = player.GetComponent<Animator>();
-
-            if (playerAnimator != null)
-            {
-                playerAnimator.SetTrigger("Attack");
-            }
-        }
-        
-        Animator enemyAnimator = GetComponent<Animator>();
-        if (enemyAnimator != null)
-        {
-            StartCoroutine(WaitForAnimation());
-            enemyAnimator.SetTrigger("Hit");
-        }
-    }
-
-    protected static IEnumerator EnemyAttackSequence(Actor player)
-    {
-        Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
-        foreach (Enemy enemy in enemies)
-        {
-            if (enemy.Health <= 0 || enemy == null) continue;     
-            
-            Animator enemyAnimator = enemy.GetComponent<Animator>();
-
-
-            if (enemyAnimator == null) continue;
-
-            enemy._animationFinished = false;
-            enemyAnimator.SetTrigger("Attack");
-
-            yield return new WaitUntil(() => enemy == null || enemy._animationFinished);
-
-            if (!Player.AccuracyCheck(enemy.Stats))
-            {
-                Debug.Log($"{enemy.name} missed!");
-                
-                // Play Miss sound
-                
-                continue;
-            }
-            
-            if (enemy == null || player == null || player.Health <= 0)
-            {
-                yield break;
-            }
-
-            Animator playerAnimator = player.GetComponent<Animator>();
-            if (playerAnimator != null)
-            {
-                playerAnimator.SetTrigger("Hit");
-            }
-            ((Player)player).PlayerDamaged(enemy.Stats.Attack);
-        }   
     }
 }

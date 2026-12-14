@@ -163,7 +163,7 @@ public class CombatHandler : MonoBehaviour
             {
                 Actor selectedTarget = null;
 
-                yield return StartCoroutine(_player.Target(item.name, item.GetStats(), target => selectedTarget = target));
+                yield return StartCoroutine(CombatHelper.Target(item.name, target => selectedTarget = target));
 
                 if (selectedTarget != null)
                     item.ItemAction(item.Data, _player, selectedTarget);
@@ -191,7 +191,7 @@ public class CombatHandler : MonoBehaviour
             {
                 Actor selectedTarget = null;
 
-                yield return StartCoroutine(_player.Target(item.name, item.GetStats(), target => selectedTarget = target));
+                yield return StartCoroutine(CombatHelper.Target(item.name, target => selectedTarget = target));
                 
                 if (selectedTarget != null)
                     item.ItemAction(item.Data, _player, selectedTarget);
@@ -207,18 +207,18 @@ public class CombatHandler : MonoBehaviour
     {
         Actor selectedTarget = null;
 
-        yield return StartCoroutine(_player.Target(_player.Name, _player.Stats, target => selectedTarget = target));
+        yield return StartCoroutine(CombatHelper.Target(_player.Name, target => selectedTarget = target));
 
         if (selectedTarget != null)
         {
             Enemy enemy = (Enemy)selectedTarget;
             
-            enemy.EnemyDamaged(_player.Stats.Attack);
+            _player.AttackEnemy(_player.Stats.Attack, enemy);
         }
     }
 
     private IEnumerator EnemyActions()
     {
-        yield return StartCoroutine(Enemy.EnemyAttack(_player));
+        yield return StartCoroutine(Enemy.AttackPlayer(_player));
     }
 }
