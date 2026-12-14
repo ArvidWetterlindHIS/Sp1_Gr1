@@ -511,7 +511,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &432085831
 SpriteRenderer:
   serializedVersion: 2
@@ -2509,6 +2509,10 @@ PrefabInstance:
       propertyPath: m_PointLightOuterRadius
       value: 50
       objectReference: {fileID: 0}
+    - target: {fileID: 3729416128122714052, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.2071804
+      objectReference: {fileID: 0}
     - target: {fileID: 4883629332194357449, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -2535,7 +2539,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7783897795433341440, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
