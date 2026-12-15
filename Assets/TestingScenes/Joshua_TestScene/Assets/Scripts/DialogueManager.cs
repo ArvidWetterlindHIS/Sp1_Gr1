@@ -1,7 +1,9 @@
+using System.Collections;
 using System.Collections.Generic;
 
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -14,10 +16,16 @@ public class DialogueManager : MonoBehaviour
     public TMP_Text item2NameField;
     public TMP_Text item2DescriptionField;
     
-    public bool hasItemChoice;
     private Queue<string> sentences;
     private Queue<string> item1Sentences;
     private Queue<string> item2Sentences;
+
+    public Button item1Button;
+    public Button item2Button;
+
+
+    private int  itemChoice;
+    private Dialogue currentDialogue;    
 
     private void Start()
     {
@@ -27,10 +35,19 @@ public class DialogueManager : MonoBehaviour
         
     }
 
-    
+    private IEnumerator TypeSentence(string sentence)
+    {
+        dialogueField.text = "";
+        foreach (char letter in sentence.ToCharArray())
+        {
+            dialogueField.text += letter;
+            yield return new WaitForSeconds(0.05f);
+        }
+    }
     
     public void StartDialogue(Dialogue dialogue)
     {
+        currentDialogue = dialogue;
         nameField.text = dialogue.name;
         
         sentences.Clear();
@@ -39,24 +56,70 @@ public class DialogueManager : MonoBehaviour
         {
             sentences.Enqueue(sentence);
         }
+        foreach (string sentence in dialogue.item1Sentences)
+        {
+            item1Sentences.Enqueue(sentence);
+        }
+        foreach (string sentence in dialogue.item2Sentences)
+        {
+            item2Sentences.Enqueue(sentence);
+        }
+        
         DisplayNextSentence();
     }
-
-    
     
     public void DisplayNextSentence()
     {
         if (sentences.Count == 0)
         {
-            EndDialogue();
-            return;
+            if (currentDialogue.hasItemChoice)
+            {
+                item1Button.gameObject.SetActive(true);
+                item2Button.gameObject.SetActive(true);
+                item1NameField.gameObject.SetActive(true);
+                item1DescriptionField.gameObject.SetActive(true);
+                item2NameField.gameObject.SetActive(true);
+                item2DescriptionField.gameObject.SetActive(true);
+                nameField.gameObject.SetActive(false);
+                dialogueField.gameObject.SetActive(false);
+                //sorry arvid 🙏
+            }
+            SetItemChoice(itemChoice);
+            if (item1Sentences.Count == 0 || item2Sentences.Count == 0 || itemChoice == 0)
+            {
+                dialogueField.text = "";
+                EndDialogue();
+                return;
+            }
+            if (itemChoice == 1)
+            {
+                string chosenItemSentence =  item1Sentences.Dequeue();
+                StopAllCoroutines();
+                StartCoroutine(TypeSentence(chosenItemSentence));
+                return;
+            }
+            if (itemChoice == 2)
+            {
+                string chosenItemSentence =  item2Sentences.Dequeue();
+                StopAllCoroutines();
+                StartCoroutine(TypeSentence(chosenItemSentence));
+                return;
+            }
         }
         string sentence = sentences.Dequeue();
-        dialogueField.text = sentence;
+        StopAllCoroutines();
+        StartCoroutine(TypeSentence(sentence));
     }
 
+    public void SetItemChoice(int itemChosen)
+    {
+        itemChoice =  itemChosen;
+    }
+    
+    
     private void EndDialogue()
     {
-        
+        StopAllCoroutines();
+        itemChoice = 0;
     }
 }
