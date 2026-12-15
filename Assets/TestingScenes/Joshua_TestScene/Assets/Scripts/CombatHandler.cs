@@ -11,9 +11,9 @@ using Random = UnityEngine.Random;
 public class CombatHandler : MonoBehaviour
 {
     private PlayerData _playerDataWithoutItems;
-    
+
     public static event Action LoadBack;
-    
+
     [SerializeField] private TextMeshProUGUI healthTextPrefab;
     [SerializeField] private Canvas actorCanvas;
 
@@ -45,10 +45,10 @@ public class CombatHandler : MonoBehaviour
     private Player _player;
 
     private static int _enemyAmount;
-
     private int _turn = 0;
-
+    
     private bool _isTurnRunning = false;
+    private bool _areAttackButtonsInitalized = false;
 
     private void Start()
     {
@@ -66,15 +66,15 @@ public class CombatHandler : MonoBehaviour
 
         _player = PlayerHandler.CreatePlayerFromData(playerData);
         _playerDataWithoutItems = PlayerData.PlayerDataFromPlayer(_player);
-        
+
         // Temp Item.
-        ItemData testItemData = ItemHandler.Items[0];
+        ItemData testItemData = ItemHandler.Items["TestItemStats"];
 
         if (!_player.inventory.Any(item => item.Data == testItemData))
         {
             _player.inventory.Add(Item.CreateItemFromItemData(testItemData));
         }
-        
+
         foreach (Item item in _player.inventory.Where(c => c.GetItemType() == ItemType.StatItem))
         {
             Debug.Log($"Add the stats from: {item.name}");
@@ -92,6 +92,7 @@ public class CombatHandler : MonoBehaviour
                 spawnPosition,
                 healthTextPrefab,
                 actorCanvas,
+                new List<DamageType>() { DamageType.Gun },
                 enemyDamage,
                 enemyMaxHealth,
                 enemyHealth,
@@ -125,7 +126,7 @@ public class CombatHandler : MonoBehaviour
         {
             _playerDataWithoutItems.Stats.SetHp(_player.Stats.Hp);
             PlayerHandler.SetPlayerData(_playerDataWithoutItems);
-            
+
             LoadBack?.Invoke();
         }
     }
@@ -192,7 +193,7 @@ public class CombatHandler : MonoBehaviour
                 Actor selectedTarget = null;
 
                 yield return StartCoroutine(CombatHelper.Target(item.name, target => selectedTarget = target));
-                
+
                 if (selectedTarget != null)
                     item.ItemAction(item.Data, _player, selectedTarget);
             }
@@ -205,15 +206,45 @@ public class CombatHandler : MonoBehaviour
 
     private IEnumerator PlayerAction()
     {
+        DamageType selectedButtonType = DamageType.None;
         Actor selectedTarget = null;
-
+        
+        GameObject slashObject = GameObject.Find("SlashButton");
+        slashObject.transform.localPosition = new Vector3(-100, -500, 0);
+        
+        Button slashButton = slashObject.GetComponent<Button>();
+        slashButton.onClick.AddListener(() => selectedButtonType = DamageType.Slash);
+        
+        GameObject shootObject = GameObject.Find("ShootButton");
+        shootObject.transform.localPosition = new Vector3(100, -500, 0);
+        
+        Button shootButton = shootObject.GetComponent<Button>();
+        shootButton.onClick.AddListener(() => selectedButtonType = DamageType.Gun);
+        
+        while (selectedButtonType == DamageType.None)
+            yield return null;
+        
+        slashObject.transform.localPosition = new Vector3(-100, -700, 0);
+        shootObject.transform.localPosition = new Vector3(100, -700, 0);
+        
         yield return StartCoroutine(CombatHelper.Target(_player.Name, target => selectedTarget = target));
 
         if (selectedTarget != null)
         {
             Enemy enemy = (Enemy)selectedTarget;
-            
-            _player.AttackEnemy(_player.Stats.Attack, enemy);
+
+            switch (selectedButtonType)
+            {
+                case DamageType.Slash:
+                    _player.TypeAttack(_player.Stats.Attack, enemy, DamageType.Slash);
+                    break;
+                case DamageType.Gun:
+                    _player.TypeAttack(_player.Stats.Attack, enemy, DamageType.Gun);
+                    break;
+                default:
+                    _player.AttackEnemy(_player.Stats.Attack, enemy);
+                    break;
+            }
         }
     }
 

@@ -14,6 +14,14 @@ public class Player : Actor
             Combat.EndCombat();
         }
     }
+
+    public void TypeAttack(int damage, Actor target, DamageType damageType)
+    {
+        if (target.Weaknesses.Contains(damageType))
+            damage *= 2;
+        
+        AttackEnemy(damage, target);
+    }
     
     public void AttackEnemy(int damage, Actor target)
     {

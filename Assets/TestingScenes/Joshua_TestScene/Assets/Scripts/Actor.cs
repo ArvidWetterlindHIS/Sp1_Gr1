@@ -17,6 +17,9 @@ public class Actor : MonoBehaviour
     //[SerializeField] private int actorMaxHealth;
     //[SerializeField] private int actorHealth;
 
+    private List<DamageType> _weaknesses = new List<DamageType>();
+    public List<DamageType> Weaknesses => _weaknesses;
+
     [SerializeField] private string actorName;
     [SerializeField] private Sprite actorSprite;
     [SerializeField] public SpriteRenderer actorRenderer;
@@ -46,10 +49,12 @@ public class Actor : MonoBehaviour
     public int Health => Stats.Hp;
     public int Attack => Stats.Attack;
     
-    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0, int actorAccuracy = 100)
+    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, List<DamageType> weaknesses = null,  int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0, int actorAccuracy = 100)
     {
         actorRenderer = gameObject.AddComponent<SpriteRenderer>();
         boxCollider2D = gameObject.AddComponent<BoxCollider2D>();
+
+        _weaknesses = weaknesses;
         
         this.actorName = actorName;
         this.actorSprite = actorSprite;
@@ -101,12 +106,12 @@ public class Actor : MonoBehaviour
         UpdateHealthText();
     }
         
-    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, int actorDamage, int actorMaxHealth, int actorHealth, int actorAccuracy) where T: Actor
+    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, List<DamageType> weaknesses, int actorDamage, int actorMaxHealth, int actorHealth, int actorAccuracy) where T: Actor
     {
         GameObject actorObject =  new GameObject(objectName);
         T actor = actorObject.AddComponent<T>();
         
-        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, actorDamage, actorMaxHealth, actorHealth, actorAccuracy);
+        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, weaknesses, actorDamage, actorMaxHealth, actorHealth, actorAccuracy);
         return actor;
     }
 
