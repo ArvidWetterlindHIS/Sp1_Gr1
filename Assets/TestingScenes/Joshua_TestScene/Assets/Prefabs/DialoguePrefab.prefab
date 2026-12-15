@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1806839154483192682}
   - component: {fileID: 4795133466357354100}
   m_Layer: 5
-  m_Name: Name
+  m_Name: NameTextBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -556,7 +556,7 @@ GameObject:
   - component: {fileID: 773384388511526287}
   - component: {fileID: 3124912391419894549}
   m_Layer: 5
-  m_Name: TextBox
+  m_Name: ChatWindow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -631,7 +631,7 @@ GameObject:
   - component: {fileID: 1591396269958211169}
   - component: {fileID: 5891416496634510631}
   m_Layer: 5
-  m_Name: Item1Description
+  m_Name: Item1DescriptionBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -939,11 +939,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   dialogue:
-    name: joshua
-    sentences:
-    - truth
-    - truthfullu
-    - truthfully*
+    name: 
+    sentences: []
 --- !u!1 &5285127443457024652
 GameObject:
   m_ObjectHideFlags: 0
@@ -956,7 +953,7 @@ GameObject:
   - component: {fileID: 9164262632822158820}
   - component: {fileID: 301820262306890949}
   m_Layer: 5
-  m_Name: Item2Name
+  m_Name: Item2NameBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1144,7 +1141,7 @@ GameObject:
   - component: {fileID: 8926599611136894447}
   - component: {fileID: 6631327090215574836}
   m_Layer: 5
-  m_Name: Item1Name
+  m_Name: Item1NameBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1326,7 +1323,7 @@ GameObject:
   - component: {fileID: 5522753995860295698}
   - component: {fileID: 1576710459941795194}
   m_Layer: 5
-  m_Name: Dialogue
+  m_Name: DialogueTextBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1463,7 +1460,7 @@ GameObject:
   - component: {fileID: 295837369772146610}
   - component: {fileID: 5461964719186905589}
   m_Layer: 5
-  m_Name: Item2Description
+  m_Name: Item2DescriptionBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
