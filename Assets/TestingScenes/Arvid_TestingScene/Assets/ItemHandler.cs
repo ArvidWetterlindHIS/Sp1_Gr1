@@ -3,16 +3,16 @@ using UnityEngine;
 
 public static class ItemHandler
 {
-    public static Dictionary<int, ItemData> Items = CreateItem();
+    public static Dictionary<string, ItemData> Items = CreateItem();
 
-    public static Dictionary<int, ItemData> CreateItem()
+    public static Dictionary<string, ItemData> CreateItem()
     {
-        Dictionary<int, ItemData> items = new Dictionary<int, ItemData>();
+        Dictionary<string, ItemData> items = new Dictionary<string, ItemData>();
         
-        items.Add(0 ,new ItemData("TestItemStats", ItemType.StatItem, TargetType.Player, stats: new Stats(attack: 1)));
-        items.Add(1, new ItemData("TestItemAction", ItemType.EarlyActionItem, TargetType.Random, stats: new Stats(attack: 1) , action: DoSomething));
-        items.Add(2, new ItemData("TestItemAction", ItemType.EarlyActionItem, TargetType.Pick, stats: new Stats(attack: 1) , action: DoSomething));
-        items.Add(3, new ItemData("TestItemAction", ItemType.LateActionItem, TargetType.Pick, stats: new Stats(attack: 1) , action: DoSomething));
+        items.Add("TestItemStats" ,new ItemData("TestItemStats", ItemType.StatItem, TargetType.Player, stats: new Stats(attack: 1)));
+        items.Add("TestItemAction1", new ItemData("TestItemAction1", ItemType.EarlyActionItem, TargetType.Random, stats: new Stats(attack: 1) , action: DoSomething));
+        items.Add("TestItemAction2", new ItemData("TestItemAction2", ItemType.EarlyActionItem, TargetType.Pick, stats: new Stats(attack: 1) , action: DoSomething));
+        items.Add("TestItemAction3", new ItemData("TestItemAction3", ItemType.LateActionItem, TargetType.Pick, stats: new Stats(attack: 1) , action: DoSomething));
         
         return items;
     }

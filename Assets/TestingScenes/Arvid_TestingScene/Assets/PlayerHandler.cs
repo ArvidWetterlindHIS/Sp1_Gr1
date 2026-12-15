@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -24,7 +25,7 @@ public class PlayerHandler : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public static PlayerData GetData() { return _playerData;}
+    public static PlayerData GetData() { return _playerData; }
 
     public static void SetPlayerData(PlayerData playerData) { _playerData = playerData; }
     public static void SetPlayerData(Player player) { _playerData = PlayerData.PlayerDataFromPlayer(player); }
@@ -32,7 +33,7 @@ public class PlayerHandler : MonoBehaviour
     public static Player CreatePlayerFromData(PlayerData playerData)
     {
         Player player;
-        
+
         player = Actor.CreateActor<Player>(
             "Player",
             playerData.Name,
@@ -40,6 +41,7 @@ public class PlayerHandler : MonoBehaviour
             PlayerPosition,
             HealthTextPrefab,
             ActorCanvas,
+            new List<DamageType>() { },
             playerData.Stats.Attack,
             playerData.Stats.MaxHp,
             playerData.Stats.Hp,
