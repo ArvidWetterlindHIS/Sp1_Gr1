@@ -1440,6 +1440,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8292568814383242356, guid: 4f53ff18db8ad8a4da6c34a59047e97f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.42
+      objectReference: {fileID: 0}
     - target: {fileID: 8987998366729843905, guid: 4f53ff18db8ad8a4da6c34a59047e97f, type: 3}
       propertyPath: m_Name
       value: Title screen background
