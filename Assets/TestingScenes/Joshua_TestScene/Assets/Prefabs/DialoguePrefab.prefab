@@ -404,10 +404,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   nameField: {fileID: 2145243117820964423}
   dialogueField: {fileID: 5672534402622149381}
-  item1NameField: {fileID: 0}
-  item1DescriptionField: {fileID: 0}
-  item2NameField: {fileID: 0}
-  item2DescriptionField: {fileID: 0}
+  item1NameField: {fileID: 7645262431867812909}
+  item1DescriptionField: {fileID: 3502535331646106591}
+  item2NameField: {fileID: 2398736609809442897}
+  item2DescriptionField: {fileID: 3899490071780775358}
   hasItemChoice: 0
 --- !u!1 &4114650477706264088
 GameObject:
