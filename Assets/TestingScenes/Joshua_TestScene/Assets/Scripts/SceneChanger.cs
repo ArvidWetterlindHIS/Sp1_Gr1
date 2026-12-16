@@ -1,12 +1,14 @@
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 public class SceneChanger : MonoBehaviour
 {
     public bool mapExists;
     
+    
     public void SceneChange(string sceneName)
     { //this will load other scenes
-
         mapExists = GameObject.Find("MapHandler");
         
         if (mapExists && sceneName == "Map") {
@@ -25,9 +27,10 @@ public class SceneChanger : MonoBehaviour
             mapExists = true;
             SceneManager.LoadSceneAsync($"{sceneName}", LoadSceneMode.Single);
         }
-        else
+        else //SCENE OTHER THAN MAP
         {
             SceneManager.LoadSceneAsync($"{sceneName}", LoadSceneMode.Single);
+            
         }
     }
     
@@ -35,6 +38,8 @@ public class SceneChanger : MonoBehaviour
     {
         Application.Quit();
     }
+
+    
     
     
 }
