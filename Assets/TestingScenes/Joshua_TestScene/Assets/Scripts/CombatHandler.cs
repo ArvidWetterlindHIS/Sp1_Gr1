@@ -23,15 +23,15 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private Vector3 playerPosition;
     
     [Header("Attack")] [SerializeField] private int playerNeutralAttack = 2;
-    private int playerShootAttack = 4;
-    private int playerSlashAttack = 3;
+    [SerializeField] private int playerShootAttack = 4;
+    [SerializeField] private int playerSlashAttack = 3;
     
     [Header("Hp")] [SerializeField] private int playerMaxHp = 20;
     [SerializeField] private int playerHp = 20;
     
     [Header("Accuracy")] [SerializeField] private int playerNeutralAccuracy = 100;
-    private int playerShootAccuracy = 80;
-    private int playerSlashAccuracy = 95;
+    [SerializeField] private int playerShootAccuracy = 75;
+    [SerializeField] private int playerSlashAccuracy = 95;
     
     [Header("Other")] [SerializeField] private RuntimeAnimatorController playerAnimationController;
     private Vector2 playerColliderOffset = new Vector2(-1.9f, -1.5f);
