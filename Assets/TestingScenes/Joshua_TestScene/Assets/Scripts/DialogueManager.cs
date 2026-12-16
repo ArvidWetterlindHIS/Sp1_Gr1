@@ -25,7 +25,8 @@ public class DialogueManager : MonoBehaviour
 
 
     private int  itemChoice;
-    private Dialogue currentDialogue;    
+    private Dialogue currentDialogue;
+    private bool itemTaken;
 
     private void Start()
     {
@@ -72,7 +73,7 @@ public class DialogueManager : MonoBehaviour
     {
         if (sentences.Count == 0)
         {
-            if (currentDialogue.hasItemChoice)
+            if (currentDialogue.hasItemChoice && !itemTaken)
             {
                 item1Button.gameObject.SetActive(true);
                 item2Button.gameObject.SetActive(true);
@@ -82,6 +83,7 @@ public class DialogueManager : MonoBehaviour
                 item2DescriptionField.gameObject.SetActive(true);
                 nameField.gameObject.SetActive(false);
                 dialogueField.gameObject.SetActive(false);
+                itemTaken = true;
                 //sorry arvid 🙏
             }
             SetItemChoice(itemChoice);
