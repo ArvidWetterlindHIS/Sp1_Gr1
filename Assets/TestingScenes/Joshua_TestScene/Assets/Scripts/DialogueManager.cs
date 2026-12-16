@@ -90,7 +90,7 @@ public class DialogueManager : MonoBehaviour
             if (item1Sentences.Count == 0 || item2Sentences.Count == 0 || itemChoice == 0)
             {
                 dialogueField.text = "";
-                EndDialogue();
+                EndDialogue(currentDialogue);
                 return;
             }
             if (itemChoice == 1)
@@ -125,11 +125,11 @@ public class DialogueManager : MonoBehaviour
         StopAllCoroutines();
         if (itemChoice == 1)
         {
-            PlayerHandler.GivePlayerItem(currentDialogue.Item1Name);
+            PlayerHandler.GivePlayerItem(currentDialogue.item1Name);
         }
         if (itemChoice == 2)
         {
-            
+            PlayerHandler.GivePlayerItem(currentDialogue.item2Name);
         }
         itemChoice = 0;
     }
