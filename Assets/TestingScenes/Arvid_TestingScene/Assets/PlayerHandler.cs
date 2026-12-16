@@ -68,7 +68,7 @@ public class PlayerHandler : MonoBehaviour
         return player;
     }
 
-    public void GivePlayerItem(string itemName)
+    public static void GivePlayerItem(string itemName)
     {
         _playerData.Inventory.Add(ItemHandler.Items[itemName]);
     }
