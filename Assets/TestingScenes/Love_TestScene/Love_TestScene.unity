@@ -1303,7 +1303,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -5
+  m_SortingOrder: -7
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e80080bc2e63bdf45bf4218e889450e1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2357,6 +2357,10 @@ PrefabInstance:
     - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2273920194384630582, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_SortingOrder
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 2899706170605074183, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
       propertyPath: m_Name
