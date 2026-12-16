@@ -42,10 +42,17 @@ public class PlayerHandler : MonoBehaviour
             HealthTextPrefab,
             ActorCanvas,
             new List<DamageType>() { },
-            playerData.Stats.Attack,
+            
+            playerData.Stats.NeutralAttack,
+            playerData.Stats.SlashAttack,
+            playerData.Stats.ShootAttack,
+            
             playerData.Stats.MaxHp,
             playerData.Stats.Hp,
-            playerData.Stats.Accuracy
+            
+            playerData.Stats.NeutralAccuracy,
+            playerData.Stats.SlashAccuracy,
+            playerData.Stats.ShootAccuracy
         );
         Animator playerAnimator = player.gameObject.AddComponent<Animator>();
         playerAnimator.runtimeAnimatorController = PlayerAnimationController;
@@ -59,5 +66,10 @@ public class PlayerHandler : MonoBehaviour
         }
         
         return player;
+    }
+
+    public void GivePlayerItem(string itemName)
+    {
+        _playerData.Inventory.Add(ItemHandler.Items[itemName]);
     }
 }

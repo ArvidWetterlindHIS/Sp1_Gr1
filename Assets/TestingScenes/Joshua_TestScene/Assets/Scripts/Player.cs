@@ -17,23 +17,19 @@ public class Player : Actor
 
     public void TypeAttack(int damage, Actor target, DamageType damageType)
     {
+        Debug.Log(damageType);
+        Debug.Log(damage);
+        
         if (target.Weaknesses.Contains(damageType))
             damage *= 2;
         
-        AttackEnemy(damage, target);
+        Debug.Log(damage);
+        
+        AttackEnemy(damage, target, damageType);
     }
     
-    public void AttackEnemy(int damage, Actor target)
+    public void AttackEnemy(int damage, Actor target, DamageType damageType = DamageType.None)
     {
-        target.TakeDamage(damage);
-        
-        if (target.Health <= 0)
-        {
-            target.boxCollider2D.enabled = false;
-            StartCoroutine(target.PlayDeathAnimation());
-            return;
-        }
-        
         Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
         foreach (Player player in players)
         {
@@ -46,7 +42,7 @@ public class Player : Actor
         }
 
         // Check if the attacker missed.
-        if (!CombatHelper.AccuracyCheck(Stats))
+        if (!CombatHelper.AccuracyCheck(Stats, damageType))
         {
             Debug.Log($"{Name} missed!");
                             
@@ -54,6 +50,15 @@ public class Player : Actor
                             
             // Play miss sound? Maybe move Accuracy check in to EnemyAttacked?
                             
+            return;
+        }
+        
+        target.TakeDamage(damage);
+        
+        if (target.Health <= 0)
+        {
+            target.boxCollider2D.enabled = false;
+            StartCoroutine(target.PlayDeathAnimation());
             return;
         }
         

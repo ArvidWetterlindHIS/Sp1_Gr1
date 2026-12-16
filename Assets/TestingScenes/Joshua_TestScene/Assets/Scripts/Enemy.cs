@@ -40,7 +40,7 @@ public class Enemy : Actor
             yield return new WaitUntil(() => enemy == null || enemy._animationFinished);
 
             // Check if the attacker missed.
-            if (!CombatHelper.AccuracyCheck(enemy.Stats))
+            if (!CombatHelper.AccuracyCheck(enemy.Stats, DamageType.None))
             {
                 Debug.Log($"{enemy.name} missed!");
                 
@@ -59,7 +59,7 @@ public class Enemy : Actor
             {
                 playerAnimator.SetTrigger("Hit");
             }
-            ((Player)player).PlayerDamaged(enemy.Stats.Attack);
+            ((Player)player).PlayerDamaged(enemy.Stats.NeutralAttack);
         }   
     }
 }

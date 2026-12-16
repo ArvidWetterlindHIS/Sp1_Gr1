@@ -21,13 +21,21 @@ public class CombatHandler : MonoBehaviour
     //[SerializeField] private string playerName = "Scab";
     [Header("Player")] [SerializeField] private Sprite playerSprite;
     [SerializeField] private Vector3 playerPosition;
-    [SerializeField] private int playerAttack = 3;
-    [SerializeField] private int playerMaxHp = 20;
+    
+    [Header("Attack")] [SerializeField] private int playerNeutralAttack = 2;
+    private int playerShootAttack = 4;
+    private int playerSlashAttack = 3;
+    
+    [Header("Hp")] [SerializeField] private int playerMaxHp = 20;
     [SerializeField] private int playerHp = 20;
-    [SerializeField] private int playerAccuracy = 100;
-    [SerializeField] private RuntimeAnimatorController playerAnimationController;
-    [SerializeField] private Vector2 playerColliderOffset = new Vector2(-1.9f, -1.5f);
-    [SerializeField] private Vector2 playerColliderSize = new Vector2(6f, 7f);
+    
+    [Header("Accuracy")] [SerializeField] private int playerNeutralAccuracy = 100;
+    private int playerShootAccuracy = 80;
+    private int playerSlashAccuracy = 95;
+    
+    [Header("Other")] [SerializeField] private RuntimeAnimatorController playerAnimationController;
+    private Vector2 playerColliderOffset = new Vector2(-1.9f, -1.5f);
+    private Vector2 playerColliderSize = new Vector2(6f, 7f);
 
     [Header("Enemies")] [SerializeField] private string enemyObjectName = "Enemy";
     [SerializeField] private string enemyName = "Skeleton";
@@ -48,7 +56,6 @@ public class CombatHandler : MonoBehaviour
     private int _turn = 0;
     
     private bool _isTurnRunning = false;
-    private bool _areAttackButtonsInitalized = false;
 
     private void Start()
     {
@@ -58,7 +65,14 @@ public class CombatHandler : MonoBehaviour
             Debug.Log("Create New PlayerData");
             playerData = new PlayerData()
             {
-                Stats = new Stats(playerMaxHp, playerHp, playerAttack, playerAccuracy),
+                Stats = new Stats(playerMaxHp, 
+                    playerHp, 
+                    playerNeutralAttack, 
+                    playerSlashAttack, 
+                    playerShootAttack, 
+                    playerNeutralAccuracy,
+                    playerSlashAccuracy,
+                    playerShootAccuracy),
                 Inventory = new List<ItemData>(),
                 Name = "Scab"
             };
@@ -92,11 +106,15 @@ public class CombatHandler : MonoBehaviour
                 spawnPosition,
                 healthTextPrefab,
                 actorCanvas,
-                new List<DamageType>() { DamageType.Gun },
+                new List<DamageType>() { DamageType.Shoot },
                 enemyDamage,
+                1,
+                1,
                 enemyMaxHealth,
                 enemyHealth,
-                enemyAccuracy
+                enemyAccuracy,
+                default,
+                default
             );
 
             enemy.boxCollider2D.size = enemySize;
@@ -219,7 +237,7 @@ public class CombatHandler : MonoBehaviour
         shootObject.transform.localPosition = new Vector3(100, -500, 0);
         
         Button shootButton = shootObject.GetComponent<Button>();
-        shootButton.onClick.AddListener(() => selectedButtonType = DamageType.Gun);
+        shootButton.onClick.AddListener(() => selectedButtonType = DamageType.Shoot);
         
         while (selectedButtonType == DamageType.None)
             yield return null;
@@ -236,13 +254,15 @@ public class CombatHandler : MonoBehaviour
             switch (selectedButtonType)
             {
                 case DamageType.Slash:
-                    _player.TypeAttack(_player.Stats.Attack, enemy, DamageType.Slash);
+                    Debug.Log("Slash Attack");
+                    _player.TypeAttack(_player.Stats.SlashAttack, enemy, DamageType.Slash);
                     break;
-                case DamageType.Gun:
-                    _player.TypeAttack(_player.Stats.Attack, enemy, DamageType.Gun);
+                case DamageType.Shoot:
+                    Debug.Log("Shoot Attack");
+                    _player.TypeAttack(_player.Stats.ShootAttack, enemy, DamageType.Shoot);
                     break;
                 default:
-                    _player.AttackEnemy(_player.Stats.Attack, enemy);
+                    _player.AttackEnemy(_player.Stats.NeutralAttack, enemy);
                     break;
             }
         }
