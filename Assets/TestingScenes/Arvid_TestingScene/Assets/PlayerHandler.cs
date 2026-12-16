@@ -70,6 +70,11 @@ public class PlayerHandler : MonoBehaviour
 
     public static void GivePlayerItem(string itemName)
     {
+        if (!ItemHandler.Items.ContainsKey(itemName))
+        {
+            Debug.LogError($"No item with the name {itemName} exists");
+            return;
+        }
         _playerData.Inventory.Add(ItemHandler.Items[itemName]);
     }
 }
