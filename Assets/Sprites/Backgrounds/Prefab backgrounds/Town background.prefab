@@ -537,7 +537,7 @@ GameObject:
   - component: {fileID: 8771597553478602059}
   - component: {fileID: 125391015983119553}
   m_Layer: 0
-  m_Name: Town background water
+  m_Name: Town background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

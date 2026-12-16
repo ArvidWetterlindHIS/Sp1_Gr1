@@ -1633,7 +1633,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1943878414
 SpriteRenderer:
   serializedVersion: 2
@@ -2092,6 +2092,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
+--- !u!1001 &5388564682643977271
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2899706170605074183, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_Name
+      value: Volcano background
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
 --- !u!1001 &8726476542800241791
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2148,6 +2205,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Title screen background
       objectReference: {fileID: 0}
+    - target: {fileID: 8987998366729843905, guid: 4f53ff18db8ad8a4da6c34a59047e97f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2163,3 +2224,4 @@ SceneRoots:
   - {fileID: 1319637880679309649}
   - {fileID: 8726476542800241791}
   - {fileID: 1943878415}
+  - {fileID: 5388564682643977271}
