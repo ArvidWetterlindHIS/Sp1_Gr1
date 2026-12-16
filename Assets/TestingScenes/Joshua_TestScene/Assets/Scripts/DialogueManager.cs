@@ -119,9 +119,18 @@ public class DialogueManager : MonoBehaviour
     }
     
     
-    private void EndDialogue()
+    private void EndDialogue(Dialogue dialogue)
     {
+        currentDialogue = dialogue;
         StopAllCoroutines();
+        if (itemChoice == 1)
+        {
+            PlayerHandler.GivePlayerItem(currentDialogue.Item1Name);
+        }
+        if (itemChoice == 2)
+        {
+            
+        }
         itemChoice = 0;
     }
 }
