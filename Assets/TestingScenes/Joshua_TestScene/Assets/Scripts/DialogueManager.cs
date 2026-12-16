@@ -25,7 +25,8 @@ public class DialogueManager : MonoBehaviour
 
 
     private int  itemChoice;
-    private Dialogue currentDialogue;    
+    private Dialogue currentDialogue;
+    private bool itemTaken;
 
     private void Start()
     {
@@ -72,7 +73,7 @@ public class DialogueManager : MonoBehaviour
     {
         if (sentences.Count == 0)
         {
-            if (currentDialogue.hasItemChoice)
+            if (currentDialogue.hasItemChoice && !itemTaken)
             {
                 item1Button.gameObject.SetActive(true);
                 item2Button.gameObject.SetActive(true);
@@ -82,13 +83,14 @@ public class DialogueManager : MonoBehaviour
                 item2DescriptionField.gameObject.SetActive(true);
                 nameField.gameObject.SetActive(false);
                 dialogueField.gameObject.SetActive(false);
+                itemTaken = true;
                 //sorry arvid 🙏
             }
             SetItemChoice(itemChoice);
             if (item1Sentences.Count == 0 || item2Sentences.Count == 0 || itemChoice == 0)
             {
                 dialogueField.text = "";
-                EndDialogue();
+                EndDialogue(currentDialogue);
                 return;
             }
             if (itemChoice == 1)
@@ -117,9 +119,25 @@ public class DialogueManager : MonoBehaviour
     }
     
     
-    private void EndDialogue()
+    private void EndDialogue(Dialogue dialogue)
     {
+        currentDialogue = dialogue;
         StopAllCoroutines();
+        if (itemChoice == 1)
+        {
+            PlayerHandler.GivePlayerItem(currentDialogue.item1Name);
+
+            Debug.Log(PlayerHandler.GetData().Inventory.Count);
+            
+            GameObject t = GameObject.Find("MapHandler");
+            t.GetComponent<MapHandler>().LoadbackMap();
+        }
+        if (itemChoice == 2)
+        {
+            PlayerHandler.GivePlayerItem(currentDialogue.item2Name);
+            GameObject t = GameObject.Find("MapHandler");
+            t.GetComponent<MapHandler>().LoadbackMap();
+        }
         itemChoice = 0;
     }
 }

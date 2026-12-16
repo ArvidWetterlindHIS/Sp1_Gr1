@@ -13,6 +13,9 @@ public class Item : MonoBehaviour
 
     private ItemData _data;
     public ItemData Data => _data;
+
+    private string _discription;
+    public string Discription => _discription;
     
     private Stats _stats;
     private Action<ItemData, Actor, Actor> _itemAction;
@@ -42,6 +45,8 @@ public class Item : MonoBehaviour
         item.renderer.sprite = sprites.FirstOrDefault();
 
         item._data = itemData;
+
+        item._discription = itemData.Discription;
         
         item._itemType = itemData.ItemType;
         item._targetType = itemData.TargetType;

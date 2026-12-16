@@ -1050,13 +1050,15 @@ MonoBehaviour:
   actorCanvas: {fileID: 726810989}
   playerSprite: {fileID: 21300000, guid: da75860ed46fd1f4893477bd43fb5cb6, type: 3}
   playerPosition: {x: -5.447, y: -0.4, z: 0}
-  playerAttack: 3
+  playerNeutralAttack: 2
+  playerShootAttack: 4
+  playerSlashAttack: 3
   playerMaxHp: 20
   playerHp: 20
-  playerAccuracy: 100
+  playerNeutralAccuracy: 100
+  playerShootAccuracy: 75
+  playerSlashAccuracy: 95
   playerAnimationController: {fileID: 9100000, guid: 1e0e5c3cad6cbf7418ef193fbf349656, type: 2}
-  playerColliderOffset: {x: -1.9, y: -1.5}
-  playerColliderSize: {x: 6, y: 7}
   enemyObjectName: Enemy
   enemyName: Skeleton
   enemySprite: {fileID: 21300000, guid: 4f2159af2789b364597f060a46f1e7a0, type: 3}
