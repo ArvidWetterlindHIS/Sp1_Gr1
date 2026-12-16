@@ -47,9 +47,9 @@ public class Actor : MonoBehaviour
 
     public string Name => actorName;
     public int Health => Stats.Hp;
-    public int Attack => Stats.Attack;
+    public int Attack => Stats.NeutralAttack;
     
-    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, List<DamageType> weaknesses = null,  int actorDamage = 0, int actorMaxHealth = 0, int actorHealth = 0, int actorAccuracy = 100)
+    public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, List<DamageType> weaknesses = null, int actorNeutralAttack = 0, int actorSlashAttack = 0, int actorShootAttack = 0, int actorMaxHealth = 0, int actorHealth = 0, int actorNeutralAccuracy = 0, int actorSlashAccuracy = 0, int actorShootAccuracy = 0)
     {
         actorRenderer = gameObject.AddComponent<SpriteRenderer>();
         boxCollider2D = gameObject.AddComponent<BoxCollider2D>();
@@ -59,7 +59,7 @@ public class Actor : MonoBehaviour
         this.actorName = actorName;
         this.actorSprite = actorSprite;
 
-        Stats = new Stats(actorMaxHealth, actorHealth, actorDamage, actorAccuracy); 
+        Stats = new Stats(actorMaxHealth, actorHealth, actorNeutralAttack, actorSlashAttack, actorShootAttack, actorNeutralAttack, actorSlashAccuracy, actorShootAccuracy); 
         //this.actorDamage = actorDamage;
         //this.actorMaxHealth = actorMaxHealth;
         //this.actorHealth = actorHealth;
@@ -106,12 +106,12 @@ public class Actor : MonoBehaviour
         UpdateHealthText();
     }
         
-    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, List<DamageType> weaknesses, int actorDamage, int actorMaxHealth, int actorHealth, int actorAccuracy) where T: Actor
+    public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, List<DamageType> weaknesses, int actorNeutralAttack, int actorSlashAttack, int actorShootAttack, int actorMaxHealth, int actorHealth, int actorNeutralAccuracy, int actorSlashAccuracy, int actorShootAccuracy) where T: Actor
     {
         GameObject actorObject =  new GameObject(objectName);
         T actor = actorObject.AddComponent<T>();
         
-        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, weaknesses, actorDamage, actorMaxHealth, actorHealth, actorAccuracy);
+        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, weaknesses, actorNeutralAttack, actorSlashAttack, actorShootAttack, actorMaxHealth, actorHealth, actorNeutralAccuracy, actorSlashAccuracy, actorShootAccuracy);
         return actor;
     }
 

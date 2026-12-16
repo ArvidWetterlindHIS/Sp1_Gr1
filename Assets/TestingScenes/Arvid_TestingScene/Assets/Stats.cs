@@ -6,51 +6,87 @@ public class Stats
 {
     private int _maxHp;
     private int _hp;
-    private int _attack;
-    private int _accuracy;
+    
+    private int _neutralAttack;
+    private int _slashAttack;
+    private int _shootAttack;
+    
+    private int _neutralAccuracy;
+    private int _slashAccuracy;
+    private int _shootAccuracy;
 
     public int MaxHp => _maxHp;
     public int Hp => _hp;
-    public int Attack => _attack;
-    public int Accuracy => _accuracy;
     
-    public Stats(int maxHp = 0, int hp = 0, int attack = 0, int accuracy = 100)
+    public int NeutralAttack => _neutralAttack;
+    public int SlashAttack => _slashAttack;
+    public int ShootAttack => _shootAttack; 
+    
+    public int NeutralAccuracy => _neutralAccuracy;
+    public int SlashAccuracy => _slashAccuracy;
+    public int ShootAccuracy => _shootAccuracy;
+
+    public Stats(int maxHp = 0, int hp = 0, int neutralAttack = 0, int slashAttack = 0, int shootAttack = 0, int neutralAccuracy = 100, int slashAccuracy = 100, int shootAccuracy = 100)
     {
         _maxHp = maxHp;
         _hp = hp;
-        _attack = attack;
-        _accuracy = accuracy;
+        
+        _neutralAttack = neutralAttack;
+        _slashAttack = slashAttack;
+        _shootAttack = shootAttack;
+        
+        _neutralAccuracy = neutralAccuracy;
+        _slashAccuracy = slashAccuracy;
+        _shootAccuracy = shootAccuracy;
     }
     
     public Stats(Stats stats)
     {
         _maxHp = stats.MaxHp;
         _hp = stats.Hp;
-        _attack = stats.Attack;
-        _accuracy = stats.Accuracy;
+        
+        _neutralAttack = stats.NeutralAttack;
+        _slashAttack = stats.SlashAttack;
+        _shootAttack = stats.ShootAttack;
+        
+        _neutralAccuracy = stats.NeutralAccuracy;
+        _slashAccuracy = stats.SlashAccuracy;
+        _shootAccuracy = stats.ShootAccuracy;
     }
 
     public void SetMaxHp(int newMaxHp) { _maxHp = newMaxHp; }
     public void SetHp(int newHp) { _hp = newHp;}
-    public void SetAttack(int newAttack) { _attack = newAttack;}
     
-    public void SetAccuracy(int newAccuracy) { _accuracy = newAccuracy;}
-    public void AddAccuracy(int newAccuracy) { _accuracy += newAccuracy; }
+    public void SetNeutralAttack(int newAttack) { _neutralAttack = newAttack;}
+    public void SetSlashAttack(int newAttack) { _slashAttack = newAttack;}
+    public void SetShootAttack(int newAttack) { _shootAttack = newAttack;}
+    
+    public void SetNeutralAccuracy(int newAccuracy) { _neutralAccuracy = newAccuracy;}
+    public void SetSlashAccuracy(int newAccuracy) { _slashAccuracy = newAccuracy; }
+    public void SetShootAccuracy(int newAccuracy) { _shootAccuracy = newAccuracy; }
+    
+    public void AddNeutralAccuracy(int newAccuracy) { _neutralAccuracy += newAccuracy; }
+    public void AddSlashAccuracy(int newAccuracy) { _slashAccuracy += newAccuracy; }
+    public void AddShootAccuracy(int newAccuracy) { _shootAccuracy += newAccuracy; }
     
     
     public void AddStats(Stats incomingStats)
     {
         _maxHp += incomingStats._maxHp;
         _hp += incomingStats._hp;
-        _attack += incomingStats._attack;
-        //_accuracy += incomingStats._accuracy;
+        
+        _neutralAttack += incomingStats._neutralAttack;
+        _slashAttack += incomingStats._slashAttack;
+        _shootAttack += incomingStats._shootAttack;
     }
 
     public void SetStats(Stats incomingStats)
     {
         _maxHp = incomingStats._maxHp;
         _hp = incomingStats._hp;
-        _attack = incomingStats._attack;
-        //_accuracy = incomingStats._accuracy;
+        
+        _neutralAttack = incomingStats._neutralAttack;
+        _slashAttack = incomingStats._slashAttack;
+        _shootAttack = incomingStats._shootAttack;
     }
 }
