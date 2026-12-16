@@ -1056,7 +1056,7 @@ MonoBehaviour:
   playerMaxHp: 20
   playerHp: 20
   playerNeutralAccuracy: 100
-  playerShootAccuracy: 100
+  playerShootAccuracy: 75
   playerSlashAccuracy: 95
   playerAnimationController: {fileID: 9100000, guid: 1e0e5c3cad6cbf7418ef193fbf349656, type: 2}
   enemyObjectName: Enemy

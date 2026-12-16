@@ -6,6 +6,20 @@ using UnityEngine;
 
 public class PlayerHandler : MonoBehaviour
 {
+    [Header("Player")] [SerializeField] private Sprite playerSprite;
+    [SerializeField] private Vector3 playerPosition;
+    
+    [Header("Attack")] [SerializeField] private int playerNeutralAttack = 2;
+    [SerializeField] private int playerShootAttack = 4;
+    [SerializeField] private int playerSlashAttack = 3;
+    
+    [Header("Hp")] [SerializeField] private int playerMaxHp = 20;
+    [SerializeField] private int playerHp = 20;
+    
+    [Header("Accuracy")] [SerializeField] private int playerNeutralAccuracy = 100;
+    [SerializeField] private int playerShootAccuracy = 75;
+    [SerializeField] private int playerSlashAccuracy = 95;
+    
     private static PlayerData _playerData;
     
     private static TextMeshProUGUI HealthTextPrefab => AssetHelper.GetAssets<TextMeshProUGUI>("TextPrefab").FirstOrDefault();
@@ -23,6 +37,22 @@ public class PlayerHandler : MonoBehaviour
     void Start()
     {
         DontDestroyOnLoad(gameObject);
+        
+        Debug.Log("Create New PlayerData");
+        _playerData = new PlayerData()
+        {
+            Stats = new Stats(
+                playerMaxHp, 
+                playerHp, 
+                playerNeutralAttack, 
+                playerSlashAttack, 
+                playerShootAttack, 
+                playerNeutralAccuracy,
+                playerSlashAccuracy,
+                playerShootAccuracy),
+            Inventory = new List<ItemData>(),
+            Name = "Scab"
+        };
     }
 
     public static PlayerData GetData() { return _playerData; }
