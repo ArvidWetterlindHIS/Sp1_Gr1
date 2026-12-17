@@ -28,7 +28,7 @@ public class PlayerHandler : MonoBehaviour
     private static RuntimeAnimatorController PlayerAnimationController => AssetHelper.GetAssets<RuntimeAnimatorController>("Player animations").FirstOrDefault();
     
     private static Sprite PlayerSprite => AssetHelper.GetAssets<Sprite>("Player Idle").FirstOrDefault();
-    private static readonly Vector3 PlayerPosition = new Vector3(-5.447f, -0.4f, 0f);
+    private static readonly Vector3 PlayerPosition = new Vector3(-8.847f, -2.4f, 0f);
 
     private static readonly Vector2 PlayerColliderOffset = new Vector2(-1.9f, -1.5f);
     private static readonly Vector2 PlayerColliderSize = new Vector2(6f, 7f);

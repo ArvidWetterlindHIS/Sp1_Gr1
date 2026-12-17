@@ -68,6 +68,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Islands/Events/Volcano/IslandVolcano_Event_3.unity
     guid: 8fbbbf95928d4f6458d07c411bbaae87
+  - enabled: 1
+    path: Assets/Scenes/Islands/Combat/IslandForestCombat.unity
+    guid: ab9cbfbe540d61247bd7767b59898eb8
+  - enabled: 1
+    path: Assets/Scenes/Islands/Combat/IslandMountainsCombat.unity
+    guid: 79282f5de1d3d0e46a90d3f5ad72695b
+  - enabled: 1
+    path: Assets/Scenes/Islands/Combat/IslandTownCombat.unity
+    guid: a213b19b572eaed4d89156c44936873e
+  - enabled: 1
+    path: Assets/Scenes/Islands/Combat/IslandVolcanoCombat.unity
+    guid: d38a82c2c0f7dee4c87d769bead327c9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

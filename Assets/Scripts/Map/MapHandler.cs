@@ -190,6 +190,8 @@ public class MapHandler : MonoBehaviour
         
         ShowPath();
         
+        CreateIslandTypeIndicator();
+        
         HideUnreachableIsland();
     }
 
