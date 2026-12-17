@@ -82,12 +82,12 @@ public class CombatHandler : MonoBehaviour
         _playerDataWithoutItems = PlayerData.PlayerDataFromPlayer(_player);
 
         //Temp Item.
-        ItemData testItemData = ItemHandler.Items["Makeshift_Dagger"];
-        
-        if (!_player.inventory.Any(item => item.Data == testItemData))
-        {
-            _player.inventory.Add(Item.CreateItemFromItemData(testItemData));
-        }
+        // ItemData testItemData = ItemHandler.Items["Makeshift_Dagger"];
+        //
+        // if (!_player.inventory.Any(item => item.Data == testItemData))
+        // {
+        //     _player.inventory.Add(Item.CreateItemFromItemData(testItemData));
+        // }
 
         foreach (Item item in _player.inventory.Where(c => c.GetItemType() == ItemType.StatItem))
         {
