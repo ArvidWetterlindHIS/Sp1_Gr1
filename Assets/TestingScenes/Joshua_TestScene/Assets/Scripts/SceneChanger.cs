@@ -6,7 +6,6 @@ public class SceneChanger : MonoBehaviour
 {
     public bool mapExists;
     
-    
     public void SceneChange(string sceneName)
     { //this will load other scenes
         mapExists = GameObject.Find("MapHandler");

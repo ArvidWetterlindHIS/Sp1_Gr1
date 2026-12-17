@@ -14,5 +14,10 @@ public class Combat : MonoBehaviour
 
 
     }
+
+    public static void KillPlayer()
+    {
+        
+    }
     
 }
