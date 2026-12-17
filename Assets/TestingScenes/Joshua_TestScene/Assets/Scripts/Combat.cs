@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using UnityEngine.SceneManagement;
 
 public class Combat : MonoBehaviour
 {
@@ -17,7 +18,7 @@ public class Combat : MonoBehaviour
 
     public static void KillPlayer()
     {
-        
+        SceneManager.LoadSceneAsync("Death", LoadSceneMode.Single);
     }
     
 }
