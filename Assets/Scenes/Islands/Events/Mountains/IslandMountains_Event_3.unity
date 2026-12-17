@@ -307,6 +307,14 @@ PrefabInstance:
       value: That stupid fucking bird that i hate
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item1Name
+      value: Makeshift_Dagger
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item2Name
+      value: Presciption_Glasses
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: dialogue.hasItemChoice
       value: 1
       objectReference: {fileID: 0}

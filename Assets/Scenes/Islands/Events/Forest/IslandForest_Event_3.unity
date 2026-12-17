@@ -591,6 +591,14 @@ PrefabInstance:
       value: Parting Gift
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item1Name
+      value: Silver_Cross
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item2Name
+      value: Massive_Sword
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: dialogue.hasItemChoice
       value: 1
       objectReference: {fileID: 0}
@@ -615,7 +623,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[3]'
-      value: Of Her remains you manage to make a...
+      value: Among what's left of Her you find a...
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

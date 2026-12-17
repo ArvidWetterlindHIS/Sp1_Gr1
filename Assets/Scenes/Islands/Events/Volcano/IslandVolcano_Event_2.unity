@@ -212,12 +212,54 @@ PrefabInstance:
       value: DialoguePrefab
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.name
+      value: Crossroads
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item1Name
+      value: The_Two_Ring
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item2Name
+      value: Silver_Cross
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: dialogue.hasItemChoice
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: dialogue.sentences.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[0]'
+      value: Walking along the volcano you spot footprints in the ash, and carefully
+        follow.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[1]'
+      value: After some time you spot a corpse, buzzards eating away at it.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[2]'
+      value: Untouched is the neck, where a silver cross hangs.\nAnd the rigor mortis
+        clenched hand, where a ring lays.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item1Sentences.Array.size
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item2Sentences.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.item1Sentences.Array.data[0]'
+      value: You feel...\nPowerful.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.item2Sentences.Array.data[0]'
+      value: You feel more focused, more like yourself.
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -370,7 +412,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 7
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -445,6 +487,63 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1001 &1446368167
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1267406238682001739, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2899706170605074183, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_Name
+      value: Volcano background
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
 --- !u!1 &1459350057
 GameObject:
   m_ObjectHideFlags: 0
@@ -554,3 +653,4 @@ SceneRoots:
   - {fileID: 1323507247}
   - {fileID: 1127090305}
   - {fileID: 1459350061}
+  - {fileID: 1446368167}
