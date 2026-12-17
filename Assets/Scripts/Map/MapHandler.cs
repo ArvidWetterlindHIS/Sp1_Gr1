@@ -248,8 +248,6 @@ public class MapHandler : MonoBehaviour
                 
                 islandData.SetSceneToLoad(islandData.IslandType, islandData.LocationType, new List<List<string>>() { _eventIslandForestNames, _eventIslandMountainsNames, _eventIslandTownNames, _eventIslandVolcanoNames });
                 
-                Debug.Log(islandData.IslandName);
-                
                 _islandsData[y].Add(islandData);
             }
         }
