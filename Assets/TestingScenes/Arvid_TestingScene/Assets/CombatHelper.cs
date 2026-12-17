@@ -11,14 +11,14 @@ using Random = UnityEngine.Random;
 public class CombatHelper : MonoBehaviour
 {
     
-    public static bool AccuracyCheck(Stats stats, DamageType damageType) => damageType switch
-    {
-        DamageType.Slash => stats.SlashAccuracy >= Random.Range(1, 101),
-        DamageType.Shoot => stats.ShootAccuracy >= Random.Range(1, 101),
-        _ => stats.NeutralAccuracy >= Random.Range(1, 101),
-    };
+    // public static bool AccuracyCheck(Stats stats, DamageType damageType) => damageType switch
+    // {
+    //     DamageType.Slash => stats.SlashAccuracy >= Random.Range(1, 101),
+    //     DamageType.Shoot => stats.ShootAccuracy >= Random.Range(1, 101),
+    //     DamageType.None => stats.NeutralAccuracy >= Random.Range(1, 101),
+    //     _ => throw new Exception("Major error alert!")
+    // };
     
-    /*
     public static bool AccuracyCheck(Stats stats, DamageType damageType)
     {
         switch (damageType)
@@ -31,7 +31,7 @@ public class CombatHelper : MonoBehaviour
                 return stats.NeutralAccuracy >= Random.Range(1, 101);
         }
     }
-    */
+
     
     public static IEnumerator Target(string userName, Action<Actor> onTargetSelected)
     {

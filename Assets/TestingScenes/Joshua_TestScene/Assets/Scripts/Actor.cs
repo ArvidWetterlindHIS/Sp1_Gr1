@@ -59,7 +59,7 @@ public class Actor : MonoBehaviour
         this.actorName = actorName;
         this.actorSprite = actorSprite;
 
-        Stats = new Stats(actorMaxHealth, actorHealth, actorNeutralAttack, actorSlashAttack, actorShootAttack, actorNeutralAttack, actorSlashAccuracy, actorShootAccuracy); 
+        Stats = new Stats(actorMaxHealth, actorHealth, actorNeutralAttack, actorSlashAttack, actorShootAttack, actorNeutralAccuracy, actorSlashAccuracy, actorShootAccuracy); 
         //this.actorDamage = actorDamage;
         //this.actorMaxHealth = actorMaxHealth;
         //this.actorHealth = actorHealth;

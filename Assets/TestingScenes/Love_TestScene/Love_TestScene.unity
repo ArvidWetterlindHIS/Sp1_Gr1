@@ -361,7 +361,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 23
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -2249,6 +2249,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f10e0a435ad327a4fb00e97dd41358f2, type: 3}
+--- !u!1001 &1915181008024109764
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 329817558344644350, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_Name
+      value: Deathscreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901871399021558375, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901871399021558375, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901871399021558375, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901871399021558375, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901871399021558375, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901871399021558375, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901871399021558375, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901871399021558375, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901871399021558375, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901871399021558375, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
 --- !u!1001 &4693599552485482718
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2366,6 +2423,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Volcano background
       objectReference: {fileID: 0}
+    - target: {fileID: 2899706170605074183, guid: e339508a2b2dbe949a4e379c8578dc4a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -2461,3 +2522,4 @@ SceneRoots:
   - {fileID: 8726476542800241791}
   - {fileID: 1943878415}
   - {fileID: 5388564682643977271}
+  - {fileID: 1915181008024109764}
