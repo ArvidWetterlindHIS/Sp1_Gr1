@@ -47,7 +47,7 @@ public class Player : Actor
         {
             Debug.Log($"{Name} missed!");
             
-            DamageNumber.CreateDamageNumber(damage.ToString(), DamageNumberType.Miss);
+            DamageNumber.CreateDamageNumber(damage.ToString(), DamageNumberType.Miss, target.transform.position);
             
             Destroy(GameObject.Find("TargetIndicatorPrefab(Clone)"));
                             
@@ -56,7 +56,7 @@ public class Player : Actor
             return;
         }
         
-        DamageNumber.CreateDamageNumber(damage.ToString(), damageNumberType);
+        DamageNumber.CreateDamageNumber(damage.ToString(), damageNumberType, target.transform.position);
         
         target.TakeDamage(damage);
         

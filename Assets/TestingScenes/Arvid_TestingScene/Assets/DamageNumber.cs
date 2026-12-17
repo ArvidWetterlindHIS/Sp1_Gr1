@@ -5,31 +5,27 @@ using Random = UnityEngine.Random;
 
 public class DamageNumber : MonoBehaviour
 {
-    private float _timeAlive;
-    private float _lifeTime = Random.Range(2, 3);
-    
     private string _text;
     private DamageNumberType _damageNumberType;
-
     
-    
-    public static void CreateDamageNumber(string text, DamageNumberType damageNumberType)
+    public static void CreateDamageNumber(string text, DamageNumberType damageNumberType, Vector3 position)
     {
         GameObject damageNumberObject = InitializeDamageNumber(text, damageNumberType);
         Rigidbody2D body = damageNumberObject.AddComponent<Rigidbody2D>();
         
-        DamageNumberComponent t = damageNumberObject.AddComponent<DamageNumberComponent>();
+        DamageNumberComponent damageNumberComponent = damageNumberObject.AddComponent<DamageNumberComponent>();
         
-        damageNumberObject.transform.localPosition = Vector3.zero;
+        damageNumberObject.transform.position = position + Vector3.back;
     }
 
     private static GameObject InitializeDamageNumber(string text, DamageNumberType damageNumberType)
     {
-        GameObject damageNumberObject = new GameObject($"DamageNumber: {text}");
-        damageNumberObject.transform.SetParent(GameObject.Find("Canvas").transform);
-
-        TextMeshProUGUI damageNumberUi = damageNumberObject.AddComponent<TextMeshProUGUI>();
+        GameObject damageNumberObject = new GameObject("DamageNumber");
+  
+        TextMeshPro damageNumberUi = damageNumberObject.AddComponent<TextMeshPro>();
         damageNumberUi.text = text;
+        damageNumberUi.alignment = TextAlignmentOptions.Center;
+        damageNumberUi.fontSize = 6.5f;
         
         switch (damageNumberType)
         {
@@ -46,15 +42,5 @@ public class DamageNumber : MonoBehaviour
         }
         
         return damageNumberObject;
-    }
-
-    private void Update()
-    {
-        _timeAlive += Time.deltaTime;
-        
-        if (_timeAlive > _lifeTime)
-        {
-            Destroy(gameObject);
-        }
     }
 }

@@ -26,7 +26,7 @@ public struct IslandData
                 IslandName = GetEventScene(locationType, eventIslands);
                 break;
             case IslandType.Random:
-                IslandName = Random.Range(1, 0) == 0 ? GetEventScene(locationType, eventIslands) : GetCombatScene(locationType);
+                IslandName = Random.Range(0, 2) == 0 ? GetEventScene(locationType, eventIslands) : GetCombatScene(locationType);
                 break;
         }
     }

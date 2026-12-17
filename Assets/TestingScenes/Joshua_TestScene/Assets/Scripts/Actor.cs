@@ -48,7 +48,7 @@ public class Actor : MonoBehaviour
     public string Name => actorName;
     public int Health => Stats.Hp;
     public int Attack => Stats.NeutralAttack;
-    
+
     public void Initialize(string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, List<DamageType> weaknesses = null, int actorNeutralAttack = 0, int actorSlashAttack = 0, int actorShootAttack = 0, int actorMaxHealth = 0, int actorHealth = 0, int actorNeutralAccuracy = 0, int actorSlashAccuracy = 0, int actorShootAccuracy = 0)
     {
         actorRenderer = gameObject.AddComponent<SpriteRenderer>();
@@ -116,7 +116,7 @@ public class Actor : MonoBehaviour
         
         T actor = actorObject.AddComponent<T>();
         
-        actor.Initialize(actorName, actorSprite, Vector3.zero, actorHealthText, actorCanvas, weaknesses, actorNeutralAttack, actorSlashAttack, actorShootAttack, actorMaxHealth, actorHealth, actorNeutralAccuracy, actorSlashAccuracy, actorShootAccuracy);
+        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, weaknesses, actorNeutralAttack, actorSlashAttack, actorShootAttack, actorMaxHealth, actorHealth, actorNeutralAccuracy, actorSlashAccuracy, actorShootAccuracy);
         return actor;
     }
 
