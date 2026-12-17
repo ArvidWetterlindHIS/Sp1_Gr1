@@ -126,17 +126,16 @@ public class DialogueManager : MonoBehaviour
         if (itemChoice == 1)
         {
             PlayerHandler.GivePlayerItem(currentDialogue.item1Name);
-
-            Debug.Log(PlayerHandler.GetData().Inventory.Count);
             
-            GameObject t = GameObject.Find("MapHandler");
-            t.GetComponent<MapHandler>().LoadbackMap();
+            GameObject mapHandler = GameObject.Find("MapHandler");
+            mapHandler.GetComponent<MapHandler>().LoadbackMap();
         }
         if (itemChoice == 2)
         {
             PlayerHandler.GivePlayerItem(currentDialogue.item2Name);
-            GameObject t = GameObject.Find("MapHandler");
-            t.GetComponent<MapHandler>().LoadbackMap();
+            
+            GameObject mapHandler = GameObject.Find("MapHandler");
+            mapHandler.GetComponent<MapHandler>().LoadbackMap();
         }
         itemChoice = 0;
     }

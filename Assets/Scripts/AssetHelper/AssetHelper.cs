@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Contains Asset relevant methods.
@@ -21,14 +22,30 @@ public static class AssetHelper
         }
     }
 
-    public static List<T> GetAssets<T>(string filter)
-        where T : Object
+    public static List<T> GetAssets<T>(string filter) where T : Object
     {
         return Registry.assets.OfType<T>().Where(asset => asset.name.Contains(filter)).ToList();
     }
 
-    public static List<string> GetAssetsNames<T>(string filter)
-        where T : Object
+    public static List<string> GetScenes(string filter)
+    {
+        List<string> scenes = new List<string>();
+
+        for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
+        {
+            string path = SceneUtility.GetScenePathByBuildIndex(i);
+            string sceneName = System.IO.Path.GetFileNameWithoutExtension(path);
+
+            if (sceneName.Contains(filter))
+            {
+                scenes.Add(sceneName);
+            }
+        }
+
+        return scenes;
+    }
+    
+    public static List<string> GetAssetsNames<T>(string filter) where T : Object
     {
         return GetAssets<T>(filter).Select(asset => asset.name).ToList();
     }

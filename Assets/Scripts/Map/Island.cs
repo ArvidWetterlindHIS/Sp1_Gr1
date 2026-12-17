@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Random = UnityEngine.Random;
 
 public class Island : MonoBehaviour
 {
@@ -11,10 +12,16 @@ public class Island : MonoBehaviour
     [SerializeField] private SpriteRenderer islandRenderer;
     [SerializeField] private LineRenderer conectionRenderer;
     [SerializeField] private BoxCollider2D islandCollider2D;
+
+    private IslandType _islandType;
+    public IslandType IslandType => _islandType;
+    
+    private LocationType _locationType;
+    public LocationType LocationType => _locationType;
     
     public List<IslandData> connections = new List<IslandData>();
     
-    public void Initialize(string islandName, Sprite islandMapSprite, Vector3 islandPosition)
+    public void Initialize(string islandName, Sprite islandMapSprite, Vector3 islandPosition, IslandType islandType, LocationType locationType)
     {
         islandRenderer = gameObject.AddComponent<SpriteRenderer>();
         islandCollider2D = gameObject.AddComponent<BoxCollider2D>();
@@ -26,14 +33,16 @@ public class Island : MonoBehaviour
         this.islandMapSprite = islandMapSprite;
         transform.position = islandPosition;
         islandRenderer.sprite = islandMapSprite;
+        _islandType = islandType;
+        _locationType = locationType;
     }
 
-    public static Island CreateIsland(string objectName, string islandName, Sprite islandMapSprite, Vector3 islandPosition)
+    public static Island CreateIsland(string objectName, string islandName, Sprite islandMapSprite, Vector3 islandPosition, IslandType islandType, LocationType locationType)
     {
         GameObject islandObject = new GameObject(objectName);
         Island island = islandObject.AddComponent<Island>();
         
-        island.Initialize(islandName, islandMapSprite, islandPosition);
+        island.Initialize(islandName, islandMapSprite, islandPosition, islandType, locationType);
         
         return island;
     }
@@ -43,7 +52,7 @@ public class Island : MonoBehaviour
         GameObject islandObject = new GameObject(objectName);
         Island island = islandObject.AddComponent<Island>();
         
-        island.Initialize(islandData.IslandName, islandData.IslandMapSprite, islandData.IslandPosition);
+        island.Initialize(islandData.IslandName, islandData.IslandMapSprite, islandData.IslandPosition, islandData.IslandType, islandData.LocationType);
         return island;
     }
 
@@ -55,7 +64,9 @@ public class Island : MonoBehaviour
             IslandName = islandName, 
             IslandMapSprite = islandMapSprite, 
             IslandPosition = transform.position,
-            Connections = connections
+            Connections = connections,
+            IslandType = _islandType,
+            LocationType = _locationType
         };
     }
 

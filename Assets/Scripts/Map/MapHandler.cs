@@ -22,7 +22,12 @@ public class MapHandler : MonoBehaviour
     private readonly List<IslandData> _visitedIslands = new List<IslandData>();
     
     private List<string> _islandNames;
-    private List<Sprite> _islandSprites;
+    private List<Sprite> _islandSprites = new List<Sprite>();
+
+    private List<string> _eventIslandForestNames;
+    private List<string> _eventIslandMountainsNames;
+    private List<string> _eventIslandTownNames;
+    private List<string> _eventIslandVolcanoNames;
 
     private const string MapSceneName = "Map";
 
@@ -34,14 +39,23 @@ public class MapHandler : MonoBehaviour
     {
         DontDestroyOnLoad(gameObject);
 
-        _islandSprites = AssetHelper.GetAssets<Sprite>("Island");
-        _islandNames = _islandSprites.Select(sprite => sprite.name.EndsWith("_0") ? sprite.name[..^2] : sprite.name).ToList();
+        _islandSprites.Add(AssetHelper.GetAssets<Sprite>("Island Forest").FirstOrDefault());
+        _islandSprites.Add(AssetHelper.GetAssets<Sprite>("Island Mountains").FirstOrDefault());
+        _islandSprites.Add(AssetHelper.GetAssets<Sprite>("Island town").FirstOrDefault());
+        _islandSprites.Add(AssetHelper.GetAssets<Sprite>("Island volcano").FirstOrDefault());
+
+        _eventIslandForestNames = AssetHelper.GetScenes("IslandForest_Event");
+        _eventIslandMountainsNames = AssetHelper.GetScenes("IslandMountains_Event");
+        _eventIslandTownNames = AssetHelper.GetScenes("IslandTown_Event");
+        _eventIslandVolcanoNames = AssetHelper.GetScenes("IslandVolcano_Event");
         
         CreateIslandData(height: Height, width: Width, minPosX: MinPosX, maxPosX: MaxPosX, posY: PosY, posZ: PosZ);
         CreateIslandsFromData();
         
         _visitedIslands.Add(_islands[0][0].GetData());
         ShowPath();
+        
+        CreateIslandTypeIndicator();
         
         HideUnreachableIsland();
     }
@@ -195,15 +209,19 @@ public class MapHandler : MonoBehaviour
 
     private void CreateIslandData(int height, int width, float minPosX, float maxPosX, float posY, float posZ)
     {
-        int startIndex = Random.Range(0, _islandNames.Count);
+        LocationType startLocationType = (LocationType)Random.Range(0, 4);
+        
         IslandData startIslandData = new IslandData()
         {
             IslandObjectName = "Island00",
-            IslandName = _islandNames[startIndex],
-            IslandMapSprite = _islandSprites[startIndex],
+            IslandMapSprite = _islandSprites[(int)startLocationType],
             IslandPosition = new Vector3(0, 0, posZ),
-            Connections = new List<IslandData>()
+            Connections = new List<IslandData>(),
+            IslandType = (IslandType)Random.Range(0, 3),
+            LocationType = startLocationType
         };
+        
+        startIslandData.SetSceneToLoad(startIslandData.IslandType, startIslandData.LocationType, new List<List<string>>() { _eventIslandForestNames, _eventIslandMountainsNames, _eventIslandTownNames, _eventIslandVolcanoNames });
         
         _islandsData.Add(new List<IslandData>());
         _islandsData[0].Add(startIslandData);
@@ -216,29 +234,39 @@ public class MapHandler : MonoBehaviour
             int islandCount = Random.Range(2, width + 1);
             for (int x = 0; x < islandCount; x++)
             {
-                int islandIndex = Random.Range(0, _islandNames.Count);
+                LocationType locationType = (LocationType)Random.Range(0, 4);
+                
                 IslandData islandData = new IslandData()
                 {
                     IslandObjectName = $"Island{y}{x}",
-                    IslandName = _islandNames[islandIndex],
-                    IslandMapSprite = _islandSprites[islandIndex],
+                    IslandMapSprite = _islandSprites[(int)locationType],
                     IslandPosition = new Vector3(CreateIslandXPos(x, islandCount, minPosX, maxPosX), y * posY, posZ),
-                    Connections = new List<IslandData>()
+                    Connections = new List<IslandData>(),
+                    IslandType = (IslandType)Random.Range(0, 3),
+                    LocationType = locationType
                 };
+                
+                islandData.SetSceneToLoad(islandData.IslandType, islandData.LocationType, new List<List<string>>() { _eventIslandForestNames, _eventIslandMountainsNames, _eventIslandTownNames, _eventIslandVolcanoNames });
+                
+                Debug.Log(islandData.IslandName);
                 
                 _islandsData[y].Add(islandData);
             }
         }
         
-        int endIndex = Random.Range(0, _islandNames.Count);
+        LocationType endLocationType = (LocationType)Random.Range(0, 4);
+        
         IslandData endIslandData = new IslandData()
         {
             IslandObjectName = $"Island{height}0",
-            IslandName = _islandNames[endIndex],
-            IslandMapSprite = _islandSprites[endIndex],
+            IslandMapSprite = _islandSprites[(int)endLocationType],
             IslandPosition = new Vector3(0, height * posY, posZ),
-            Connections = new List<IslandData>()
+            Connections = new List<IslandData>(),
+            IslandType = (IslandType)Random.Range(0, 3),
+            LocationType = endLocationType
         };
+        
+        endIslandData.SetSceneToLoad(endIslandData.IslandType, endIslandData.LocationType, new List<List<string>>() { _eventIslandForestNames, _eventIslandMountainsNames, _eventIslandTownNames, _eventIslandVolcanoNames });
         
         _islandsData.Add(new List<IslandData>());
         _islandsData[height].Add(endIslandData);
@@ -295,7 +323,34 @@ public class MapHandler : MonoBehaviour
             }
         }
     }
-    
+
+    private void CreateIslandTypeIndicator()
+    {
+        for (int y = 0; y < _islandsData.Count; y++)
+        {
+            for (int x = 0; x < _islandsData[y].Count; x++)
+            {
+                GameObject indicatorObject = new GameObject("Indicator");
+                indicatorObject.transform.position = _islandsData[y][x].IslandPosition + Vector3.back;
+                
+                SpriteRenderer sprite = indicatorObject.AddComponent<SpriteRenderer>();
+
+                switch (_islandsData[y][x].IslandType)
+                {
+                    case IslandType.Combat:
+                        sprite.sprite = AssetHelper.GetAssets<Sprite>("Combat icon").FirstOrDefault();
+                        break;
+                    case IslandType.Event:
+                        sprite.sprite = AssetHelper.GetAssets<Sprite>("Chest icon").FirstOrDefault();
+                        break;
+                    case IslandType.Random:
+                        sprite.sprite = AssetHelper.GetAssets<Sprite>("Questionmark icon").FirstOrDefault();
+                        break;
+                }
+            }
+        }
+    }
+        
     private void SetConnections(int height)
     {
         int startCount = _islands[1].Count;
@@ -482,46 +537,4 @@ public class MapHandler : MonoBehaviour
                 break;
         }
     }
-}
-
-public struct IslandData
-{
-    public string IslandObjectName;
-    public string IslandName;
-    public Sprite IslandMapSprite;
-    public Vector3 IslandPosition;
-
-    public List<IslandData> Connections;
-    
-    public static bool operator ==(IslandData value1, IslandData value2)
-    {
-        return value1.IslandName == value2.IslandName &&
-               value1.IslandObjectName == value2.IslandObjectName && 
-               value1.IslandMapSprite == value2.IslandMapSprite && 
-               value1.IslandPosition == value2.IslandPosition;
-    }
-
-    public static bool operator !=(IslandData value1, IslandData value2)
-    {
-        return value1.IslandName != value2.IslandName ||
-               value1.IslandObjectName != value2.IslandObjectName ||
-               value1.IslandMapSprite != value2.IslandMapSprite ||
-               value1.IslandPosition != value2.IslandPosition;
-    }
-    
-    public override bool Equals(object obj)
-    {
-        return obj is IslandData other && this == other;
-    }
-    
-    public override int GetHashCode()
-    {
-        return HashCode.Combine(
-            IslandName,
-            IslandObjectName,
-            IslandMapSprite,
-            IslandPosition
-        );
-    }
-        
 }
