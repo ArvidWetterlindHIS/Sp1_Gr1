@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using UnityEngine.SceneManagement;
 
 public class Combat : MonoBehaviour
 {
@@ -13,6 +14,11 @@ public class Combat : MonoBehaviour
         //SEND TO END SCENE IF PLAYER HEALTH IS LESS THAN OR EQUAL TO 0
 
 
+    }
+
+    public static void KillPlayer()
+    {
+        SceneManager.LoadSceneAsync("Death", LoadSceneMode.Single);
     }
     
 }

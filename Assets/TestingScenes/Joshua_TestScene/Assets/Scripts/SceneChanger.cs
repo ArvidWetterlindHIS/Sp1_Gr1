@@ -6,7 +6,6 @@ public class SceneChanger : MonoBehaviour
 {
     public bool mapExists;
     
-    
     public void SceneChange(string sceneName)
     { //this will load other scenes
         mapExists = GameObject.Find("MapHandler");
@@ -39,7 +38,13 @@ public class SceneChanger : MonoBehaviour
         Application.Quit();
     }
 
-    
-    
-    
+    public void ResetGame()
+    {
+        Destroy(GameObject.Find("MapHandler"));
+        Destroy(GameObject.Find("PlayerHandler"));
+        SceneChange("Main Menu");
+    }
+
+
+
 }
