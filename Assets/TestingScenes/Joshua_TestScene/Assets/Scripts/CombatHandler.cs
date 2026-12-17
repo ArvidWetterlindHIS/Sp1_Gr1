@@ -44,7 +44,7 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private int enemyDamage = 1;
     [SerializeField] private int enemyMaxHealth = 5;
     [SerializeField] private int enemyHealth = 5;
-    [SerializeField] private int enemyAccuracy = 70;
+    [SerializeField] private int enemyAccuracy = 80;
     [SerializeField] private RuntimeAnimatorController enemyAnimationController;
     [SerializeField] private Vector2 enemyOffset = new Vector2(0, -0.75f);
     [SerializeField] private Vector2 enemySize = new Vector2(1.75f, 6);
@@ -81,13 +81,13 @@ public class CombatHandler : MonoBehaviour
         _player = PlayerHandler.CreatePlayerFromData(playerData);
         _playerDataWithoutItems = PlayerData.PlayerDataFromPlayer(_player);
 
-        // Temp Item.
-        // ItemData testItemData = ItemHandler.Items["TestItemStats"];
-        //
-        // if (!_player.inventory.Any(item => item.Data == testItemData))
-        // {
-        //     _player.inventory.Add(Item.CreateItemFromItemData(testItemData));
-        // }
+        //Temp Item.
+        ItemData testItemData = ItemHandler.Items["Makeshift_Dagger"];
+        
+        if (!_player.inventory.Any(item => item.Data == testItemData))
+        {
+            _player.inventory.Add(Item.CreateItemFromItemData(testItemData));
+        }
 
         foreach (Item item in _player.inventory.Where(c => c.GetItemType() == ItemType.StatItem))
         {
@@ -106,7 +106,7 @@ public class CombatHandler : MonoBehaviour
                 spawnPosition,
                 healthTextPrefab,
                 actorCanvas,
-                new List<DamageType>() { DamageType.Shoot },
+                new List<DamageType>() {},
                 enemyDamage,
                 1,
                 1,
@@ -168,8 +168,13 @@ public class CombatHandler : MonoBehaviour
 
     private IEnumerator EarlyItemActions()
     {
+        GameObject shootObject = GameObject.Find("ShootButton");
+        GameObject slashObject = GameObject.Find("SlashButton");
+        
+        slashObject.transform.localPosition = new Vector3(-100, -700, 0);
+        shootObject.transform.localPosition = new Vector3(100, -700, 0);
+        
         List<Item> items = _player.inventory.Where(c => c.GetItemType() == ItemType.EarlyActionItem).ToList();
-
         foreach (Item item in items)
         {
             TargetType targetType = item.GetTargetType();
@@ -196,8 +201,13 @@ public class CombatHandler : MonoBehaviour
 
     private IEnumerator LateItemActions()
     {
-        List<Item> lateItemActionsItems =
-            _player.inventory.Where(c => c.GetItemType() == ItemType.LateActionItem).ToList();
+        GameObject shootObject = GameObject.Find("ShootButton");
+        GameObject slashObject = GameObject.Find("SlashButton");
+        
+        slashObject.transform.localPosition = new Vector3(-100, -700, 0);
+        shootObject.transform.localPosition = new Vector3(100, -700, 0);
+        
+        List<Item> lateItemActionsItems = _player.inventory.Where(c => c.GetItemType() == ItemType.LateActionItem).ToList();
         foreach (Item item in lateItemActionsItems)
         {
             TargetType targetType = item.GetTargetType();

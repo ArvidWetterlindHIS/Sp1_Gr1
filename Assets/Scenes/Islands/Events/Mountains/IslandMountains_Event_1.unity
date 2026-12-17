@@ -377,6 +377,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5461964719186905589, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: m_fontSize
+      value: 66.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5461964719186905589, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5891416496634510631, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6953935803597571029, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: m_Name
       value: DialoguePrefab
@@ -384,6 +396,14 @@ PrefabInstance:
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: dialogue.name
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item1Name
+      value: Rotten_Egg
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item2Name
+      value: Makeshift_Dagger
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: dialogue.hasItemChoice
@@ -415,6 +435,10 @@ PrefabInstance:
       propertyPath: 'dialogue.sentences.Array.data[4]'
       value: 'You decide to rest elsewhere and take your leave, but not before stealing
         a... '
+      objectReference: {fileID: 0}
+    - target: {fileID: 9219447779325471719, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -640,7 +664,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
