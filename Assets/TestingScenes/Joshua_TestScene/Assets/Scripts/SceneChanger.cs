@@ -38,7 +38,13 @@ public class SceneChanger : MonoBehaviour
         Application.Quit();
     }
 
-    
-    
-    
+    public void ResetGame()
+    {
+        Destroy(GameObject.Find("MapHandler"));
+        Destroy(GameObject.Find("PlayerHandler"));
+        SceneChange("Main Menu");
+    }
+
+
+
 }
