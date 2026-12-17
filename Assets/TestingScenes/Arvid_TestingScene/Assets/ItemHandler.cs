@@ -15,7 +15,7 @@ public static class ItemHandler
         items.Add("Plated_Armour", new ItemData("Plated Armour", ItemType.StatItem, TargetType.None, "", stats: new Stats(maxHp: 5)));
         items.Add("Rum", new ItemData("Rum", ItemType.StatItem, TargetType.None, "", stats: new Stats(maxHp: 3, slashAttack: 1, slashAccuracy: -5, shootAttack: 1, shootAccuracy: -5)));
         items.Add("Makeshift_Dagger", new ItemData("Makeshift Dagger", ItemType.EarlyActionItem, TargetType.Pick, "", action: DualwieldAttack));
-        items.Add("Rotten_Egg", new ItemData("Rotten Egg", ItemType.LateActionItem, TargetType.Random, "A rotten egg you found.\nGets thrown att a random enemy after your turn.", stats: new Stats(neutralAttack: 1), action: GeneralAttack));
+        items.Add("Rotten_Egg", new ItemData("Rotten Egg", ItemType.LateActionItem, TargetType.Random, "A rotten egg you found.\nGets thrown at a random enemy after your turn, dealing 1 neutral damage.", stats: new Stats(neutralAttack: 1), action: GeneralAttack));
         items.Add("Scrap_Scope", new ItemData("Scrap Scope", ItemType.StatItem, TargetType.None, "", stats: new Stats(shootAccuracy: 10)));
         //items.Add("", new ItemData("", ItemType.StatItem, TargetType.None, "", stats: new Stats()));
         

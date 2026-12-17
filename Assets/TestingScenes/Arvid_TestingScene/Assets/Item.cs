@@ -46,7 +46,7 @@ public class Item : MonoBehaviour
 
         item._data = itemData;
 
-        item._discription = itemData.Discription;
+        item._discription = itemData.Description;
         
         item._itemType = itemData.ItemType;
         item._targetType = itemData.TargetType;
