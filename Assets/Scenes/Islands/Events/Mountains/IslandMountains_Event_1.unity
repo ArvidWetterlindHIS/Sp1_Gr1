@@ -381,6 +381,41 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialoguePrefab
       objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.name
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.hasItemChoice
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.sentences.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[0]'
+      value: 'Hiking around the mountain you spot a plateau up ahead.\n You decide
+        to approach in a bid to rest. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[1]'
+      value: 'Climbing up over the edge you spot a nest. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[2]'
+      value: 'A very large nest... '
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[3]'
+      value: 'You decide to rest elsewhere and take your leave, but not before stealing
+        a... '
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[4]'
+      value: 'You decide to rest elsewhere and take your leave, but not before stealing
+        a... '
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

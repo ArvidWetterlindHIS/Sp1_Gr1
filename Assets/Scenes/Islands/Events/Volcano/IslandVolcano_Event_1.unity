@@ -484,6 +484,40 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialoguePrefab
       objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.name
+      value: Pompeii
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.hasItemChoice
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.sentences.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[0]'
+      value: Walking through this ruined village makes every breath feel like its
+        drawn through a pipe.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[1]'
+      value: Volcaninc ash lays thick over whats left of the buildings... and their
+        inhabitants.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[2]'
+      value: Strangely there are spots without ash that are almost shaped like people.
+        And while it would be deepl satisfying to look deeper into that you clearly
+        have your own concerns.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[3]'
+      value: Deciding that staying is only bringing you closer to death you pick
+        up the pace, nabbing a little something on the way out, not like they'll
+        miss it... right?
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
