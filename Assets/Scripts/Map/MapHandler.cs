@@ -334,7 +334,8 @@ public class MapHandler : MonoBehaviour
                 indicatorObject.transform.position = _islandsData[y][x].IslandPosition + Vector3.back;
                 
                 SpriteRenderer sprite = indicatorObject.AddComponent<SpriteRenderer>();
-
+                if (_visitedIslands.Contains(_islandsData[y][x]))
+                    continue;
                 switch (_islandsData[y][x].IslandType)
                 {
                     case IslandType.Combat:

@@ -11,6 +11,7 @@ public class Player : Actor
 
         if (Stats.Hp <= 0)
         {
+            Combat.EndCombat();
             Combat.KillPlayer();
         }
     }
