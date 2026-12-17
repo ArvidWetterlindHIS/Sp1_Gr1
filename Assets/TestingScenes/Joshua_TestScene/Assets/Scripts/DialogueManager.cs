@@ -78,9 +78,13 @@ public class DialogueManager : MonoBehaviour
                 item1Button.gameObject.SetActive(true);
                 item2Button.gameObject.SetActive(true);
                 item1NameField.gameObject.SetActive(true);
+                item1NameField.text = ItemHandler.Items[currentDialogue.item1Name].Name;
                 item1DescriptionField.gameObject.SetActive(true);
+                item1DescriptionField.text = ItemHandler.Items[currentDialogue.item1Name].Description;
                 item2NameField.gameObject.SetActive(true);
+                item2NameField.text = ItemHandler.Items[currentDialogue.item2Name].Name;
                 item2DescriptionField.gameObject.SetActive(true);
+                item2DescriptionField.text = ItemHandler.Items[currentDialogue.item2Name].Description;
                 nameField.gameObject.SetActive(false);
                 dialogueField.gameObject.SetActive(false);
                 itemTaken = true;
