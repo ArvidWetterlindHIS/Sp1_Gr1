@@ -78,6 +78,15 @@ public class Stats
         _neutralAttack += incomingStats._neutralAttack;
         _slashAttack += incomingStats._slashAttack;
         _shootAttack += incomingStats._shootAttack;
+
+        if (incomingStats._neutralAccuracy < 100)
+            _neutralAccuracy += incomingStats._neutralAccuracy;
+        
+        if (incomingStats._slashAccuracy < 100)
+            _slashAccuracy += incomingStats._slashAccuracy;
+        
+        if (incomingStats._shootAccuracy < 100)
+            _shootAccuracy += incomingStats._shootAccuracy;
     }
 
     public void SetStats(Stats incomingStats)
@@ -88,5 +97,14 @@ public class Stats
         _neutralAttack = incomingStats._neutralAttack;
         _slashAttack = incomingStats._slashAttack;
         _shootAttack = incomingStats._shootAttack;
+        
+        if (incomingStats._neutralAccuracy < 100)
+            _neutralAccuracy = incomingStats._neutralAccuracy;
+        
+        if (incomingStats._slashAccuracy < 100)
+            _slashAccuracy = incomingStats._slashAccuracy;
+        
+        if (incomingStats._shootAccuracy < 100)
+            _shootAccuracy = incomingStats._shootAccuracy;
     }
 }

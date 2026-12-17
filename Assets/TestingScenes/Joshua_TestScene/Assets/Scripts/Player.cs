@@ -17,18 +17,18 @@ public class Player : Actor
 
     public void TypeAttack(int damage, Actor target, DamageType damageType)
     {
-        Debug.Log(damageType);
-        Debug.Log(damage);
+        DamageNumberType damageNumberType = DamageNumberType.Normal;
         
         if (target.Weaknesses.Contains(damageType))
-            damage *= 2;
+        {
+            damageNumberType = DamageNumberType.Weakness;
+            damage *= 2;   
+        }
         
-        Debug.Log(damage);
-        
-        AttackEnemy(damage, target, damageType);
+        AttackEnemy(damage, target, damageType, damageNumberType);
     }
     
-    public void AttackEnemy(int damage, Actor target, DamageType damageType = DamageType.None)
+    public void AttackEnemy(int damage, Actor target, DamageType damageType = DamageType.None, DamageNumberType damageNumberType = DamageNumberType.Normal)
     {
         Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
         foreach (Player player in players)
@@ -52,6 +52,8 @@ public class Player : Actor
                             
             return;
         }
+        
+        DamageNumber.CreateDamageNumber(damage.ToString(), damageNumberType);
         
         target.TakeDamage(damage);
         
