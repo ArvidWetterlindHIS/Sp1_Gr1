@@ -534,12 +534,20 @@ PrefabInstance:
       value: Pompeii
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item1Name
+      value: Makeshift_Dagger
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: dialogue.item2Name
+      value: Scrap_Scope
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: dialogue.hasItemChoice
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: dialogue.sentences.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[0]'
@@ -554,11 +562,14 @@ PrefabInstance:
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[2]'
       value: Strangely there are spots without ash that are almost shaped like people.
-        And while it would be deepl satisfying to look deeper into that you clearly
-        have your own concerns.
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[3]'
+      value: While it would be deeply satisfying to look deeper into that you clearly
+        have your own concerns.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[4]'
       value: Deciding that staying is only bringing you closer to death you pick
         up the pace, nabbing a little something on the way out, not like they'll
         miss it... right?
