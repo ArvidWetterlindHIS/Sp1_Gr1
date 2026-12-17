@@ -108,10 +108,15 @@ public class Actor : MonoBehaviour
         
     public static T CreateActor<T>(string objectName, string actorName, Sprite actorSprite, Vector3 actorPosition, TextMeshProUGUI actorHealthText, Canvas actorCanvas, List<DamageType> weaknesses, int actorNeutralAttack, int actorSlashAttack, int actorShootAttack, int actorMaxHealth, int actorHealth, int actorNeutralAccuracy, int actorSlashAccuracy, int actorShootAccuracy) where T: Actor
     {
+        GameObject actorObjectParant = new GameObject("Actor");
+        actorObjectParant.transform.position = actorPosition;
+        
         GameObject actorObject =  new GameObject(objectName);
+        actorObject.transform.SetParent(actorObjectParant.transform);
+        
         T actor = actorObject.AddComponent<T>();
         
-        actor.Initialize(actorName, actorSprite, actorPosition, actorHealthText, actorCanvas, weaknesses, actorNeutralAttack, actorSlashAttack, actorShootAttack, actorMaxHealth, actorHealth, actorNeutralAccuracy, actorSlashAccuracy, actorShootAccuracy);
+        actor.Initialize(actorName, actorSprite, Vector3.zero, actorHealthText, actorCanvas, weaknesses, actorNeutralAttack, actorSlashAttack, actorShootAttack, actorMaxHealth, actorHealth, actorNeutralAccuracy, actorSlashAccuracy, actorShootAccuracy);
         return actor;
     }
 
