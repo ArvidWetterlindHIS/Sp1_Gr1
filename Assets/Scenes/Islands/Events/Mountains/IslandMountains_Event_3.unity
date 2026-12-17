@@ -312,7 +312,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: dialogue.item2Name
-      value: Presciption_Glasses
+      value: Prescription_Glasses
       objectReference: {fileID: 0}
     - target: {fileID: 9004997910270901197, guid: a7376b5cc3e91e14a855d3e86cd9c5fe, type: 3}
       propertyPath: dialogue.hasItemChoice
