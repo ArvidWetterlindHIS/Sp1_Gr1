@@ -40,13 +40,13 @@ public static class ItemHandler
             
             player.AttackEnemy(itemData.Stats.NeutralAttack, enemy, DamageType.None);
         }
-        
+        else
+        {
             Debug.LogError("Target is not an Enemy!");
         }
     }
 
-    private static void Duaelse
-                                                               {lwieldAttack(ItemData itemData, Actor user, Actor target)
+    private static void DualwieldAttack(ItemData itemData, Actor user, Actor target)
     {
         if (target is Enemy && user is Player)
         {

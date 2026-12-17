@@ -1,5 +1,7 @@
+using System;
 using TMPro;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class DamageNumber : MonoBehaviour
 {
@@ -9,19 +11,22 @@ public class DamageNumber : MonoBehaviour
     private string _text;
     private DamageNumberType _damageNumberType;
 
+    
+    
     public static void CreateDamageNumber(string text, DamageNumberType damageNumberType)
     {
         GameObject damageNumberObject = InitializeDamageNumber(text, damageNumberType);
         Rigidbody2D body = damageNumberObject.AddComponent<Rigidbody2D>();
         
-        body.AddForce(new Vector2(Random.Range(-20, 30), 100));
+        DamageNumberComponent t = damageNumberObject.AddComponent<DamageNumberComponent>();
+        
+        damageNumberObject.transform.localPosition = Vector3.zero;
     }
 
     private static GameObject InitializeDamageNumber(string text, DamageNumberType damageNumberType)
     {
         GameObject damageNumberObject = new GameObject($"DamageNumber: {text}");
         damageNumberObject.transform.SetParent(GameObject.Find("Canvas").transform);
-        damageNumberObject.transform.position = Vector3.zero;
 
         TextMeshProUGUI damageNumberUi = damageNumberObject.AddComponent<TextMeshProUGUI>();
         damageNumberUi.text = text;
@@ -41,5 +46,15 @@ public class DamageNumber : MonoBehaviour
         }
         
         return damageNumberObject;
+    }
+
+    private void Update()
+    {
+        _timeAlive += Time.deltaTime;
+        
+        if (_timeAlive > _lifeTime)
+        {
+            Destroy(gameObject);
+        }
     }
 }

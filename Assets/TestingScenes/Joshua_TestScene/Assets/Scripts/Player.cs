@@ -40,12 +40,14 @@ public class Player : Actor
                 playerAnimator.SetTrigger("Attack");
             }
         }
-
+        
         // Check if the attacker missed.
         if (!CombatHelper.AccuracyCheck(Stats, damageType))
         {
             Debug.Log($"{Name} missed!");
-                            
+            
+            DamageNumber.CreateDamageNumber(damage.ToString(), DamageNumberType.Miss);
+            
             Destroy(GameObject.Find("TargetIndicatorPrefab(Clone)"));
                             
             // Play miss sound? Maybe move Accuracy check in to EnemyAttacked?
