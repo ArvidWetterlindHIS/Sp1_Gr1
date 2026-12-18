@@ -54,7 +54,7 @@ AudioMixerGroupController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Forest AMB
+  m_Name: Combat AMB
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 862f2a59da150a844be0276691b859d6
   m_Children: []
