@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -73,7 +74,7 @@ public class Stats
     public void AddStats(Stats incomingStats)
     {
         _maxHp += incomingStats._maxHp;
-        _hp += incomingStats._hp;
+        _hp = Mathf.Max(incomingStats._hp + _hp, _maxHp);
         
         _neutralAttack += incomingStats._neutralAttack;
         _slashAttack += incomingStats._slashAttack;

@@ -46,8 +46,11 @@ public class Enemy : Actor
                 
                 // Play Miss sound
                 
+                DamageNumber.CreateDamageNumber(enemy.Stats.NeutralAttack.ToString(), DamageNumberType.Miss, player.transform.position);
                 continue;
             }
+
+            DamageNumber.CreateDamageNumber(enemy.Stats.NeutralAttack.ToString(), DamageNumberType.Normal, player.transform.position);
             
             if (enemy == null || player == null || player.Health <= 0)
             {

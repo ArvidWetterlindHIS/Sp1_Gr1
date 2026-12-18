@@ -82,7 +82,7 @@ public class CombatHandler : MonoBehaviour
         _playerDataWithoutItems = PlayerData.PlayerDataFromPlayer(_player);
 
         //Temp Item.
-        // ItemData testItemData = ItemHandler.Items["Makeshift_Dagger"];
+        // ItemData testItemData = ItemHandler.Items["Shoddy_Armour"];
         //
         // if (!_player.inventory.Any(item => item.Data == testItemData))
         // {
@@ -94,6 +94,8 @@ public class CombatHandler : MonoBehaviour
             Debug.Log($"Add the stats from: {item.name}");
             item.AddStats(_player);
         }
+        
+        _player.UpdateHealthText();
 
         _enemyAmount = Random.Range(1, 4);
         for (int i = 0; i < _enemyAmount; i++)
