@@ -1,5 +1,19 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!244 &-8431947822599517941
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: f5fa6d52c08ea8842a689415bc91daeb
+  m_EffectName: Attenuation
+  m_MixLevel: 35181ce0c1bf418419fdb145641a15d1
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!244 &-7833640605472638223
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -54,7 +68,7 @@ AudioMixerGroupController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Combat AMB
+  m_Name: Combat AMB (if source too loud)
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 862f2a59da150a844be0276691b859d6
   m_Children: []
@@ -67,6 +81,20 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!244 &-2529131749956349998
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: fcb2431df8a86cd4b944fd0aad956caf
+  m_EffectName: Attenuation
+  m_MixLevel: b6710927df9090249808c9a5792ab25a
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!244 &-2177156696353312677
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -125,6 +153,8 @@ AudioMixerController:
     - 18dbae520ac6de74397734f80ec4153c
     - 1268788e87c3cca488910986d530efa8
     - 862f2a59da150a844be0276691b859d6
+    - af9ee51132976d44c887b9446c642ef1
+    - bed4df23118aed0469c935a920a016c4
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -174,10 +204,11 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 680d4ae6728acb840aed19516888d718
   m_FloatValues:
+    633d69d019dff724f885e20ef6fbfe9f: -6
     2c3f16625f74ee248bd30671043b25fc: -14
     05396ae50b40a664d91d85c85f72a6a3: -7
     abe8e896f7eba6842a1ab61627a1f5f6: -4.197359
-    d1df5617bc304554d9e10b7898435bdf: -5
+    d1df5617bc304554d9e10b7898435bdf: 0
   m_TransitionOverrides: {}
 --- !u!244 &527358446293973132
 AudioMixerEffectController:
@@ -193,6 +224,25 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!243 &1228894905329688668
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Music Combat
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: bed4df23118aed0469c935a920a016c4
+  m_Children: []
+  m_Volume: 633d69d019dff724f885e20ef6fbfe9f
+  m_Pitch: 8b4c7af4bcbb56b46acb2a6208906a08
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -2529131749956349998}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!243 &1663425893801705950
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -233,6 +283,25 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!243 &3544631926387517595
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Music Main Menu
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: af9ee51132976d44c887b9446c642ef1
+  m_Children: []
+  m_Volume: c6ec9a5db5bcef34cb2fcdcb34453e05
+  m_Pitch: fcd78dbe8caaffa4181be9649dda77f5
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -8431947822599517941}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!244 &5211030210564500818
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -256,7 +325,9 @@ AudioMixerGroupController:
   m_Name: Music
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 0729fdc8a50805645b8fd4dbbdfe1793
-  m_Children: []
+  m_Children:
+  - {fileID: 3544631926387517595}
+  - {fileID: 1228894905329688668}
   m_Volume: d1df5617bc304554d9e10b7898435bdf
   m_Pitch: cf53034989deb1543b9f06425bea44e2
   m_Send: 00000000000000000000000000000000
