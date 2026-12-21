@@ -145,9 +145,9 @@ AudioSource:
   m_GameObject: {fileID: 147452021}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7353244093629465236, guid: 2d58ba96ce190cf438716cb62cd9d456, type: 2}
+  OutputAudioMixerGroup: {fileID: -9179582456174994788, guid: 2d58ba96ce190cf438716cb62cd9d456, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: a2e5ae0f30ab57847a9406e4b664fc34, type: 3}
+  m_Resource: {fileID: 8300000, guid: 7bbab0b1e47e5d847902e3dcb85b0e76, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -155,7 +155,7 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 0
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
@@ -409,7 +409,7 @@ AudioSource:
   m_GameObject: {fileID: 1161755392}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -4387806706008629349, guid: 2d58ba96ce190cf438716cb62cd9d456, type: 2}
+  OutputAudioMixerGroup: {fileID: 312671544647355607, guid: 2d58ba96ce190cf438716cb62cd9d456, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 3224a8ece786217429ca68911792ce7d, type: 3}
   m_PlayOnAwake: 1
