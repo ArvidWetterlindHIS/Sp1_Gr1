@@ -1655,7 +1655,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fc268267de558884bb7beae36f6708de, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7c8fa2aaf42bfd24c9e891c937c47663, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2261,6 +2261,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Deathscreen
       objectReference: {fileID: 0}
+    - target: {fileID: 329817558344644350, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6901871399021558375, guid: 9e5d756373b61d74aae101a483b4d4d3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2360,7 +2364,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7783897795433341440, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
