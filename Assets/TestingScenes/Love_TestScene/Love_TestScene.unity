@@ -2185,7 +2185,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7560472740897628220, guid: 98f60e66a5747a443a0117bc36a63d64, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2364,7 +2364,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7783897795433341440, guid: 9ea9b3278fd8d2a41a9d7ea4a8ae24ec, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2501,6 +2501,10 @@ PrefabInstance:
     - target: {fileID: 4116823289938130281, guid: ecb5ffbe09cf6e344bd2ac33a6714044, type: 3}
       propertyPath: m_Name
       value: Loadingscreen transition
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116823289938130281, guid: ecb5ffbe09cf6e344bd2ac33a6714044, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

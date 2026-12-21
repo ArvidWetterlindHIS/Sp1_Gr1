@@ -3,47 +3,47 @@ guid: 6eb360e12aba3314ea9ab07a854f7185
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -491298718953848720
-    second: Town clouds 1_0
+      213: -6922698969891330135
+    second: Town clouds_0
   - first:
-      213: 1473893686458073715
-    second: Town clouds 1_1
+      213: 7230680156410057246
+    second: Town clouds_1
   - first:
-      213: -4343979968831384700
-    second: Town clouds 1_2
+      213: -7724481194174210621
+    second: Town clouds_2
   - first:
-      213: 2629521543541970457
-    second: Town clouds 1_3
+      213: 3009385547834244961
+    second: Town clouds_3
   - first:
-      213: -7791882684619796721
-    second: Town clouds 1_4
+      213: 7495139719127306293
+    second: Town clouds_4
   - first:
-      213: -2682856924225005428
-    second: Town clouds 1_5
+      213: 4161020570956103309
+    second: Town clouds_5
   - first:
-      213: 773745230337125953
-    second: Town clouds 1_6
+      213: 140111888667669785
+    second: Town clouds_6
   - first:
-      213: 8917113786841087169
-    second: Town clouds 1_7
+      213: -2096939171637164581
+    second: Town clouds_7
   - first:
-      213: -2240818678061189307
-    second: Town clouds 1_8
+      213: 760948633000179943
+    second: Town clouds_8
   - first:
-      213: -730830916653570235
-    second: Town clouds 1_9
+      213: 3384296219383674280
+    second: Town clouds_9
   - first:
-      213: 5308794526223079030
-    second: Town clouds 1_10
+      213: 185144277976645325
+    second: Town clouds_10
   - first:
-      213: 4114035747934899824
-    second: Town clouds 1_11
+      213: 5293941704171144463
+    second: Town clouds_11
   - first:
-      213: -3717553315734208688
-    second: Town clouds 1_12
+      213: 19985459150677965
+    second: Town clouds_12
   - first:
-      213: -7683326723701483361
-    second: Town clouds 1_13
+      213: 7737263985024261537
+    second: Town clouds_13
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -139,7 +139,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Town clouds 1_0
+      name: Town clouds_0
       rect:
         serializedVersion: 2
         x: 44
@@ -154,14 +154,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 070c62a0b6e8e29f0800000000000000
-      internalID: -491298718953848720
+      spriteID: 9a72aa407f1adef90800000000000000
+      internalID: -6922698969891330135
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_1
+      name: Town clouds_1
       rect:
         serializedVersion: 2
         x: 194
@@ -176,14 +176,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3724602bf72547410800000000000000
-      internalID: 1473893686458073715
+      spriteID: e12994fda49885460800000000000000
+      internalID: 7230680156410057246
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_2
+      name: Town clouds_2
       rect:
         serializedVersion: 2
         x: 279
@@ -198,14 +198,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4839466db3517b3c0800000000000000
-      internalID: -4343979968831384700
+      spriteID: 3cd9f0ba7412dc490800000000000000
+      internalID: -7724481194174210621
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_3
+      name: Town clouds_3
       rect:
         serializedVersion: 2
         x: 118
@@ -220,14 +220,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9165e0c79efed7420800000000000000
-      internalID: 2629521543541970457
+      spriteID: 16fbada163c73c920800000000000000
+      internalID: 3009385547834244961
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_4
+      name: Town clouds_4
       rect:
         serializedVersion: 2
         x: 288
@@ -242,14 +242,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f0f48b34bfbadd390800000000000000
-      internalID: -7791882684619796721
+      spriteID: 53011841dd5140860800000000000000
+      internalID: 7495139719127306293
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_5
+      name: Town clouds_5
       rect:
         serializedVersion: 2
         x: 0
@@ -264,14 +264,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c881f5087d394cad0800000000000000
-      internalID: -2682856924225005428
+      spriteID: d8e7eeac92aeeb930800000000000000
+      internalID: 4161020570956103309
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_6
+      name: Town clouds_6
       rect:
         serializedVersion: 2
         x: 28
@@ -286,14 +286,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 14ea5e00035ecba00800000000000000
-      internalID: 773745230337125953
+      spriteID: 91578d83507c1f100800000000000000
+      internalID: 140111888667669785
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_7
+      name: Town clouds_7
       rect:
         serializedVersion: 2
         x: 183
@@ -308,14 +308,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1ccb6668eb3ffbb70800000000000000
-      internalID: 8917113786841087169
+      spriteID: bd507f6feec26e2e0800000000000000
+      internalID: -2096939171637164581
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_8
+      name: Town clouds_8
       rect:
         serializedVersion: 2
         x: 289
@@ -330,14 +330,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5473a10e84307e0e0800000000000000
-      internalID: -2240818678061189307
+      spriteID: 7e87b4200ce6f8a00800000000000000
+      internalID: 760948633000179943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_9
+      name: Town clouds_9
       rect:
         serializedVersion: 2
         x: 37
@@ -352,14 +352,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 547adf547219bd5f0800000000000000
-      internalID: -730830916653570235
+      spriteID: 8a5bf031b7f67fe20800000000000000
+      internalID: 3384296219383674280
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_10
+      name: Town clouds_10
       rect:
         serializedVersion: 2
         x: 245
@@ -374,14 +374,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 67690119e70aca940800000000000000
-      internalID: 5308794526223079030
+      spriteID: dce7ef86db3c19200800000000000000
+      internalID: 185144277976645325
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_11
+      name: Town clouds_11
       rect:
         serializedVersion: 2
         x: 351
@@ -396,14 +396,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 07e0be437bdf71930800000000000000
-      internalID: 4114035747934899824
+      spriteID: f054fb27eebd77940800000000000000
+      internalID: 5293941704171144463
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_12
+      name: Town clouds_12
       rect:
         serializedVersion: 2
         x: 107
@@ -418,14 +418,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 05f361ea4f8986cc0800000000000000
-      internalID: -3717553315734208688
+      spriteID: dc769515ba0074000800000000000000
+      internalID: 19985459150677965
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Town clouds 1_13
+      name: Town clouds_13
       rect:
         serializedVersion: 2
         x: 198
@@ -440,8 +440,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f98d1848d075f5590800000000000000
-      internalID: -7683326723701483361
+      spriteID: 1ad5bc0c998406b60800000000000000
+      internalID: 7737263985024261537
       vertices: []
       indices: 
       edges: []
@@ -460,20 +460,20 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Town clouds 1_0: -491298718953848720
-      Town clouds 1_1: 1473893686458073715
-      Town clouds 1_10: 5308794526223079030
-      Town clouds 1_11: 4114035747934899824
-      Town clouds 1_12: -3717553315734208688
-      Town clouds 1_13: -7683326723701483361
-      Town clouds 1_2: -4343979968831384700
-      Town clouds 1_3: 2629521543541970457
-      Town clouds 1_4: -7791882684619796721
-      Town clouds 1_5: -2682856924225005428
-      Town clouds 1_6: 773745230337125953
-      Town clouds 1_7: 8917113786841087169
-      Town clouds 1_8: -2240818678061189307
-      Town clouds 1_9: -730830916653570235
+      Town clouds_0: -6922698969891330135
+      Town clouds_1: 7230680156410057246
+      Town clouds_10: 185144277976645325
+      Town clouds_11: 5293941704171144463
+      Town clouds_12: 19985459150677965
+      Town clouds_13: 7737263985024261537
+      Town clouds_2: -7724481194174210621
+      Town clouds_3: 3009385547834244961
+      Town clouds_4: 7495139719127306293
+      Town clouds_5: 4161020570956103309
+      Town clouds_6: 140111888667669785
+      Town clouds_7: -2096939171637164581
+      Town clouds_8: 760948633000179943
+      Town clouds_9: 3384296219383674280
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
