@@ -25,6 +25,8 @@ public class Actor : MonoBehaviour
     [SerializeField] public SpriteRenderer actorRenderer;
 
     [SerializeField] public BoxCollider2D boxCollider2D;
+    [SerializeField] public AudioSource audioSource;
+    
 
     public Dictionary<string, Sprite> sprites => GetSprites();
 
@@ -53,7 +55,8 @@ public class Actor : MonoBehaviour
     {
         actorRenderer = gameObject.AddComponent<SpriteRenderer>();
         boxCollider2D = gameObject.AddComponent<BoxCollider2D>();
-
+        audioSource = gameObject.AddComponent<AudioSource>();
+        
         _weaknesses = weaknesses;
         
         this.actorName = actorName;

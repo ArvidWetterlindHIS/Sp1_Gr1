@@ -32,13 +32,32 @@ public class Player : Actor
     public void AttackEnemy(int damage, Actor target, DamageType damageType = DamageType.None, DamageNumberType damageNumberType = DamageNumberType.Normal)
     {
         Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
+        
         foreach (Player player in players)
         {
+            CombatHandler[] combatler = FindObjectsByType<CombatHandler>(FindObjectsSortMode.None); 
+            CombatHandler combatHandler = combatler[0];
+            CombatHandler combatHandy = combatHandler.GetComponent<CombatHandler>();
+            
             Animator playerAnimator = player.GetComponent<Animator>();
-
+            AudioSource playerAudioSource = player.GetComponent<AudioSource>();
+            
             if (playerAnimator != null)
             {
-                playerAnimator.SetTrigger("Attack");
+                if (DamageType.Shoot == damageType)
+                {
+                    playerAnimator.SetTrigger("Attack");
+                    playerAudioSource.PlayOneShot(combatHandy.PlayerShoot);
+                    playerAudioSource.PlayOneShot(combatHandy.enemyHit);
+                }
+
+                if (DamageType.Slash == damageType)
+                {
+                    playerAnimator.SetTrigger("Slash");
+                    playerAudioSource.PlayOneShot(combatHandy.PlayerSlash);
+                    playerAudioSource.PlayOneShot(combatHandy.enemyHit);
+                    
+                }
             }
         }
         
@@ -49,8 +68,20 @@ public class Player : Actor
             
             DamageNumber.CreateDamageNumber(damage.ToString(), DamageNumberType.Miss, target.transform.position);
             
+            
             Destroy(GameObject.Find("TargetIndicatorPrefab(Clone)"));
-                            
+            
+            CombatHandler[] combatler = FindObjectsByType<CombatHandler>(FindObjectsSortMode.None); 
+            CombatHandler combatHandler = combatler[0];
+            CombatHandler combatHandy = combatHandler.GetComponent<CombatHandler>();
+            
+            Player[] playery = FindObjectsByType<Player>(FindObjectsSortMode.None); 
+            Player player = playery[0];
+            AudioSource playerAudioSource = player.GetComponent<AudioSource>();
+            
+            StartCoroutine(WaitForAnimation());
+            playerAudioSource.PlayOneShot(combatHandy.attackMiss);
+            
             // Play miss sound? Maybe move Accuracy check in to EnemyAttacked?
                             
             return;
@@ -72,6 +103,7 @@ public class Player : Actor
         {
             StartCoroutine(WaitForAnimation());
             enemyAnimator.SetTrigger("Hit");
+            
         }
     }
 }

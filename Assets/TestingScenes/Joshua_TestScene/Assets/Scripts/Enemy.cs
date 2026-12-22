@@ -31,11 +31,20 @@ public class Enemy : Actor
             if (enemy.Health <= 0 || enemy == null) continue;     
             
             Animator enemyAnimator = enemy.GetComponent<Animator>();
+            CombatHandler[] combatler = FindObjectsByType<CombatHandler>(FindObjectsSortMode.None); 
+            CombatHandler combatHandler = combatler[0];
+            CombatHandler combatHandy = combatHandler.GetComponent<CombatHandler>();
+                
+            Enemy[] enemiesArray = FindObjectsByType<Enemy>(FindObjectsSortMode.None); 
+            Enemy firstEnemy = enemiesArray[0];
+            AudioSource enemyAudioSource = firstEnemy.GetComponent<AudioSource>();
 
             if (enemyAnimator == null) continue;
 
             enemy._animationFinished = false;
             enemyAnimator.SetTrigger("Attack");
+            enemyAudioSource.PlayOneShot(combatHandy.enemyAttack);
+            enemyAudioSource.PlayOneShot(combatHandy.PlayerHit);
 
             yield return new WaitUntil(() => enemy == null || enemy._animationFinished);
 
@@ -44,7 +53,7 @@ public class Enemy : Actor
             {
                 Debug.Log($"{enemy.name} missed!");
                 
-                // Play Miss sound
+                enemyAudioSource.PlayOneShot(combatHandy.attackMiss);
                 
                 DamageNumber.CreateDamageNumber(enemy.Stats.NeutralAttack.ToString(), DamageNumberType.Miss, player.transform.position);
                 continue;

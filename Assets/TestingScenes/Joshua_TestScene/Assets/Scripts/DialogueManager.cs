@@ -23,7 +23,8 @@ public class DialogueManager : MonoBehaviour
     public Button item1Button;
     public Button item2Button;
 
-
+    public AudioSource audioSource;
+    
     private int  itemChoice;
     private Dialogue currentDialogue;
     private bool itemTaken;
@@ -42,6 +43,7 @@ public class DialogueManager : MonoBehaviour
         foreach (char letter in sentence.ToCharArray())
         {
             dialogueField.text += letter;
+            audioSource.Play();
             yield return new WaitForSeconds(0.05f);
         }
     }

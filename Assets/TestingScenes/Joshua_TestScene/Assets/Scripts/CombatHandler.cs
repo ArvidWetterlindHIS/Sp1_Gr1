@@ -19,25 +19,35 @@ public class CombatHandler : MonoBehaviour
 
     // [SerializeField] private string playerObjectName = "Player";
     //[SerializeField] private string playerName = "Scab";
-    [Header("Player")] [SerializeField] private Sprite playerSprite;
+    [Header("Player")]
+    [SerializeField] private Sprite playerSprite;
     [SerializeField] private Vector3 playerPosition;
+    [SerializeField] public AudioClip PlayerHit;
+    [SerializeField] public AudioClip PlayerSlash;
+    [SerializeField] public AudioClip PlayerShoot;
     
-    [Header("Attack")] [SerializeField] private int playerNeutralAttack = 2;
+    [Header("Attack")] 
+    [SerializeField] private int playerNeutralAttack = 2;
     [SerializeField] private int playerShootAttack = 4;
     [SerializeField] private int playerSlashAttack = 3;
     
-    [Header("Hp")] [SerializeField] private int playerMaxHp = 20;
+    [Header("Hp")] 
+    [SerializeField] private int playerMaxHp = 20;
     [SerializeField] private int playerHp = 20;
     
-    [Header("Accuracy")] [SerializeField] private int playerNeutralAccuracy = 100;
+    [Header("Accuracy")] 
+    [SerializeField] private int playerNeutralAccuracy = 100;
     [SerializeField] private int playerShootAccuracy = 75;
     [SerializeField] private int playerSlashAccuracy = 95;
     
-    [Header("Other")] [SerializeField] private RuntimeAnimatorController playerAnimationController;
+    [Header("Other")] 
+    [SerializeField] private RuntimeAnimatorController playerAnimationController;
     private Vector2 playerColliderOffset = new Vector2(-1.9f, -1.5f);
     private Vector2 playerColliderSize = new Vector2(6f, 7f);
+    [SerializeField] public AudioClip attackMiss;
 
-    [Header("Enemies")] [SerializeField] private string enemyObjectName = "Enemy";
+    [Header("Enemies")] 
+    [SerializeField] private string enemyObjectName = "Enemy";
     [SerializeField] private string enemyName = "Skeleton";
     [SerializeField] public Sprite enemySprite;
     [SerializeField] private Vector3 enemyPosition;
@@ -48,6 +58,8 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] private RuntimeAnimatorController enemyAnimationController;
     [SerializeField] private Vector2 enemyOffset = new Vector2(0, -0.75f);
     [SerializeField] private Vector2 enemySize = new Vector2(1.75f, 6);
+    [SerializeField] public AudioClip enemyHit;
+    [SerializeField] public AudioClip enemyAttack;
 
     private List<Enemy> _enemies = new List<Enemy>();
     private Player _player;

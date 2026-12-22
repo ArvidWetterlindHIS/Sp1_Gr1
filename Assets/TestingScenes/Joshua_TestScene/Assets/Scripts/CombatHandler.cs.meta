@@ -5,8 +5,17 @@ MonoImporter:
   serializedVersion: 2
   defaultReferences:
   - healthTextPrefab: {fileID: 7358347707416528047, guid: e7030a09690a1584fa43a6858a341f09, type: 3}
-  - playerSprite: {fileID: 3426496490451163375, guid: 1c9fffe491c435a4d9a16fc1735bfdb3, type: 3}
-  - EnemySprite: {fileID: -1213000211640288351, guid: dd3aaf42e3d05c043bc6f1160711f2a9, type: 3}
+  - actorCanvas: {instanceID: 0}
+  - playerSprite: {instanceID: 0}
+  - PlayerHit: {fileID: 8300000, guid: 65ea7c3888c0d354e9e298e76002b7c3, type: 3}
+  - PlayerSlash: {fileID: 8300000, guid: c94e2604fec3c8440bf969de987ffe8a, type: 3}
+  - PlayerShoot: {fileID: 8300000, guid: 022e098f86ba543419550455453724b8, type: 3}
+  - playerAnimationController: {instanceID: 0}
+  - attackMiss: {fileID: 8300000, guid: 1fbc17e98a9d79c45a4573f44342b2de, type: 3}
+  - enemySprite: {instanceID: 0}
+  - enemyAnimationController: {instanceID: 0}
+  - enemyHit: {fileID: 8300000, guid: c7ec166c3eb2f8e45a28698cf00e8b13, type: 3}
+  - enemyAttack: {fileID: 8300000, guid: bc921fca84e897841973a09046070724, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
