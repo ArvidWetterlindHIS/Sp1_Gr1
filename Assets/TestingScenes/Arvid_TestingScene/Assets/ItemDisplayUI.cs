@@ -1,13 +1,41 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ItemDisplayUI : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI nameText, descriptionText;
+    [Header("Text")] 
+    [SerializeField] private TextMeshProUGUI nameText;
+    [SerializeField] private TextMeshProUGUI descriptionText, statsText;
+    
+    [Header("Image")]
+    [SerializeField] private Image imageSprite;
 
-    public void SetText(string name, string description)
+    [Header("Objects")] 
+    [SerializeField] private GameObject statsObject;
+
+    public void SetText(string name, string description, string stats = "")
     {
         nameText.text = name;
         descriptionText.text = description;
+        statsText.text = stats;
+    }
+
+    public void SetSprite(string sprite)
+    {
+        if (AssetHelper.GetAssets<Sprite>(sprite, out var sprites))
+        {
+            //Debug.LogError($"Item: {name} has no sprite!");
+            imageSprite.sprite = AssetHelper.GetAssets<Sprite>("DefaultItemImage").FirstOrDefault();   
+            return;
+        }
+
+        imageSprite.sprite = sprites.FirstOrDefault();
+    }
+
+    public void SetActive(bool state)
+    {
+        statsObject.SetActive(state);
     }
 }

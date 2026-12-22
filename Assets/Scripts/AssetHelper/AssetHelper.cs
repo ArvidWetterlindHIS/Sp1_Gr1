@@ -26,6 +26,13 @@ public static class AssetHelper
     {
         return Registry.assets.OfType<T>().Where(asset => asset.name.Contains(filter)).ToList();
     }
+    
+    public static bool GetAssets<T>(string filter, out List<T> assets) where T : Object
+    {
+        assets = Registry.assets.OfType<T>().Where(asset => asset.name.Contains(filter)).ToList();
+
+        return assets.Count == 0;
+    }
 
     public static List<string> GetScenes(string filter)
     {

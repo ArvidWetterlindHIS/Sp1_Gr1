@@ -1,9 +1,10 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class Stats
+public class Stats : IEnumerable<Stat>
 {
     private int _maxHp;
     private int _hp;
@@ -55,6 +56,23 @@ public class Stats
         _shootAccuracy = stats.ShootAccuracy;
     }
 
+    public IEnumerator<Stat> GetEnumerator()
+    {
+        yield return new Stat("Max Hp", _maxHp);
+        yield return new Stat("Hp", _hp);
+        yield return new Stat("Neutral Attack", _neutralAttack);
+        yield return new Stat("Slash Attack", _slashAttack);
+        yield return new Stat("Shoot Attack", _shootAttack);
+        yield return new Stat("Neutral Accuracy", _neutralAccuracy);
+        yield return new Stat("Slash Accuracy", _slashAccuracy);
+        yield return new Stat("Shoot Accuracy", _shootAccuracy);
+    }
+
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        return GetEnumerator();
+    }
+
     public void SetMaxHp(int newMaxHp) { _maxHp = newMaxHp; }
     public void SetHp(int newHp) { _hp = newHp;}
     
@@ -65,10 +83,6 @@ public class Stats
     public void SetNeutralAccuracy(int newAccuracy) { _neutralAccuracy = newAccuracy;}
     public void SetSlashAccuracy(int newAccuracy) { _slashAccuracy = newAccuracy; }
     public void SetShootAccuracy(int newAccuracy) { _shootAccuracy = newAccuracy; }
-    
-    public void AddNeutralAccuracy(int newAccuracy) { _neutralAccuracy += newAccuracy; }
-    public void AddSlashAccuracy(int newAccuracy) { _slashAccuracy += newAccuracy; }
-    public void AddShootAccuracy(int newAccuracy) { _shootAccuracy += newAccuracy; }
     
     
     public void AddStats(Stats incomingStats)
