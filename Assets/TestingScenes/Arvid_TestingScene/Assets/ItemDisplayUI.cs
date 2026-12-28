@@ -26,11 +26,11 @@ public class ItemDisplayUI : MonoBehaviour
     {
         if (AssetHelper.GetAssets<Sprite>(sprite, out var sprites))
         {
-            //Debug.LogError($"Item: {name} has no sprite!");
-            imageSprite.sprite = AssetHelper.GetAssets<Sprite>("DefaultItemImage").FirstOrDefault();   
+            Debug.LogError($"Item: {name} has no sprite!");
+            imageSprite.sprite = AssetHelper.GetAssets<Sprite>("DefaultItemImage").FirstOrDefault();
             return;
         }
-
+        
         imageSprite.sprite = sprites.FirstOrDefault();
     }
 
