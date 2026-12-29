@@ -87,7 +87,7 @@ public class Stats : IEnumerable<Stat>
     
     public void AddStats(Stats incomingStats)
     {
-        _maxHp += incomingStats._maxHp;
+        _maxHp = Math.Max(_maxHp + incomingStats._maxHp, 1);
         _hp = Mathf.Max(incomingStats._hp + _hp, _maxHp);
         
         _neutralAttack += incomingStats._neutralAttack;

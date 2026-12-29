@@ -9,22 +9,36 @@ public class Inventory : MonoBehaviour
     private const float ItemDisplayPosZ = 0;
 
     private const float NonStatItemOffset = 200;
-    
-    private Player _player;
 
-    public void CreateInventory()
+    public static bool CreateInventory()
     {
-        _player = GameObject.Find("Player").GetComponent<Player>();
+        Player player = GameObject.Find("Player").GetComponent<Player>();
         
-        for (int i = 0; i < _player.inventory.Count; i++)
+        if (player.inventory.Count == 0)
+            return false;
+        
+        for (int i = 0; i < player.inventory.Count; i++)
         {
-            ItemData itemData = _player.inventory[i].Data;
+            ItemData itemData = player.inventory[i].Data;
             
             AddItemToInventory(itemData, new Vector3(ItemDisplayPosX, ItemDisplayPosY * i, ItemDisplayPosZ));
         }
+
+        return true;
     }
 
-    private void AddItemToInventory(ItemData itemData, Vector3 position)
+    public static void DestroyInventory()
+    {
+        var itemDisplayUis = FindObjectsByType<ItemDisplayUI>(FindObjectsSortMode.None);
+        
+        foreach (var itemDisplayUi in itemDisplayUis)
+        {
+            Destroy(itemDisplayUi.gameObject);
+        }
+    }
+    
+
+    private static void AddItemToInventory(ItemData itemData, Vector3 position)
     {
         List<GameObject> objects = AssetHelper.GetAssets<GameObject>("ItemDisplayPrefab");
         GameObject itemDisplayFindObject = objects.FirstOrDefault();

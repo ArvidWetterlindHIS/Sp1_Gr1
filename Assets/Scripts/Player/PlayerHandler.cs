@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerHandler : MonoBehaviour
 {
-    [Header("Player")] [SerializeField] private Sprite playerSprite;
+    [Header("Player")] [SerializeField] private Sprite playerSprite;    
     [SerializeField] private Vector3 playerPosition;
     
     [Header("Attack")] [SerializeField] private int playerNeutralAttack = 2;
@@ -32,6 +33,8 @@ public class PlayerHandler : MonoBehaviour
 
     private static readonly Vector2 PlayerColliderOffset = new Vector2(-1.9f, -1.5f);
     private static readonly Vector2 PlayerColliderSize = new Vector2(6f, 7f);
+
+    private bool _isInvntoryCreated = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -53,6 +56,20 @@ public class PlayerHandler : MonoBehaviour
             Inventory = new List<ItemData>(),
             Name = "Scab"
         };
+    }
+
+    private void Update()
+    {
+        if (Keyboard.current[Key.Escape].wasPressedThisFrame && !_isInvntoryCreated)
+        {
+            if (Inventory.CreateInventory())
+                _isInvntoryCreated = true;
+        }
+        else if (Keyboard.current[Key.Escape].wasPressedThisFrame && _isInvntoryCreated)
+        {
+            Inventory.DestroyInventory();
+            _isInvntoryCreated = false;
+        }
     }
 
     public static PlayerData GetData() { return _playerData; }
